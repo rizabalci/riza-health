@@ -3256,30 +3256,6 @@
 <script>
 const DAYS = [
   {
-    key: 'push', name: 'Sun', label: 'PUSH DAY', title: 'Push', subtitle: 'Chest, Shoulders, Triceps + Core',
-    warmup: [
-      { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
-    ],
-    cooldown: [
-      { name: 'Chest doorway stretch', duration: '2×30 sec', desc: 'Place forearm on door frame, rotate torso away. Stretches pec major. Do both sides.', video: 'chest doorway stretch pec stretch' },
-      { name: 'Overhead triceps stretch', duration: '2×20 sec each arm', desc: 'Raise arm, bend elbow behind head, push down with other hand. Stretches long head.', video: 'overhead triceps stretch' },
-      { name: 'Cross-body shoulder stretch', duration: '2×20 sec each side', desc: 'Pull arm across chest with opposite hand. Rear delt and rotator cuff.', video: 'cross body shoulder stretch' },
-      { name: 'Child\'s pose', duration: '1×45 sec', desc: 'Kneel, sit back on heels, arms extended forward on floor. Decompresses lower back.', video: 'childs pose stretch yoga' },
-    ],
-    exercises: [
-      { name: 'Barbell Bench Press', sets: 4, reps: '5-6', rest: '2-3 min', note: 'STRENGTH. Warm-up: 50%×8, 70%×5, then work sets. Feel cue: push yourself away from the bar, not bar away from you. LAST SET: rest-pause — hit failure, rest 15 sec, squeeze 2-3 more. Add 2.5kg when you hit top of range all 4 sets.', video: 'barbell bench press' },
-      { name: 'Incline Dumbbell Press', sets: 3, reps: '10-12', rest: '90 sec', note: 'HYPERTROPHY. Feel cue: initiate by squeezing pec, not pushing with arms. LOADED STRETCH: pause 1 sec at bottom where chest is maximally stretched — highest stimulus moment. Add weight when you hit 12 reps all 3 sets.', video: 'incline dumbbell press technique upper chest' },
-      { name: 'Cable Chest Fly (low to high)', sets: 3, reps: '12-15', rest: '60 sec', note: 'ISOLATION + LOADED STRETCH. Feel cue: imagine hugging a tree. LOADED STRETCH: fully control cable out to max stretch, pause 1 sec there. DROP SET last set: hit 15 reps, reduce weight 30%, continue to failure.', video: 'cable chest fly' },
-      { name: 'Seated Overhead Press (Smith or DB)', sets: 3, reps: '8-10', rest: '90 sec', note: 'HYPERTROPHY. Feel cue: drive elbows forward and up. Control descent. LAST SET: rest-pause after failure. Add 2.5kg when you hit 10 reps all 3 sets.', video: 'seated overhead press' },
-      { name: 'Cable Lateral Raise', sets: 3, reps: '12-15', rest: '0 - go to Face Pull', note: '⚡ SUPERSET A1 (pair with Face Pull below). Do this, then immediately do the Face Pull, THEN rest. Feel cue: lead with elbows, imagine pouring water sideways. DROP SET on last set.', video: 'cable lateral raise', superset: 'A' },
-      { name: 'Face Pull (rope)', sets: 3, reps: '15-20', rest: '60 sec', note: '⚡ SUPERSET A2 (pair with Lateral Raise above). Do this straight after the lateral raise, THEN rest 60 sec. Feel cue: pull rope apart at face height, elbows high and wide, squeeze rear delts.', video: 'face pull rear delt', superset: 'A' },
-      { name: 'Overhead Triceps Extension', sets: 3, reps: '12', rest: '0 - go to Pushdown', note: '⚡ SUPERSET B1 (pair with Pushdown below). Do this, then immediately do the Pushdown, THEN rest. Feel cue: only forearms move, upper arm fixed vertical. LOADED STRETCH: pause at the stretched bottom.', video: 'overhead triceps extension', superset: 'B' },
-      { name: 'Triceps Pushdown', sets: 3, reps: '12', rest: '60 sec', note: '⚡ SUPERSET B2 (pair with Overhead Extension above). Do this straight after the extension, THEN rest 60 sec. Squeeze and hold 1 sec at full extension.', video: 'triceps pushdown cable', superset: 'B' },
-      { name: 'Cable Crunch', sets: 4, reps: '15-20', rest: '45 sec', note: 'CORE. Feel cue: pull ribs toward hips, not head toward knees. DROP SET last set. Progressive overload every week.', video: 'Jeff Nippard cable crunch abs' },
-      { name: 'Incline Bike or Treadmill Walk', sets: 0, reps: '15 min', rest: '', note: 'POST-WORKOUT CARDIO, 15 min. Either the incline bike OR an incline treadmill walk — both work, pick whatever is free. Treadmill walk hits glutes/hamstrings a bit more; bike is zero-impact (better when legs are trashed or joints ache). Keep it Zone 2: steady pace, breathing harder but could still talk. Optional on heavy-fatigue days.', video: 'incline bike cardio zone 2' },
-    ]
-  },
-  {
     key: 'pull', name: 'Mon', label: 'PULL DAY', title: 'Pull', subtitle: 'Back, Biceps + Core',
     warmup: [
       { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
@@ -3318,7 +3294,7 @@ const DAYS = [
       { name: 'Barbell Squat', sets: 3, reps: '6-8', rest: '3 min', note: 'QUADS + GLUTES + STRENGTH. Warm-up: 50%×8, 70%×5, then work sets. Feel cue: spread the floor with your feet — creates knee stability and glute activation. Hit at least parallel depth. Add 2.5kg when you hit 8 reps all 3 sets.', video: 'barbell squat' },
       { name: 'Romanian Deadlift (RDL)', sets: 3, reps: '8-10', rest: '2 min', note: 'GLUTE + HAMSTRING STRETCH. Soft knees, push hips BACK (not down), bar close to legs. LOADED STRETCH: lower until you feel a deep hamstring/glute stretch (mid-shin), pause 1 sec there — this is where the growth happens. Squeeze glutes to stand.', video: 'Jeff Nippard romanian deadlift RDL technique' },
       { name: 'Bulgarian Split Squat', sets: 3, reps: '10-12 each leg', rest: '90 sec', note: 'UNILATERAL GLUTE + QUAD. Rear foot on bench, torso leaned slightly FORWARD to bias glutes. Feel cue: push through the front heel, feel the glute stretch at the bottom. LOADED STRETCH: pause 1 sec at the deep bottom. Fixes left-right imbalances.', video: 'bulgarian split squat' },
-      { name: 'Seated Leg Curl', sets: 3, reps: '10-12', rest: '60 sec', note: 'HAMSTRING ISOLATION. Feel cue: curl heels toward glutes, not just bend knees. 3-sec eccentric. LOADED STRETCH: control fully to maximum extension between reps. DROP SET last set.', video: 'Jeff Nippard seated leg curl hamstrings' },
+      { name: 'Lying Leg Curl', sets: 3, reps: '10-12', rest: '60 sec', note: 'HAMSTRING ISOLATION. Feel cue: curl heels toward glutes, not just bend knees. Press your HIPS DOWN into the pad, do not let them pop up. 3-sec eccentric (slow lower), the stretch on the way down drives growth. DROP SET last set.', video: 'lying leg curl hamstrings form' },
       { name: 'Hip Abduction Machine', sets: 3, reps: '15-20', rest: '60 sec', note: 'GLUTE MEDIUS (side glute = roundness/width). Lean torso slightly forward to bias upper glute. Feel cue: push knees apart slowly, PAUSE 2 sec at full open, control back in. DROP SET last set. No momentum.', video: 'Bret Contreras hip abduction glute medius' },
       { name: 'Standing Calf Raise', sets: 3, reps: '15-20', rest: '45 sec', note: 'CALVES. LOADED STRETCH: 3-sec descent to maximum stretch, pause 1 sec at bottom. No half reps — calves only grow with full range.', video: 'Jeff Nippard calf raise technique' },
       { name: 'Incline Bike or Treadmill Walk', sets: 0, reps: '15 min', rest: '', note: 'POST-WORKOUT CARDIO, 15 min. Either the incline bike OR an incline treadmill walk — both work, pick whatever is free. Treadmill walk hits glutes/hamstrings a bit more; bike is zero-impact (better when legs are trashed or joints ache). Keep it Zone 2: steady pace, breathing harder but could still talk. Optional on heavy-fatigue days.', video: 'incline bike cardio zone 2' },
@@ -3392,10 +3368,34 @@ const DAYS = [
     exercises: [
       { name: 'Machine Hip Thrust', sets: 4, reps: '8-10', rest: '2-3 min', note: 'THE #1 GLUTE BUILDER, second hit of the week. Pad on shoulder blades, feet flat. Feel cue: drive through HEELS, squeeze hard, full lockout with ribs down. PAUSE 2 sec at the top of every rep. Push close to failure.', video: 'hip thrust' },
       { name: 'Romanian Deadlift (RDL)', sets: 4, reps: '8-10', rest: '2 min', note: 'HAMSTRING + GLUTE STRETCH. Soft knees, push hips BACK, bar close to the legs. LOADED STRETCH: lower to a deep stretch at mid-shin, pause 1 sec — this is where hamstrings grow. Squeeze glutes to stand.', video: 'romanian deadlift' },
-      { name: 'Seated Leg Curl', sets: 4, reps: '10-12', rest: '75 sec', note: 'HAMSTRING ISOLATION. Seated is best — it puts the hamstring on stretch. Feel cue: curl heels toward glutes. 3-sec eccentric. DROP SET the last set.', video: 'seated leg curl hamstrings' },
+      { name: 'Lying Leg Curl', sets: 4, reps: '10-12', rest: '75 sec', note: 'HAMSTRING ISOLATION. Feel cue: curl heels toward glutes. Keep your HIPS PRESSED DOWN into the pad, do not let them lift. 3-sec eccentric (slow lower). DROP SET the last set.', video: 'lying leg curl hamstrings form' },
       { name: 'Bulgarian Split Squat', sets: 3, reps: '10-12 each leg', rest: '90 sec', note: 'UNILATERAL GLUTE. Rear foot on a bench, torso leaned slightly FORWARD to bias the glutes. Feel cue: push through the front heel, feel the glute stretch at the bottom. Builds the round, lifted look.', video: 'bulgarian split squat' },
       { name: 'Hip Abduction Machine', sets: 4, reps: '15-20', rest: '60 sec', note: 'GLUTE MEDIUS = side-glute roundness and width. Lean the torso slightly forward to bias the upper glute. PAUSE 2 sec at full open, control back in. DROP SET the last set. No momentum.', video: 'hip abduction machine glutes' },
       { name: 'Cable Pull-Through', sets: 3, reps: '15-20', rest: '60 sec', note: 'GLUTE FINISHER. Face away from the low cable, rope between the legs, hinge and drive forward squeezing the glutes. Feel cue: this is a hip hinge, not a squat. Squeeze hard at the top. Burns out the glutes to end.', video: 'cable pull through glutes' },
+      { name: 'Incline Bike or Treadmill Walk', sets: 0, reps: '15 min', rest: '', note: 'POST-WORKOUT CARDIO, 15 min. Either the incline bike OR an incline treadmill walk — both work, pick whatever is free. Treadmill walk hits glutes/hamstrings a bit more; bike is zero-impact (better when legs are trashed or joints ache). Keep it Zone 2: steady pace, breathing harder but could still talk. Optional on heavy-fatigue days.', video: 'incline bike cardio zone 2' },
+    ]
+  },
+  {
+    key: 'push', name: 'Sun', label: 'PUSH DAY', title: 'Push', subtitle: 'Chest, Shoulders, Triceps + Core',
+    warmup: [
+      { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
+    ],
+    cooldown: [
+      { name: 'Chest doorway stretch', duration: '2×30 sec', desc: 'Place forearm on door frame, rotate torso away. Stretches pec major. Do both sides.', video: 'chest doorway stretch pec stretch' },
+      { name: 'Overhead triceps stretch', duration: '2×20 sec each arm', desc: 'Raise arm, bend elbow behind head, push down with other hand. Stretches long head.', video: 'overhead triceps stretch' },
+      { name: 'Cross-body shoulder stretch', duration: '2×20 sec each side', desc: 'Pull arm across chest with opposite hand. Rear delt and rotator cuff.', video: 'cross body shoulder stretch' },
+      { name: 'Child\'s pose', duration: '1×45 sec', desc: 'Kneel, sit back on heels, arms extended forward on floor. Decompresses lower back.', video: 'childs pose stretch yoga' },
+    ],
+    exercises: [
+      { name: 'Barbell Bench Press', sets: 4, reps: '5-6', rest: '2-3 min', note: 'STRENGTH. Warm-up: 50%×8, 70%×5, then work sets. Feel cue: push yourself away from the bar, not bar away from you. LAST SET: rest-pause — hit failure, rest 15 sec, squeeze 2-3 more. Add 2.5kg when you hit top of range all 4 sets.', video: 'barbell bench press' },
+      { name: 'Incline Dumbbell Press', sets: 3, reps: '10-12', rest: '90 sec', note: 'HYPERTROPHY. Feel cue: initiate by squeezing pec, not pushing with arms. LOADED STRETCH: pause 1 sec at bottom where chest is maximally stretched — highest stimulus moment. Add weight when you hit 12 reps all 3 sets.', video: 'incline dumbbell press technique upper chest' },
+      { name: 'Cable Chest Fly (low to high)', sets: 3, reps: '12-15', rest: '60 sec', note: 'ISOLATION + LOADED STRETCH. Feel cue: imagine hugging a tree. LOADED STRETCH: fully control cable out to max stretch, pause 1 sec there. DROP SET last set: hit 15 reps, reduce weight 30%, continue to failure.', video: 'cable chest fly' },
+      { name: 'Seated Overhead Press (Smith or DB)', sets: 3, reps: '8-10', rest: '90 sec', note: 'HYPERTROPHY. Feel cue: drive elbows forward and up. Control descent. LAST SET: rest-pause after failure. Add 2.5kg when you hit 10 reps all 3 sets.', video: 'seated overhead press' },
+      { name: 'Cable Lateral Raise', sets: 3, reps: '12-15', rest: '0 - go to Face Pull', note: '⚡ SUPERSET A1 (pair with Face Pull below). Do this, then immediately do the Face Pull, THEN rest. Feel cue: lead with elbows, imagine pouring water sideways. DROP SET on last set.', video: 'cable lateral raise', superset: 'A' },
+      { name: 'Face Pull (rope)', sets: 3, reps: '15-20', rest: '60 sec', note: '⚡ SUPERSET A2 (pair with Lateral Raise above). Do this straight after the lateral raise, THEN rest 60 sec. Feel cue: pull rope apart at face height, elbows high and wide, squeeze rear delts.', video: 'face pull rear delt', superset: 'A' },
+      { name: 'Overhead Triceps Extension', sets: 3, reps: '12', rest: '0 - go to Pushdown', note: '⚡ SUPERSET B1 (pair with Pushdown below). Do this, then immediately do the Pushdown, THEN rest. Feel cue: only forearms move, upper arm fixed vertical. LOADED STRETCH: pause at the stretched bottom.', video: 'overhead triceps extension', superset: 'B' },
+      { name: 'Triceps Pushdown', sets: 3, reps: '12', rest: '60 sec', note: '⚡ SUPERSET B2 (pair with Overhead Extension above). Do this straight after the extension, THEN rest 60 sec. Squeeze and hold 1 sec at full extension.', video: 'triceps pushdown cable', superset: 'B' },
+      { name: 'Cable Crunch', sets: 4, reps: '15-20', rest: '45 sec', note: 'CORE. Feel cue: pull ribs toward hips, not head toward knees. DROP SET last set. Progressive overload every week.', video: 'Jeff Nippard cable crunch abs' },
       { name: 'Incline Bike or Treadmill Walk', sets: 0, reps: '15 min', rest: '', note: 'POST-WORKOUT CARDIO, 15 min. Either the incline bike OR an incline treadmill walk — both work, pick whatever is free. Treadmill walk hits glutes/hamstrings a bit more; bike is zero-impact (better when legs are trashed or joints ache). Keep it Zone 2: steady pace, breathing harder but could still talk. Optional on heavy-fatigue days.', video: 'incline bike cardio zone 2' },
     ]
   }
@@ -3408,8 +3408,9 @@ let videoLoaded = {};
 
 function getTodayDayIndex() {
   const d = new Date().getDay();
-  const map = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6 };
-  return map[d] || 0;
+  // Array is Mon-first: JS Sun(0)->6, Mon(1)->0, Tue(2)->1 ... Sat(6)->5
+  const map = { 0: 6, 1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5 };
+  return map[d];
 }
 
 function formatDate(dateStr) {
@@ -8867,8 +8868,8 @@ const EXERCISE_ALTERNATIVES = {
     { name: 'Single-leg RDL', reps: '10-12 each', note: 'One dumbbell, great for balance + glutes.' },
     { name: 'Seated Leg Curl + Back Extension', reps: '12-15', note: 'Two machines that cover hamstrings if no bar.' },
   ],
-  'Seated Leg Curl': [
-    { name: 'Lying Leg Curl', reps: '10-12', note: 'The other leg curl machine if one is taken.' },
+  'Lying Leg Curl': [
+    { name: 'Seated Leg Curl', reps: '10-12', note: 'The other leg curl machine if one is taken.' },
     { name: 'Nordic Curl / Slider Curl', reps: '8-12', note: 'Bodyweight hamstring curl, brutal.' },
     { name: 'Dumbbell RDL', reps: '10-12', note: 'Hinge movement for hamstrings, just dumbbells.' },
   ],
@@ -9407,6 +9408,22 @@ function supersetPartnerName(day, idx) {
 }
 
 // ---- Gym session timer: track how long you were actually in the gym ----
+// Rough calorie burn for a lifting session. MET ~5 for weights with rest periods,
+// which is the middle of the published range for resistance training.
+function getLatestBodyweight() {
+  try {
+    const all = JSON.parse(localStorage.getItem('measurements') || '[]');
+    const withW = all.filter(e => e.weight).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    if (withW.length) return parseFloat(withW[0].weight);
+  } catch(e) {}
+  return 95; // fallback until a weigh-in is logged
+}
+function estimateSessionBurn(ms) {
+  const hours = ms / 3600000;
+  const kg = getLatestBodyweight();
+  return Math.round(5 * kg * hours);
+}
+
 function sessionKey() {
   return 'gymsession_' + new Date().toISOString().split('T')[0];
 }
@@ -9455,10 +9472,11 @@ function renderSessionTimer() {
     const mins = Math.round((s.end - s.start) / 60000);
     const st = new Date(s.start), en = new Date(s.end);
     const t = d => d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
+    const burn = estimateSessionBurn(s.end - s.start);
     el.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;background:var(--surface);border:1px solid #22c55e;border-radius:10px">
       <div>
-        <div style="font-size:13px;font-weight:700;color:#22c55e">✓ Session ${mins} min</div>
-        <div style="font-size:11px;color:var(--text3);margin-top:2px">${t(st)} to ${t(en)}</div>
+        <div style="font-size:13px;font-weight:700;color:#22c55e">✓ Session ${mins} min · ≈${burn} kcal</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">${t(st)} to ${t(en)} · rough estimate, do not eat it back</div>
       </div>
       <div onclick="resetGymSession()" style="font-size:11px;color:var(--text3);cursor:pointer;touch-action:manipulation;padding:6px">reset</div>
     </div>`;
@@ -9476,7 +9494,7 @@ function renderSessionTimer() {
     el2.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;background:var(--surface);border:1px solid var(--accent);border-radius:10px">
       <div>
         <div style="font-size:14px;font-weight:800;color:var(--accent)">⏱ ${fmtDur(elapsed)} in gym</div>
-        <div style="font-size:11px;color:var(--text3);margin-top:2px">started ${t(st)}</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">started ${t(st)} · ≈${estimateSessionBurn(elapsed)} kcal</div>
       </div>
       <div onclick="stopGymSession()" style="font-size:12px;font-weight:700;color:#000;background:var(--accent);border-radius:8px;padding:8px 12px;cursor:pointer;touch-action:manipulation">Finish</div>
     </div>`;
