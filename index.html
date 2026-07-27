@@ -10870,6 +10870,36 @@ let coachHistory = [];
 let pendingPhotoBase64 = null;
 let pendingPhotoType = null;
 
+// Persist the coach conversation so past questions and answers survive app restarts.
+function loadCoachHistory() {
+  try {
+    const raw = localStorage.getItem('coach_history');
+    coachHistory = raw ? JSON.parse(raw) : [];
+  } catch(e) { coachHistory = []; }
+}
+function saveCoachHistory() {
+  try {
+    // Strip stored image blobs so the history does not bloat localStorage; keep the text.
+    const slim = coachHistory.map(m => {
+      if (Array.isArray(m.content)) {
+        const textPart = m.content.find(c => c.type === 'text');
+        const hadImg = m.content.some(c => c.type === 'image');
+        return { role: m.role, content: (hadImg ? '📷 ' : '') + (textPart ? textPart.text : '') };
+      }
+      return { role: m.role, content: m.content };
+    });
+    // keep the last 100 turns
+    localStorage.setItem('coach_history', JSON.stringify(slim.slice(-100)));
+  } catch(e) {}
+}
+function clearCoachHistory() {
+  coachHistory = [];
+  localStorage.removeItem('coach_history');
+  const messages = document.getElementById('coach-messages');
+  if (messages) messages.innerHTML = '';
+  showToast('Coach history cleared');
+}
+
 function getApiKey() {
   // No hardcoded key (it would leak in the public repo and get disabled by Google).
   // The key lives only in this device's localStorage, pasted by you in the Coach setup.
@@ -10919,6 +10949,21 @@ function initCoachUI() {
     setup.innerHTML = '';
     inputRow.style.display = 'flex';
     photoSection.style.display = 'block';
+    // Reload past conversation so previous questions and answers are visible
+    loadCoachHistory();
+    const messages = document.getElementById('coach-messages');
+    if (messages && messages.children.length === 0 && coachHistory.length) {
+      coachHistory.forEach(m => {
+        const txt = Array.isArray(m.content)
+          ? (m.content.find(c => c.type === 'text')?.text || (m.content.some(c => c.type === 'image') ? '📷 (photo)' : ''))
+          : m.content;
+        if (txt) appendMessage(m.role === 'assistant' ? 'ai' : 'user', txt);
+      });
+      const clearBar = document.createElement('div');
+      clearBar.style.cssText = 'text-align:center;padding:6px 0 2px';
+      clearBar.innerHTML = '<span onclick="clearCoachHistory()" style="font-size:11px;color:var(--text3);text-decoration:underline;cursor:pointer">Clear chat history</span>';
+      messages.insertBefore(clearBar, messages.firstChild);
+    }
   }
 }
 
@@ -11068,6 +11113,7 @@ async function sendCoachMessage(overrideText, photoBase64, photoType) {
       const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response received.';
       coachHistory.push({ role: 'assistant', content: reply });
       appendMessage('ai', reply);
+      saveCoachHistory();
     }
   } catch (err) {
     removeTyping();
