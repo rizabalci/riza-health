@@ -865,7 +865,7 @@
       <div class="macro-stats-grid">
         <div class="macro-stat-card">
           <div class="macro-stat-label">Daily Calories</div>
-          <div class="macro-stat-val calories">2500</div>
+          <div class="macro-stat-val calories">2750</div>
           <div class="macro-stat-unit">kcal / day</div>
         </div>
         <div class="macro-stat-card">
@@ -875,18 +875,18 @@
         </div>
         <div class="macro-stat-card">
           <div class="macro-stat-label">Carbs</div>
-          <div class="macro-stat-val carbs">250-270g</div>
+          <div class="macro-stat-val carbs">270-300g</div>
           <div class="macro-stat-unit">front-load at training</div>
         </div>
         <div class="macro-stat-card">
           <div class="macro-stat-label">Fat</div>
-          <div class="macro-stat-val fat">70-80g</div>
+          <div class="macro-stat-val fat">75-85g</div>
           <div class="macro-stat-unit">hormone minimum</div>
         </div>
       </div>
 
       <div class="meal-section-title">Meal Plan</div>
-      <div style="font-size:11px;color:var(--text3);padding:0 16px 10px;line-height:1.5">Cut target: about 2500 kcal and 190g protein, roughly 500 below maintenance for ~0.5kg a week. Swap proteins freely as long as the grams hold.</div>
+      <div style="font-size:11px;color:var(--text3);padding:0 16px 10px;line-height:1.5">Cut target: about 2750 kcal and 190g protein, roughly 600 below maintenance for ~0.7kg a week at 110kg. Swap proteins freely as long as the grams hold.</div>
 
       <div class="meal-card">
         <div class="meal-header">
@@ -2727,7 +2727,7 @@
 <div class="screen" id="screen-shopping">
   <div style="padding:0 16px 120px">
     <div style="font-size:22px;font-weight:600;letter-spacing:-0.3px;padding:20px 0 4px">🛒 Weekly Shopping List</div>
-    <div style="font-size:13px;color:var(--text3);margin-bottom:20px;line-height:1.5">Based on your 2500 kcal / 190g protein targets. Optimised for Billa/Hofer/Spar Vienna. Tap items to check off as you shop.</div>
+    <div style="font-size:13px;color:var(--text3);margin-bottom:20px;line-height:1.5">Based on your 2750 kcal / 190g protein targets. Optimised for Billa/Hofer/Spar Vienna. Tap items to check off as you shop.</div>
 
     <!-- ACTIONS -->
     <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
@@ -3145,7 +3145,7 @@
 <div class="screen" id="screen-eatout">
   <div style="padding:0 16px 40px">
     <div style="font-size:22px;font-weight:600;letter-spacing:-0.3px;padding:20px 0 4px">🍽️ Eating Out Guide</div>
-    <div style="font-size:13px;color:var(--text3);margin-bottom:6px">Best choices at every restaurant type. Your daily targets: 2500 kcal · 190-200g protein.</div>
+    <div style="font-size:13px;color:var(--text3);margin-bottom:6px">Best choices at every restaurant type. Your daily targets: 2750 kcal · 190-200g protein.</div>
 
     <!-- RESTAURANT TYPE PICKER -->
     <div class="meal-cat-picker" id="eatout-cat-picker" style="padding:8px 0 14px"></div>
@@ -7337,9 +7337,9 @@ function getTodaySupps() {
 // ── HOME SCREEN SUPPLEMENT CARD ────────────────────────────
 const MEAL_PLAN = [
   { name: 'Breakfast', time: '08:00', kcal: 640, p: 39, items: '3 whole eggs + 3 whites, 80g oats, 150g berries' },
-  { name: 'Lunch', time: '13:00', kcal: 740, p: 45, items: '180g salmon or chicken, 60g rice, veg, 1 tbsp olive oil' },
+  { name: 'Lunch', time: '13:00', kcal: 810, p: 46, items: '180g salmon or chicken, 75g rice (dry), veg, 1 tbsp olive oil' },
   { name: 'Around training', time: 'post-workout', kcal: 225, p: 25, items: 'Whey shake + banana' },
-  { name: 'Dinner', time: '19:30', kcal: 760, p: 51, items: '200g beef or turkey, 300g potatoes, big salad' },
+  { name: 'Dinner', time: '19:30', kcal: 840, p: 52, items: '220g beef or turkey, 350g potatoes, big salad' },
   { name: 'Evening', time: '21:30', kcal: 235, p: 26, items: '200g skyr, 20g almonds' },
 ];
 function getMealDoneKey() { return 'meals_done_' + getTodayKey(); }
@@ -7897,7 +7897,7 @@ function drawSleepChart(logs) {
 }
 
 // ── MACRO TRACKER ─────────────────────────────────────────
-const MACRO_TARGETS = { kcal: 2500, protein: 195, carbs: 260, fat: 75 };
+const MACRO_TARGETS = { kcal: 2750, protein: 195, carbs: 290, fat: 80 };
 const MACRO_COLORS = { kcal: '#C8FF00', protein: '#FF8844', carbs: '#4488FF', fat: '#44CC88' };
 
 function getMacroLog() { return JSON.parse(localStorage.getItem('macro_log') || '{}'); }
