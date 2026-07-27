@@ -719,7 +719,7 @@
 <body>
 
 <div class="nav">
-  <div class="nav-logo">Riza Gym <span style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v25 · 27 Jul</span></div>
+  <div class="nav-logo">Riza Gym <span style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v31 · 27 Jul</span></div>
   <div class="nav-week" id="nav-date"></div>
 </div>
 
@@ -750,6 +750,9 @@
 
     <!-- DAILY MEAL PLAN -->
     <div id="home-meal-card" style="margin:0 10px 12px"></div>
+
+    <!-- DAILY NUTRITION TRACKER -->
+    <div id="home-nutrition-card" style="margin:0 10px 12px"></div>
 
     <!-- DAILY POSTURE FIX -->
     <div style="margin:0 10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px">
@@ -920,7 +923,7 @@
         <div class="meal-items">
           <div class="meal-item">180g salmon (or chicken on non-salmon days)</div>
           <div class="meal-item">60g rice (dry)</div>
-          <div class="meal-item">Large portion of vegetables</div>
+          <div class="meal-item">250g vegetables (cooked)</div>
           <div class="meal-item">1 tbsp olive oil</div>
         </div>
         <div class="meal-macros">
@@ -936,16 +939,18 @@
             <div class="meal-name">Around training</div>
             <div class="meal-time">post-workout</div>
           </div>
-          <div class="meal-kcal">~225 kcal</div>
+          <div class="meal-kcal">~450 kcal</div>
         </div>
         <div class="meal-items">
-          <div class="meal-item">Whey shake</div>
+          <div class="meal-item">Whey shake (1 scoop)</div>
+          <div class="meal-item">300ml whole milk (instead of water)</div>
           <div class="meal-item">1 banana</div>
+          <div class="meal-item">1 tbsp peanut butter</div>
         </div>
         <div class="meal-macros">
-          <span class="meal-macro-chip p">P: 25g</span>
-          <span class="meal-macro-chip c">C: 28g</span>
-          <span class="meal-macro-chip f">F: 2g</span>
+          <span class="meal-macro-chip p">P: 38g</span>
+          <span class="meal-macro-chip c">C: 42g</span>
+          <span class="meal-macro-chip f">F: 14g</span>
         </div>
       </div>
 
@@ -3261,14 +3266,11 @@ const DAYS = [
       { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
     ],
     cooldown: [
-      { name: 'Lat stretch (arm overhead, lean)', duration: '2×30 sec each side', desc: 'Hold something sturdy, extend one arm overhead and lean sideways. Full lat stretch.', video: 'lat stretch overhead arm' },
-      { name: 'Biceps wall stretch', duration: '2×20 sec each arm', desc: 'Place palm on wall behind you, arm straight, rotate body away. Stretches biceps and forearm.', video: 'biceps wall stretch' },
-      { name: 'Seated forward fold', duration: '1×45 sec', desc: 'Sit on floor, legs extended, reach forward. Hamstrings and lower back decompression.', video: 'seated forward fold hamstring stretch' },
-      { name: 'Thoracic rotation', duration: '1×10 each side', desc: 'Sit cross-legged, rotate torso fully each side. Unlocks thoracic spine after heavy rows.', video: 'thoracic rotation stretch' },
+      { name: '2 min easy stretch', duration: '2 min', desc: 'Reach one arm overhead and lean to the side for a lat stretch, 30 sec each side. Then let your arms hang and fold forward loosely for 30 sec. Done. Optional, skip if short on time.', video: '' },
     ],
     exercises: [
       { name: 'Deadlift (conventional)', sets: 4, reps: '4-5', rest: '3 min', note: 'STRENGTH. Warm-up: 50%×5, 70%×3, then work sets. Feel cue: push the floor away, not pull the bar up. LAST SET: rest-pause. Add 5kg when you hit top of range all 4 sets.', video: 'conventional deadlift' },
-      { name: 'Pull-up (weighted if possible)', sets: 4, reps: '6-8', rest: '2 min', note: 'STRENGTH/HYPERTROPHY. Feel cue: pull elbows to back pockets, not chin to bar. LOADED STRETCH: dead hang at bottom 1 sec — lats maximally loaded here. Add weight belt when bodyweight is easy.', video: 'pull up' },
+      { name: 'Pull-up (weighted if possible)', sets: 4, reps: '6-8', rest: '2 min', note: 'ASSISTED MACHINE for now: the weight HELPS you, so LESS assist = stronger. Log the assist weight you used. Goal is to lower that number over time. "Best" here shows your least assist. Feel cue: pull elbows to back pockets, not chin to bar. Dead hang 1 sec at the bottom. Once you can do them unassisted, add a belt to load them.', video: 'pull up' },
       { name: 'Chest-Supported DB Row', sets: 3, reps: '10-12', rest: '90 sec', note: 'HORIZONTAL PULL. Feel cue: lead with elbow, not hand. LOADED STRETCH: full arm extension at bottom, pause 1 sec. Squeeze at top 1 sec. No lower back involvement.', video: 'chest supported dumbbell row' },
       { name: 'Face Pull (rope)', sets: 3, reps: '20-25', rest: '45 sec', note: 'ROTATOR CUFF + POSTURE FIX. The #1 move for pulling rounded shoulders back. Feel cue: pull rope apart as you bring to face, externally rotate so knuckles end up beside your ears, SQUEEZE the rear delts and hold 1 sec. Light weight, high reps. Do these every chance you get — they directly fix the slump.', video: 'Jeff Nippard face pull rear delt' },
       { name: 'Reverse Pec Deck (rear delt)', sets: 3, reps: '15-20', rest: '45 sec', note: 'REAR DELTS = POSTURE + WIDTH. Weak rear delts let the shoulders round forward. Feel cue: lead with the elbows, squeeze the shoulder blades, pause 1 sec at the back. Light weight, high reps, no momentum. This is a key posture-fixer.', video: 'reverse pec deck rear delt' },
@@ -3284,10 +3286,7 @@ const DAYS = [
       { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
     ],
     cooldown: [
-      { name: 'Pigeon pose (hip flexor + glute)', duration: '2×45 sec each side', desc: 'One leg bent in front, other extended behind, fold forward. Deep hip and glute stretch. Essential after hip thrusts and squats.', video: 'pigeon pose hip flexor glute stretch' },
-      { name: 'Seated figure-4 stretch', duration: '2×30 sec each side', desc: 'Sit, cross ankle over opposite knee, lean forward. Stretches glute and piriformis.', video: 'figure 4 glute stretch seated' },
-      { name: 'Standing quad stretch', duration: '2×30 sec each leg', desc: 'Stand, pull foot to glute, hold ankle. Balance on one leg. Full quad stretch.', video: 'standing quad stretch technique' },
-      { name: 'Standing hamstring stretch', duration: '2×30 sec each side', desc: 'Heel on a bench, hinge forward keeping back flat. Lengthens hamstrings after RDLs.', video: 'standing hamstring stretch bench' },
+      { name: '2 min easy stretch', duration: '2 min', desc: 'Standing quad stretch: pull one heel to your glute, 30 sec each leg. Then reach for your toes for a hamstring stretch, 30 sec. That covers the legs. Optional.', video: '' },
     ],
     exercises: [
       { name: 'Machine Hip Thrust', sets: 4, reps: '8-10', rest: '2-3 min', note: 'THE #1 GLUTE BUILDER. Back pad on shoulder blades, feet flat. Feel cue: drive through HEELS, squeeze glutes hard, full lockout with ribs down — do not arch the lower back. PAUSE 2 sec at the top of every rep. Add weight when you hit 10 reps all 4 sets.', video: 'hip thrust' },
@@ -3314,8 +3313,7 @@ const DAYS = [
       { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
     ],
     cooldown: [
-      { name: 'Full body stretch circuit', duration: '10 min total', desc: 'Chest, lats, hip flexors, hamstrings, shoulders. 30 seconds each. After hybrid day you need everything.', video: 'full body cool down stretching routine' },
-      { name: 'Foam roll (if available)', duration: '5 min', desc: 'Roll quads, IT band, upper back. John Reed may have foam rollers in the stretching area.', video: 'foam rolling upper back quads technique' },
+      { name: '2 min easy stretch', duration: '2 min', desc: 'A quick full-body loosen: reach overhead and stretch tall, fold forward to your toes, then one gentle twist each side. Two minutes, no equipment. Optional.', video: '' },
     ],
     exercises: [
       { name: 'Incline Dumbbell Press', sets: 3, reps: '10-12', rest: '90 sec', note: 'CHEST MAINTENANCE. LOADED STRETCH: pause 1 sec at bottom. Same weight as Sunday. If weight drops, you need more sleep or food.', video: 'incline dumbbell press technique upper chest' },
@@ -3337,10 +3335,7 @@ const DAYS = [
       { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
     ],
     cooldown: [
-      { name: 'Doorway chest stretch', duration: '2×30 sec', desc: 'Forearm on a doorframe, step through to stretch the chest. Counteracts all the pressing.', video: 'doorway chest stretch pec' },
-      { name: 'Cross-body shoulder stretch', duration: '2×30 sec each arm', desc: 'Pull one arm across your body. Stretches the rear delt and shoulder.', video: 'cross body shoulder stretch' },
-      { name: 'Lat stretch (hang or side reach)', duration: '2×30 sec each side', desc: 'Reach overhead and lean away to lengthen the lats after pulling.', video: 'lat stretch overhead side' },
-      { name: 'Triceps overhead stretch', duration: '2×30 sec each arm', desc: 'Bend one elbow behind your head, push gently with the other hand.', video: 'triceps overhead stretch' },
+      { name: '2 min easy stretch', duration: '2 min', desc: 'Doorway chest stretch 30 sec, then one arm across your body 30 sec each side. Quick shoulder and chest loosen. Optional, skip on a rushed day.', video: '' },
     ],
     exercises: [
       { name: 'Incline Dumbbell Press', sets: 4, reps: '8-12', rest: '90 sec', note: 'UPPER CHEST (the aesthetic shelf). LOADED STRETCH: pause 1 sec at the bottom feeling the chest stretch. Press up and slightly together. Add weight when you hit 12 all 4 sets.', video: 'incline dumbbell press' },
@@ -3360,10 +3355,7 @@ const DAYS = [
       { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
     ],
     cooldown: [
-      { name: 'Pigeon pose', duration: '2×40 sec each side', desc: 'Front shin across the mat, back leg extended, fold forward. The deep glute stretch after a posterior session.', video: 'pigeon pose glute stretch hip opener' },
-      { name: 'Standing hamstring stretch', duration: '2×30 sec each side', desc: 'Heel on a bench, hinge forward with a flat back. Lengthens the hamstrings after RDLs and curls.', video: 'standing hamstring stretch bench' },
-      { name: 'Seated figure-4 stretch', duration: '2×30 sec each side', desc: 'Cross ankle over the opposite knee, lean forward. Stretches glute and piriformis.', video: 'figure 4 glute stretch seated' },
-      { name: 'Child\'s pose', duration: '1×45 sec', desc: 'Kneel, sit back, arms forward. Decompresses the lower back after hip thrusts and deadlifts.', video: 'childs pose stretch yoga' },
+      { name: '2 min easy stretch', duration: '2 min', desc: 'Standing hamstring stretch reaching for your toes 30 sec, then figure-4: cross one ankle over the opposite knee and sit back, 30 sec each side for the glutes. Done. Optional.', video: '' },
     ],
     exercises: [
       { name: 'Machine Hip Thrust', sets: 4, reps: '8-10', rest: '2-3 min', note: 'THE #1 GLUTE BUILDER, second hit of the week. Pad on shoulder blades, feet flat. Feel cue: drive through HEELS, squeeze hard, full lockout with ribs down. PAUSE 2 sec at the top of every rep. Push close to failure.', video: 'hip thrust' },
@@ -3381,10 +3373,7 @@ const DAYS = [
       { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
     ],
     cooldown: [
-      { name: 'Chest doorway stretch', duration: '2×30 sec', desc: 'Place forearm on door frame, rotate torso away. Stretches pec major. Do both sides.', video: 'chest doorway stretch pec stretch' },
-      { name: 'Overhead triceps stretch', duration: '2×20 sec each arm', desc: 'Raise arm, bend elbow behind head, push down with other hand. Stretches long head.', video: 'overhead triceps stretch' },
-      { name: 'Cross-body shoulder stretch', duration: '2×20 sec each side', desc: 'Pull arm across chest with opposite hand. Rear delt and rotator cuff.', video: 'cross body shoulder stretch' },
-      { name: 'Child\'s pose', duration: '1×45 sec', desc: 'Kneel, sit back on heels, arms extended forward on floor. Decompresses lower back.', video: 'childs pose stretch yoga' },
+      { name: '2 min easy stretch', duration: '2 min', desc: 'Just two quick chest and shoulder stretches: stand in a doorway, forearms on the frame, lean through for 30 sec. Then one arm across your body, hold 30 sec each side. That is it. Optional, skip on a rushed day.', video: '' },
     ],
     exercises: [
       { name: 'Barbell Bench Press', sets: 4, reps: '5-6', rest: '2-3 min', note: 'STRENGTH. Warm-up: 50%×8, 70%×5, then work sets. Feel cue: push yourself away from the bar, not bar away from you. LAST SET: rest-pause — hit failure, rest 15 sec, squeeze 2-3 more. Add 2.5kg when you hit top of range all 4 sets.', video: 'barbell bench press' },
@@ -7204,6 +7193,7 @@ function refreshAllSuppViews() {
   if (typeof renderSuppToday === 'function') { try { renderSuppToday(); } catch(e){} }
   if (typeof renderHomeSuppCard === 'function') { try { renderHomeSuppCard(); } catch(e){} }
   if (typeof renderHomeMealCard === 'function') { try { renderHomeMealCard(); } catch(e){} }
+  if (typeof renderHomeNutritionCard === 'function') { try { renderHomeNutritionCard(); } catch(e){} }
   if (typeof renderSuppSchedule === 'function') { try { renderSuppSchedule(); } catch(e){} }
   if (typeof renderSuppStack === 'function') { try { renderSuppStack(); } catch(e){} }
   if (typeof renderSuppAdherence === 'function') { try { renderSuppAdherence(); } catch(e){} }
@@ -7337,9 +7327,9 @@ function getTodaySupps() {
 // ── HOME SCREEN SUPPLEMENT CARD ────────────────────────────
 const MEAL_PLAN = [
   { name: 'Breakfast', time: '08:00', kcal: 640, p: 39, items: '3 whole eggs + 3 whites, 80g oats, 150g berries' },
-  { name: 'Lunch', time: '13:00', kcal: 810, p: 46, items: '180g salmon or chicken, 75g rice (dry), veg, 1 tbsp olive oil' },
-  { name: 'Around training', time: 'post-workout', kcal: 225, p: 25, items: 'Whey shake + banana' },
-  { name: 'Dinner', time: '19:30', kcal: 840, p: 52, items: '220g beef or turkey, 350g potatoes, big salad' },
+  { name: 'Lunch', time: '13:00', kcal: 740, p: 45, items: '180g salmon or chicken, 60g rice (dry), 250g veg, 1 tbsp olive oil' },
+  { name: 'Around training', time: 'post-workout', kcal: 450, p: 38, items: 'Whey + 300ml whole milk, banana, 1 tbsp peanut butter' },
+  { name: 'Dinner', time: '19:30', kcal: 755, p: 49, items: '200g beef or turkey, 300g potatoes, big salad' },
   { name: 'Evening', time: '21:30', kcal: 235, p: 26, items: '200g skyr, 20g almonds' },
 ];
 function getMealDoneKey() { return 'meals_done_' + getTodayKey(); }
@@ -7515,6 +7505,89 @@ function renderHomeMealCard() {
 function toggleHomeMealCard() {
   localStorage.setItem('home_meal_open', localStorage.getItem('home_meal_open') === '0' ? '1' : '0');
   renderHomeMealCard();
+}
+
+// Compact daily food tracker on the home screen: totals, bars, quick-log, jump to full tab.
+function renderHomeNutritionCard() {
+  const card = document.getElementById('home-nutrition-card');
+  if (!card) return;
+  const entries = (typeof getTodayMacros === 'function') ? getTodayMacros() : [];
+  const t = entries.reduce((a, e) => ({
+    kcal: a.kcal + (e.kcal || 0), protein: a.protein + (e.protein || 0),
+    carbs: a.carbs + (e.carbs || 0), fat: a.fat + (e.fat || 0)
+  }), { kcal: 0, protein: 0, carbs: 0, fat: 0 });
+  const kcalPct = Math.min(100, Math.round(t.kcal / MACRO_TARGETS.kcal * 100));
+  const pPct = Math.min(100, Math.round(t.protein / MACRO_TARGETS.protein * 100));
+  const kcalLeft = Math.round(MACRO_TARGETS.kcal - t.kcal);
+  const over = kcalLeft < -250;
+
+  card.innerHTML = `
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:13px 14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:15px">🍽</span>
+          <span style="font-size:13px;font-weight:700">Today's food</span>
+        </div>
+        <span style="font-size:11px;color:${over ? '#f59e0b' : 'var(--text3)'}">${kcalLeft >= 0 ? kcalLeft + ' kcal left' : Math.abs(kcalLeft) + ' over'}</span>
+      </div>
+
+      <div style="margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-bottom:3px"><span>Calories</span><span>${Math.round(t.kcal)} / ${MACRO_TARGETS.kcal}</span></div>
+        <div style="height:6px;background:var(--surface2);border-radius:3px;overflow:hidden"><div style="height:100%;width:${kcalPct}%;background:${over ? '#f59e0b' : 'var(--accent)'};border-radius:3px"></div></div>
+      </div>
+      <div style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-bottom:3px"><span>Protein</span><span>${Math.round(t.protein)} / ${MACRO_TARGETS.protein}g</span></div>
+        <div style="height:6px;background:var(--surface2);border-radius:3px;overflow:hidden"><div style="height:100%;width:${pPct}%;background:#22c55e;border-radius:3px"></div></div>
+      </div>
+
+      <input id="home-food-input" placeholder="Quick log: e.g. 3 eggs and oats" style="width:100%;padding:10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;margin-bottom:8px">
+      <div style="display:flex;gap:8px">
+        <div onclick="quickLogFromHome()" style="flex:1;text-align:center;padding:11px;background:var(--accent);color:#000;border-radius:9px;font-weight:800;font-size:13px;cursor:pointer;touch-action:manipulation">+ Log it</div>
+        <div onclick="switchTab('macros')" style="flex:1;text-align:center;padding:11px;background:var(--surface2);border:1px solid var(--border);color:var(--text2);border-radius:9px;font-weight:600;font-size:13px;cursor:pointer;touch-action:manipulation">📷 Photo / full tab</div>
+      </div>
+      <div id="home-food-status" style="font-size:11px;color:var(--text3);margin-top:6px;min-height:14px"></div>
+    </div>`;
+}
+
+// Quick-log from the home box: estimates with the coach, saves, refreshes.
+async function quickLogFromHome() {
+  const inp = document.getElementById('home-food-input');
+  const status = document.getElementById('home-food-status');
+  if (!inp || !inp.value.trim()) { if (status) status.textContent = 'Type what you ate first.'; return; }
+  const food = inp.value.trim();
+  const key = getApiKey();
+  if (!key) {
+    if (status) status.innerHTML = 'Needs your Gemini key. <span onclick="switchTab(\'coach\')" style="color:var(--accent);font-weight:700;text-decoration:underline;cursor:pointer">Add it in Coach</span>, or use the full tab to type numbers.';
+    return;
+  }
+  if (status) status.textContent = 'Working out the macros for ' + food + '...';
+  try {
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: 'Estimate the nutrition of: ' + food + '. Assume normal portions and any cooking oil. Reply ONLY with JSON: {"name":"short name","kcal":number,"protein":number,"carbs":number,"fat":number}' }] }],
+        generationConfig: { maxOutputTokens: 200, temperature: 0.2 }
+      })
+    });
+    const data = await res.json();
+    if (data.error) { if (status) status.textContent = 'Gemini: ' + (data.error.message || 'error'); return; }
+    const raw = (data.candidates?.[0]?.content?.parts?.[0]?.text || '').replace(/```json|```/g, '').trim();
+    const m = JSON.parse(raw.match(/\{[\s\S]*\}/)[0]);
+    const log = getMacroLog();
+    const today = getTodayKey();
+    if (!log[today]) log[today] = [];
+    log[today].push({ food: m.name || food, kcal: Math.round(m.kcal) || 0, protein: Math.round(m.protein) || 0, carbs: Math.round(m.carbs) || 0, fat: Math.round(m.fat) || 0 });
+    saveMacroLog(log);
+    inp.value = '';
+    if (status) status.innerHTML = `<span style="color:#22c55e;font-weight:700">✓ Saved.</span> ${m.name || food}, ${Math.round(m.kcal)} kcal.`;
+    renderHomeNutritionCard();
+    // re-show status since re-render cleared it
+    setTimeout(() => { const s2 = document.getElementById('home-food-status'); if (s2) s2.innerHTML = `<span style="color:#22c55e;font-weight:700">✓ Saved.</span> ${m.name || food}, ${Math.round(m.kcal)} kcal.`; }, 50);
+    showToast('Logged to today');
+  } catch(e) {
+    if (status) status.textContent = 'Could not estimate that. Use the full tab to enter it manually.';
+  }
 }
 
 function renderHomeSuppCard() {
@@ -8491,14 +8564,17 @@ function initDayPicker() {
   picker.innerHTML = '';
   const todayIdx = getTodayDayIndex();
   const trained = (typeof getTrainedDates === 'function') ? getTrainedDates() : new Set();
-  // Map each day index to its actual date in the CURRENT week (Sun-start to match getDay)
+  // DAYS is Monday-first (index 0 = Monday). Find THIS week's Monday, then each
+  // array index i is Monday + i days. This keeps the ✓ done marks on the right dates.
   const now = new Date();
-  const sundayThisWeek = new Date(now);
-  sundayThisWeek.setDate(now.getDate() - now.getDay()); // back to Sunday
+  const monday = new Date(now);
+  const dow = now.getDay(); // 0=Sun..6=Sat
+  const backToMonday = (dow === 0) ? 6 : (dow - 1); // Sun goes back 6, Mon 0, Tue 1...
+  monday.setDate(now.getDate() - backToMonday);
   DAYS.forEach((day, i) => {
-    // date for this weekday in the current week
-    const dDate = new Date(sundayThisWeek);
-    dDate.setDate(sundayThisWeek.getDate() + i);
+    // date for this weekday in the current week (Monday-first)
+    const dDate = new Date(monday);
+    dDate.setDate(monday.getDate() + i);
     const dStr = dDate.toISOString().split('T')[0];
     const isToday = i === todayIdx;
     const didTrain = trained.has(dStr);
@@ -8596,10 +8672,16 @@ function getLastTimeLog(dayKey, exIdx) {
 }
 
 // Best ever top-set weight for an exercise (for PR detection)
+// Some exercises are "reverse scored": on an assisted machine, LESS weight = stronger.
+function isReverseScored(name) {
+  const n = (name || '').toLowerCase();
+  return /(assist|pull-up \(weighted if possible\)|pull-up|pullup|chin-up|chin up)/.test(n) && !/lat pulldown/.test(n);
+}
 function getBestSet(dayKey, exIdx) {
   const slug = exSlug(exNameFor(dayKey, exIdx));
   const prefixes = [`logn_${dayKey}_${slug}_`, `log_${dayKey}_${exIdx}_`];
-  let bestKg = 0, bestReps = 0;
+  const reverse = isReverseScored(exNameFor(dayKey, exIdx));
+  let bestKg = reverse ? Infinity : 0, bestReps = 0, found = false;
   for (let k in localStorage) {
     let matched = null;
     for (const p of prefixes) { if (k.startsWith(p)) { matched = p; break; } }
@@ -8608,14 +8690,21 @@ function getBestSet(dayKey, exIdx) {
       const log = JSON.parse(localStorage.getItem(k));
       Object.values(log).forEach(s => {
         if (!s) return;
-        const kg = parseFloat(s.kg) || 0;
+        const kg = parseFloat(s.kg);
+        if (isNaN(kg)) return;
         const reps = parseInt(s.reps) || 0;
-        // best = highest weight; if same weight, highest reps at that weight
-        if (kg > bestKg || (kg === bestKg && reps > bestReps)) { bestKg = kg; bestReps = reps; }
+        found = true;
+        if (reverse) {
+          // less assist is better; at same assist, more reps is better
+          if (kg < bestKg || (kg === bestKg && reps > bestReps)) { bestKg = kg; bestReps = reps; }
+        } else {
+          if (kg > bestKg || (kg === bestKg && reps > bestReps)) { bestKg = kg; bestReps = reps; }
+        }
       });
     } catch(e) {}
   }
-  return bestKg > 0 ? { kg: bestKg, reps: bestReps } : null;
+  if (!found) return null;
+  return { kg: bestKg, reps: bestReps, reverse };
 }
 
 function getBestEver(dayKey, exIdx, beforeToday) {
@@ -9048,10 +9137,15 @@ function renderExercises() {
       } else {
         lastTimeHtml = `<div class="last-time-row empty"><span class="last-time-label">First time logging this</span></div>`;
       }
-      // All-time best (PR) — highest weight ever, with reps at that weight
+      // All-time best (PR). For assisted machines, less help = better, shown as "least assist".
       const best = getBestSet(day.key, i);
-      if (best && best.kg) {
-        lastTimeHtml += `<div class="last-time-row" style="border-top:1px dashed var(--border);margin-top:4px;padding-top:6px"><span class="last-time-label" style="color:#f59e0b">🏆 Best ever</span><span class="last-time-sets" style="color:#f59e0b;font-weight:700">${best.kg}kg × ${best.reps || '?'}</span></div>`;
+      if (best && best.kg !== undefined && best.kg !== Infinity) {
+        if (best.reverse) {
+          const label = best.kg === 0 ? 'unassisted!' : `${best.kg}kg assist × ${best.reps || '?'}`;
+          lastTimeHtml += `<div class="last-time-row" style="border-top:1px dashed var(--border);margin-top:4px;padding-top:6px"><span class="last-time-label" style="color:#f59e0b">🏆 Best (least help)</span><span class="last-time-sets" style="color:#f59e0b;font-weight:700">${label}</span></div>`;
+        } else {
+          lastTimeHtml += `<div class="last-time-row" style="border-top:1px dashed var(--border);margin-top:4px;padding-top:6px"><span class="last-time-label" style="color:#f59e0b">🏆 Best ever</span><span class="last-time-sets" style="color:#f59e0b;font-weight:700">${best.kg}kg × ${best.reps || '?'}</span></div>`;
+        }
       }
     }
 
@@ -9087,6 +9181,7 @@ function renderExercises() {
   renderCooldown();
   if (typeof renderHomeSuppCard === 'function') renderHomeSuppCard();
   if (typeof renderHomeMealCard === 'function') renderHomeMealCard();
+  if (typeof renderHomeNutritionCard === 'function') renderHomeNutritionCard();
 }
 
 function toggleCard(i) {
