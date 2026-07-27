@@ -719,7 +719,7 @@
 <body>
 
 <div class="nav">
-  <div class="nav-logo">Riza Gym <span style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v32 · 27 Jul</span></div>
+  <div class="nav-logo">Riza Gym <span style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v33 · 27 Jul</span></div>
   <div class="nav-week" id="nav-date"></div>
 </div>
 
@@ -9152,9 +9152,10 @@ function renderExercises() {
       }
     }
 
+    const isSwim = /swim/i.test(ex.name);
     card.innerHTML = `
-      <div class="ex-header" onclick="toggleCard(${i})">
-        <div class="ex-num">${i+1}</div>
+      <div class="ex-header" onclick="${isSwim ? "switchTab('swimming')" : `toggleCard(${i})`}">
+        <div class="ex-num">${isSwim ? '🏊' : (i+1)}</div>
         <div class="ex-info">
           <div class="ex-name">${ex.name.replace(' SUPERSET', '')}</div>
           <div class="ex-meta">
@@ -9163,10 +9164,10 @@ function renderExercises() {
             <span class="ex-badge">rest ${ex.rest}</span>
           </div>
         </div>
-        ${ex.video ? `<a href="${videoUrl(ex.video)}" target="_blank" onclick="event.stopPropagation()" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;background:#FF0000;border-radius:8px;text-decoration:none;flex-shrink:0;margin-right:8px" title="Watch form video">▶</a>` : ''}
-        <div class="ex-expand">▾</div>
+        ${(ex.video && !isSwim) ? `<a href="${videoUrl(ex.video)}" target="_blank" onclick="event.stopPropagation()" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;background:#FF0000;border-radius:8px;text-decoration:none;flex-shrink:0;margin-right:8px" title="Watch form video">▶</a>` : ''}
+        <div class="ex-expand">${isSwim ? '→' : '▾'}</div>
       </div>
-      <div class="ex-body">
+      <div class="ex-body" ${isSwim ? 'style="display:none"' : ''}>
         ${videoSection}
         <div class="ex-details">
           <div class="ex-stat-row">
