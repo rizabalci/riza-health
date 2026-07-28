@@ -719,7 +719,7 @@
 <body>
 
 <div class="nav">
-  <div class="nav-logo">Riza Gym <span style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v33 · 27 Jul</span></div>
+  <div class="nav-logo">Riza Gym <span style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v35 · 28 Jul</span></div>
   <div class="nav-week" id="nav-date"></div>
 </div>
 
@@ -1894,7 +1894,28 @@
 <div class="screen" id="screen-swimming">
   <div style="padding:0 16px 40px">
     <div style="font-size:22px;font-weight:600;letter-spacing:-0.3px;padding:20px 0 4px">🏊 Swimming Log</div>
-    <div style="font-size:13px;color:var(--text3);margin-bottom:20px">Track sessions, pools, and progress. Stadt Wien membership.</div>
+    <div style="font-size:13px;color:var(--text3);margin-bottom:16px">Track sessions, pools, and progress. Stadt Wien membership.</div>
+
+    <!-- VIENNA POOLS & TICKETS -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:20px">
+      <div style="font-size:13px;font-weight:700;margin-bottom:10px">🎟 Tickets (Wiener Bäder)</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.6">
+        <strong style="color:var(--text)">Day ticket</strong> 8.10 € · buy online, skip the queue (Apple/Google Wallet), valid 7 days<br>
+        <strong style="color:var(--text)">Monatskarte</strong> 48.60 € · 1 month, all city pools · desk only<br>
+        <strong style="color:var(--text)">6-Monatskarte</strong> 170.10 € · best value if consistent (~28 €/mo) · desk only, needs webcam photo + ID<br>
+      </div>
+      <div style="font-size:11px;color:var(--text3);margin-top:8px;line-height:1.5">Longer cards are cash-desk only, not online. Online shop sells only day tickets: reachable from any pool page or the Bäderampel.</div>
+
+      <div style="font-size:13px;font-weight:700;margin:16px 0 8px">🏊 Open pools near you (1st district)</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.6">
+        <strong style="color:var(--text)">Brigittenauer Bad</strong> (20th) · 25m, 4 lanes · ~20-25 min · indoor hall closed 6-26 Jul, outdoor open<br>
+        <strong style="color:var(--text)">Theresienbad</strong> (12th) · U4 to Längenfeldgasse, ~20-25 min · indoor open, go early<br>
+        <strong style="color:var(--text)">Kongressbad</strong> (16th) · large outdoor pool, open now<br>
+        <strong style="color:var(--text)">Amalienbad</strong> (10th) · reopens 3 Aug<br>
+        <strong style="color:var(--text)">Stadthallenbad</strong> (15th) · 50m Olympic, reopens ~17 Aug, best for laps<br>
+      </div>
+      <div style="font-size:11px;color:var(--text3);margin-top:8px;line-height:1.5">Check the Bäderampel (wien.gv.at) for crowding before you go. Aim for early morning for clear lanes.</div>
+    </div>
 
     <!-- LOG FORM -->
     <div class="supp-section-title" style="margin-top:0">Log a session</div>
@@ -9154,7 +9175,7 @@ function renderExercises() {
 
     const isSwim = /swim/i.test(ex.name);
     card.innerHTML = `
-      <div class="ex-header" onclick="${isSwim ? "switchTab('swimming')" : `toggleCard(${i})`}">
+      <div class="ex-header" onclick="toggleCard(${i})">
         <div class="ex-num">${isSwim ? '🏊' : (i+1)}</div>
         <div class="ex-info">
           <div class="ex-name">${ex.name.replace(' SUPERSET', '')}</div>
@@ -9165,9 +9186,9 @@ function renderExercises() {
           </div>
         </div>
         ${(ex.video && !isSwim) ? `<a href="${videoUrl(ex.video)}" target="_blank" onclick="event.stopPropagation()" style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;background:#FF0000;border-radius:8px;text-decoration:none;flex-shrink:0;margin-right:8px" title="Watch form video">▶</a>` : ''}
-        <div class="ex-expand">${isSwim ? '→' : '▾'}</div>
+        <div class="ex-expand">▾</div>
       </div>
-      <div class="ex-body" ${isSwim ? 'style="display:none"' : ''}>
+      <div class="ex-body">
         ${videoSection}
         <div class="ex-details">
           <div class="ex-stat-row">
