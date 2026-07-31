@@ -719,7 +719,7 @@
 <body>
 
 <div class="nav">
-  <div class="nav-logo">Riza Gym <span style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v35 · 28 Jul</span></div>
+  <div class="nav-logo">Riza Gym <span style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v40 · 28 Jul</span></div>
   <div class="nav-week" id="nav-date"></div>
 </div>
 
@@ -748,11 +748,14 @@
     <!-- DAILY SUPPLEMENT SUMMARY -->
     <div id="home-supp-card" style="margin:0 10px 12px"></div>
 
-    <!-- DAILY MEAL PLAN -->
-    <div id="home-meal-card" style="margin:0 10px 12px"></div>
+    <!-- DAILY SUPPLEMENT SUMMARY -->
+    <div id="home-supp-card" style="margin:0 10px 12px"></div>
 
     <!-- DAILY NUTRITION TRACKER -->
     <div id="home-nutrition-card" style="margin:0 10px 12px"></div>
+
+    <!-- DAILY MEAL PLAN -->
+    <div id="home-meal-card" style="margin:0 10px 12px"></div>
 
     <!-- DAILY POSTURE FIX -->
     <div style="margin:0 10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px">
@@ -3193,9 +3196,9 @@
     <div class="tab-icon">📏</div>
     <div class="tab-label">Body</div>
   </div>
-  <div class="tab" id="tab-meals" onclick="switchTab('meals')">
+  <div class="tab" id="tab-macros" onclick="switchTab('macros')">
     <div class="tab-icon">🍽️</div>
-    <div class="tab-label">Meals</div>
+    <div class="tab-label">Nutrition</div>
   </div>
   <div class="tab" id="tab-coach" onclick="switchTab('coach')">
     <div class="tab-icon">🤖</div>
@@ -3230,6 +3233,7 @@
     <div onclick="switchTabAndClose('mobility')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>🤸</span><span style="font-size:13px;font-weight:500">Mobility & Flexibility</span></div>
     <div onclick="switchTabAndClose('calisthenics')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>🤾</span><span style="font-size:13px;font-weight:500">Calisthenics</span></div>
     <div onclick="switchTabAndClose('fertility')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>🌱</span><span style="font-size:13px;font-weight:500">Fertility & Sperm Quality</span></div>
+    <div onclick="switchTabAndClose('meals')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>🥘</span><span style="font-size:13px;font-weight:500">Meal Prep Ideas</span></div>
     <div onclick="switchTabAndClose('loghistory')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📊</span><span style="font-size:13px;font-weight:500">Log History</span></div>
     <div onclick="switchTabAndClose('backup')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>💾</span><span style="font-size:13px;font-weight:500">Backup & Restore</span></div>
     <div onclick="switchTabAndClose('projection')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📉</span><span style="font-size:13px;font-weight:500">Weight Projection</span></div>
@@ -3310,6 +3314,7 @@ const DAYS = [
       { name: '2 min easy stretch', duration: '2 min', desc: 'Standing quad stretch: pull one heel to your glute, 30 sec each leg. Then reach for your toes for a hamstring stretch, 30 sec. That covers the legs. Optional.', video: '' },
     ],
     exercises: [
+      { name: 'Steady Swim (separate session ok)', sets: 0, reps: '30-45 min', rest: '-', note: 'SWIM 2 of 3 this week. Steady continuous laps at a conversational effort. Can be done at a separate time from your lifting (evening, or a different part of the day) so it does not sap your working sets. Great low-impact calorie burn. Log the minutes.', video: 'freestyle swimming technique' },
       { name: 'Machine Hip Thrust', sets: 4, reps: '8-10', rest: '2-3 min', note: 'THE #1 GLUTE BUILDER. Back pad on shoulder blades, feet flat. Feel cue: drive through HEELS, squeeze glutes hard, full lockout with ribs down — do not arch the lower back. PAUSE 2 sec at the top of every rep. Add weight when you hit 10 reps all 4 sets.', video: 'hip thrust' },
       { name: 'Barbell Squat', sets: 3, reps: '6-8', rest: '3 min', note: 'QUADS + GLUTES + STRENGTH. Warm-up: 50%×8, 70%×5, then work sets. Feel cue: spread the floor with your feet — creates knee stability and glute activation. Hit at least parallel depth. Add 2.5kg when you hit 8 reps all 3 sets.', video: 'barbell squat' },
       { name: 'Romanian Deadlift (RDL)', sets: 3, reps: '8-10', rest: '2 min', note: 'GLUTE + HAMSTRING STRETCH. Soft knees, push hips BACK (not down), bar close to legs. LOADED STRETCH: lower until you feel a deep hamstring/glute stretch (mid-shin), pause 1 sec there — this is where the growth happens. Squeeze glutes to stand.', video: 'Jeff Nippard romanian deadlift RDL technique' },
@@ -3317,7 +3322,7 @@ const DAYS = [
       { name: 'Lying Leg Curl', sets: 3, reps: '10-12', rest: '60 sec', note: 'HAMSTRING ISOLATION. Feel cue: curl heels toward glutes, not just bend knees. Press your HIPS DOWN into the pad, do not let them pop up. 3-sec eccentric (slow lower), the stretch on the way down drives growth. DROP SET last set.', video: 'lying leg curl hamstrings form' },
       { name: 'Hip Abduction Machine', sets: 3, reps: '15-20', rest: '60 sec', note: 'GLUTE MEDIUS (side glute = roundness/width). Lean torso slightly forward to bias upper glute. Feel cue: push knees apart slowly, PAUSE 2 sec at full open, control back in. DROP SET last set. No momentum.', video: 'Bret Contreras hip abduction glute medius' },
       { name: 'Standing Calf Raise', sets: 3, reps: '15-20', rest: '45 sec', note: 'CALVES. LOADED STRETCH: 3-sec descent to maximum stretch, pause 1 sec at bottom. No half reps — calves only grow with full range.', video: 'Jeff Nippard calf raise technique' },
-      { name: 'Steady Swim (separate session ok)', sets: 0, reps: '30-45 min', rest: '-', note: 'SWIM 2 of 3 this week. Steady continuous laps at a conversational effort. Can be done at a separate time from your lifting (evening, or a different part of the day) so it does not sap your working sets. Great low-impact calorie burn. Log the minutes.', video: 'freestyle swimming technique' },
+      
       { name: 'Incline Bike or Treadmill Walk', sets: 0, reps: '15 min', rest: '', note: 'POST-WORKOUT CARDIO, 15 min. Either the incline bike OR an incline treadmill walk — both work, pick whatever is free. Treadmill walk hits glutes/hamstrings a bit more; bike is zero-impact (better when legs are trashed or joints ache). Keep it Zone 2: steady pace, breathing harder but could still talk. Optional on heavy-fatigue days.', video: 'incline bike cardio zone 2' },
     ]
   },
@@ -3326,8 +3331,9 @@ const DAYS = [
     warmup: [],
     cooldown: [],
     exercises: [
-      { name: 'Mobility and Stretching', sets: 0, reps: '20-25 min', rest: '-', note: 'Focus on whatever is sore from Mon/Tue. Hip flexors, hamstrings, thoracic spine, shoulders.', video: 'full body mobility stretching routine' },
       { name: 'Easy Recovery Swim', sets: 0, reps: '20-30 min', rest: '-', note: 'SWIM 1 of 3 this week. Relaxed pace, catch your breath between laps. Low-impact, easy on the joints at your weight, and a gentle calorie burn on your recovery day. Any stroke you like. Log the minutes.', video: 'freestyle swimming technique beginner' },
+      { name: 'Mobility and Stretching', sets: 0, reps: '20-25 min', rest: '-', note: 'Focus on whatever is sore from Mon/Tue. Hip flexors, hamstrings, thoracic spine, shoulders.', video: 'full body mobility stretching routine' },
+      
     ]
   },
   {
@@ -3342,7 +3348,7 @@ const DAYS = [
       { name: 'Incline Dumbbell Press', sets: 3, reps: '10-12', rest: '90 sec', note: 'CHEST MAINTENANCE. LOADED STRETCH: pause 1 sec at bottom. Same weight as Sunday. If weight drops, you need more sleep or food.', video: 'incline dumbbell press technique upper chest' },
       { name: 'Pull-up or Lat Pulldown', sets: 4, reps: '8-10', rest: '90 sec', note: 'BACK MAINTENANCE. Feel cue: dead hang at bottom (LOADED STRETCH), drive elbows to back pockets. Full range every rep.', video: 'pull up' },
       { name: 'Arnold Press (dumbbell)', sets: 3, reps: '10-12', rest: '60 sec', note: 'SHOULDER. Feel cue: rotate palms as you press — starts facing you, ends facing forward. Hits all 3 shoulder heads. Control the rotation both ways.', video: 'Jeff Nippard arnold press' },
-      { name: 'Dip (parallel bars)', sets: 3, reps: '8-12', rest: '90 sec', note: 'TRICEP + CHEST. LOADED STRETCH: 3-sec descent to max stretch. LAST SET: rest-pause after failure.', video: 'parallel bar dips' },
+      { name: 'Dip (parallel bars)', sets: 3, reps: '8-12', rest: '90 sec', note: 'TRICEP + CHEST. ASSISTED MACHINE for now: the weight HELPS you, so LESS assist = stronger. Log the assist weight used, goal is to lower it over time. "Best" here shows your least assist. LOADED STRETCH: 3-sec descent to max stretch. LAST SET: rest-pause after failure. Once you can dip unassisted, add a belt to load them.', video: 'parallel bar dips' },
       { name: 'Cable Curl (EZ bar)', sets: 3, reps: '12-15', rest: '60 sec', note: 'BICEP. Feel cue: keep elbows fixed at sides. 3-sec eccentric. DROP SET last set.', video: 'cable ez bar curl biceps' },
       { name: 'Cable Crunch', sets: 4, reps: '15-20', rest: '45 sec', note: 'CORE. Feel cue: pull ribs toward hips. Progressive overload every week. DROP SET last set.', video: 'Jeff Nippard cable crunch abs' },
       { name: 'Lying Leg Raise (floor)', sets: 3, reps: '12-15', rest: '60 sec', note: 'LOWER ABS. Lie on your back, hands under glutes. Feel cue: press lower back into the floor BEFORE lifting so the abs work, not the hip flexors. Slow 3-sec lower, stop before heels touch. Bend knees slightly if needed. Add an ankle weight or hold a light dumbbell between your feet once 15 reps feel easy.', video: 'lying leg raise floor abs technique' },
@@ -3381,13 +3387,14 @@ const DAYS = [
       { name: '2 min easy stretch', duration: '2 min', desc: 'Standing hamstring stretch reaching for your toes 30 sec, then figure-4: cross one ankle over the opposite knee and sit back, 30 sec each side for the glutes. Done. Optional.', video: '' },
     ],
     exercises: [
+      { name: 'Steady Swim (separate session ok)', sets: 0, reps: '30-45 min', rest: '-', note: 'SWIM 3 of 3 this week. Steady continuous laps at a conversational effort. Can be done at a separate time from your lifting (evening, or a different part of the day) so it does not sap your working sets. Great low-impact calorie burn. Log the minutes.', video: 'freestyle swimming technique' },
       { name: 'Machine Hip Thrust', sets: 4, reps: '8-10', rest: '2-3 min', note: 'THE #1 GLUTE BUILDER, second hit of the week. Pad on shoulder blades, feet flat. Feel cue: drive through HEELS, squeeze hard, full lockout with ribs down. PAUSE 2 sec at the top of every rep. Push close to failure.', video: 'hip thrust' },
       { name: 'Romanian Deadlift (RDL)', sets: 4, reps: '8-10', rest: '2 min', note: 'HAMSTRING + GLUTE STRETCH. Soft knees, push hips BACK, bar close to the legs. LOADED STRETCH: lower to a deep stretch at mid-shin, pause 1 sec — this is where hamstrings grow. Squeeze glutes to stand.', video: 'romanian deadlift' },
       { name: 'Lying Leg Curl', sets: 4, reps: '10-12', rest: '75 sec', note: 'HAMSTRING ISOLATION. Feel cue: curl heels toward glutes. Keep your HIPS PRESSED DOWN into the pad, do not let them lift. 3-sec eccentric (slow lower). DROP SET the last set.', video: 'lying leg curl hamstrings form' },
       { name: 'Bulgarian Split Squat', sets: 3, reps: '10-12 each leg', rest: '90 sec', note: 'UNILATERAL GLUTE. Rear foot on a bench, torso leaned slightly FORWARD to bias the glutes. Feel cue: push through the front heel, feel the glute stretch at the bottom. Builds the round, lifted look.', video: 'bulgarian split squat' },
       { name: 'Hip Abduction Machine', sets: 4, reps: '15-20', rest: '60 sec', note: 'GLUTE MEDIUS = side-glute roundness and width. Lean the torso slightly forward to bias the upper glute. PAUSE 2 sec at full open, control back in. DROP SET the last set. No momentum.', video: 'hip abduction machine glutes' },
       { name: 'Cable Pull-Through', sets: 3, reps: '15-20', rest: '60 sec', note: 'GLUTE FINISHER. Face away from the low cable, rope between the legs, hinge and drive forward squeezing the glutes. Feel cue: this is a hip hinge, not a squat. Squeeze hard at the top. Burns out the glutes to end.', video: 'cable pull through glutes' },
-      { name: 'Steady Swim (separate session ok)', sets: 0, reps: '30-45 min', rest: '-', note: 'SWIM 3 of 3 this week. Steady continuous laps at a conversational effort. Can be done at a separate time from your lifting (evening, or a different part of the day) so it does not sap your working sets. Great low-impact calorie burn. Log the minutes.', video: 'freestyle swimming technique' },
+      
       { name: 'Incline Bike or Treadmill Walk', sets: 0, reps: '15 min', rest: '', note: 'POST-WORKOUT CARDIO, 15 min. Either the incline bike OR an incline treadmill walk — both work, pick whatever is free. Treadmill walk hits glutes/hamstrings a bit more; bike is zero-impact (better when legs are trashed or joints ache). Keep it Zone 2: steady pace, breathing harder but could still talk. Optional on heavy-fatigue days.', video: 'incline bike cardio zone 2' },
     ]
   },
@@ -8699,7 +8706,11 @@ function getLastTimeLog(dayKey, exIdx) {
 // Some exercises are "reverse scored": on an assisted machine, LESS weight = stronger.
 function isReverseScored(name) {
   const n = (name || '').toLowerCase();
-  return /(assist|pull-up \(weighted if possible\)|pull-up|pullup|chin-up|chin up)/.test(n) && !/lat pulldown/.test(n);
+  // Assisted machines: more weight = more help = easier, so LOWER is stronger.
+  // Covers assisted pull-ups/chin-ups and parallel-bar dips done on the assist machine.
+  // Excludes lat pulldown, bench dips, and the triceps-press machine (those load normally).
+  if (/lat pulldown|bench dip|chair\/bench|triceps press/.test(n)) return false;
+  return /(assist|pull-up|pullup|chin-up|chin up|dip)/.test(n);
 }
 function getBestSet(dayKey, exIdx) {
   const slug = exSlug(exNameFor(dayKey, exIdx));
@@ -9077,6 +9088,11 @@ function renderExercises() {
     if (ex.superset) {
       card.style.borderLeft = '4px solid #f59e0b';
     }
+    // Swim sessions: distinct blue styling so they read as a separate session, not a gym lift
+    if (/swim/i.test(ex.name)) {
+      card.style.borderLeft = '4px solid #38bdf8';
+      card.style.background = 'rgba(56,189,248,0.06)';
+    }
     const savedLog = getSavedLog(day.key, i);
     const alreadyLogged = isExerciseLoggedToday(day.key, i);
     if (alreadyLogged) card.classList.add('logged');
@@ -9176,11 +9192,12 @@ function renderExercises() {
     const isSwim = /swim/i.test(ex.name);
     card.innerHTML = `
       <div class="ex-header" onclick="toggleCard(${i})">
-        <div class="ex-num">${isSwim ? '🏊' : (i+1)}</div>
+        <div class="ex-num" ${isSwim ? 'style="background:rgba(56,189,248,0.15);color:#38bdf8"' : ''}>${isSwim ? '🏊' : (i+1)}</div>
         <div class="ex-info">
           <div class="ex-name">${ex.name.replace(' SUPERSET', '')}</div>
           <div class="ex-meta">
             <span class="ex-badge sets">${ex.sets}×${ex.reps}</span>
+            ${isSwim ? `<span class="ex-badge" style="background:rgba(56,189,248,0.15);color:#38bdf8;border-color:#38bdf8">🏊 SWIM SESSION, separate from gym</span>` : ''}
             ${ex.superset ? `<span class="ex-badge" style="background:rgba(245,158,11,0.15);color:#f59e0b;border-color:#f59e0b">⚡ superset with ${supersetPartnerName(day, i)}</span>` : (ex.name.indexOf('SUPERSET') !== -1 ? '<span class="ex-badge" style="background:rgba(245,158,11,0.15);color:#f59e0b;border-color:#f59e0b">⚡ superset</span>' : '')}
             <span class="ex-badge">rest ${ex.rest}</span>
           </div>
@@ -9766,6 +9783,56 @@ function finishWorkout() {
   else if (pct > 0) { msg = 'Partial session. Every rep counts.'; }
   else { msg = 'Nothing logged yet. Log your sets to count this as a gym day.'; msgColor = 'var(--muted)'; }
 
+  // ---- THIS WEEK: sessions trained, weekly volume, day dots ----
+  const trained = getTrainedDates();
+  const monday = getMondayOf(new Date());
+  const todayStr = new Date().toISOString().split('T')[0];
+  const dayLabels = ['M','T','W','T','F','S','S'];
+  let weekDots = '', weekSessions = 0;
+  for (let d = 0; d < 7; d++) {
+    const dt = new Date(monday);
+    dt.setDate(monday.getDate() + d);
+    const ds = dt.toISOString().split('T')[0];
+    const isTrained = trained.has(ds);
+    const isToday = ds === todayStr;
+    const isFuture = dt > new Date();
+    if (isTrained) weekSessions++;
+    const bg = isTrained ? 'var(--accent)' : (isFuture ? 'var(--surface2)' : 'var(--border)');
+    const fg = isTrained ? '#000' : 'var(--text3)';
+    weekDots += `<div style="flex:1;text-align:center">
+      <div style="width:26px;height:26px;margin:0 auto;border-radius:50%;background:${bg};color:${fg};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;${isToday ? 'outline:2px solid var(--accent);outline-offset:2px' : ''}">${isTrained ? '✓' : dayLabels[d]}</div>
+    </div>`;
+  }
+  // weekly volume: sum kg*reps across all logs dated this week
+  let weekVolume = 0;
+  for (let k in localStorage) {
+    if (!(k.startsWith('log_') || k.startsWith('logn_'))) continue;
+    const parts = k.split('_');
+    const dateStr = parts[parts.length - 1];
+    if (!dateStr.match(/^\d{4}-\d{2}-\d{2}$/)) continue;
+    const dDate = new Date(dateStr);
+    if (dDate < monday || dDate > new Date()) continue;
+    try {
+      const lg = JSON.parse(localStorage.getItem(k));
+      Object.values(lg).forEach(s => {
+        if (s) weekVolume += (parseFloat(s.kg) || 0) * (parseInt(s.reps) || 0);
+      });
+    } catch(e) {}
+  }
+  const weekTarget = 6; // your training days per week
+  const weekMsg = weekSessions >= weekTarget ? 'Full training week. Excellent.'
+    : weekSessions >= 4 ? `${weekTarget - weekSessions} more to a full week. Keep going.`
+    : `Session ${weekSessions} of ${weekTarget} this week.`;
+  const weekHtml = `
+    <div style="margin:14px 0;padding:14px;background:var(--surface2);border-radius:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+        <div style="font-size:13px;font-weight:700">This week</div>
+        <div style="font-size:11px;color:var(--text3)">${Math.round(weekVolume).toLocaleString()} kg total volume</div>
+      </div>
+      <div style="display:flex;gap:4px;margin-bottom:8px">${weekDots}</div>
+      <div style="font-size:12px;color:var(--accent);font-weight:600;text-align:center">${weekMsg}</div>
+    </div>`;
+
   document.getElementById('finish-content').innerHTML = `
     <div style="text-align:center;margin-bottom:6px">
       <div style="font-size:40px">${pct>=80?'💪':pct>=50?'✅':'📋'}</div>
@@ -9787,6 +9854,7 @@ function finishWorkout() {
       </div>
     </div>
     ${prHtml}
+    ${weekHtml}
     <button onclick="closeFinish()" style="width:100%;padding:14px;background:var(--accent);color:#000;border:none;border-radius:10px;font-size:15px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;margin-top:4px;min-height:50px">Done</button>
     <button onclick="closeFinish();switchTab('progress')" style="width:100%;padding:12px;background:transparent;color:var(--text2);border:none;font-size:13px;cursor:pointer;margin-top:6px">View weekly progress →</button>
   `;
@@ -9795,6 +9863,9 @@ function finishWorkout() {
 
 function closeFinish() {
   document.getElementById('finish-overlay').style.display = 'none';
+  // Clear feedback that the session is done, and get out of the exercise list
+  showToast('Workout saved ✓');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // ===== EXERCISE SWAP (gym busy) =====
