@@ -719,7 +719,7 @@
 <body>
 
 <div class="nav">
-  <div class="nav-logo">Riza Gym <span style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v40 · 28 Jul</span></div>
+  <div class="nav-logo">Riza Gym <span style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v42 · 28 Jul</span></div>
   <div class="nav-week" id="nav-date"></div>
 </div>
 
@@ -4451,31 +4451,42 @@ const MASSAGE_PLACES = [
 
 const MOBILITY_ROUTINE = [
   { group: 'Hamstrings & lower back (touch your toes)', color: '#3b82f6', items: [
-    { name: 'Standing forward fold', time: '60 sec', cue: 'Feet hip-width, soft knees, hinge at the hips and hang. Let your head and arms dangle. Each exhale, sink a little lower. The #1 toe-touch builder.' },
-    { name: 'Seated forward fold', time: '60 sec', cue: 'Sit, legs straight, reach toward your toes with a flat back (lead with the chest, not a rounded spine). Loop a towel around your feet if you cannot reach.' },
-    { name: 'Single-leg hamstring stretch', time: '45 sec each', cue: 'One heel on a low bench or step, hinge forward over the straight leg, back flat. Targets each hamstring individually.' },
-    { name: 'Lying hamstring (with towel/strap)', time: '45 sec each', cue: 'On your back, loop a towel around one foot, straighten the leg toward the ceiling and gently pull. Safest deep hamstring stretch.' },
+    { name: 'Standing forward fold', time: '60 sec', cue: 'Feet hip-width, soft knees, hinge at the hips and hang. Let your head and arms dangle. Each exhale, sink a little lower. The #1 toe-touch builder.', video: 'standing forward fold hamstring stretch how to' },
+    { name: 'Seated forward fold', time: '60 sec', cue: 'Sit, legs straight, reach toward your toes with a flat back (lead with the chest, not a rounded spine). Loop a towel around your feet if you cannot reach.', video: 'seated forward fold stretch proper form' },
+    { name: 'Single-leg hamstring stretch', time: '45 sec each', cue: 'One heel on a low bench or step, hinge forward over the straight leg, back flat. Targets each hamstring individually.', video: 'single leg hamstring stretch bench form' },
+    { name: 'Lying hamstring (with towel/strap)', time: '45 sec each', cue: 'On your back, loop a towel around one foot, straighten the leg toward the ceiling and gently pull. Safest deep hamstring stretch.', video: 'lying hamstring stretch with strap towel' },
+    { name: 'Standing calf stretch (wall lean)', time: '30 sec each', cue: 'Hands on a wall, one leg back straight with the heel down, lean forward. Tight calves quietly limit your squat depth and hamstring flexibility.', video: 'standing calf stretch wall how to' },
+    { name: 'Good morning stretch (bodyweight)', time: '10 slow reps', cue: 'Feet hip-width, soft knees, hinge forward at the hips keeping your back flat, come back up. A dynamic (moving) version of the toe-touch, good before or after the static holds.', video: 'good morning stretch bodyweight hamstring' },
   ]},
   { group: 'Hips (open and loosen)', color: '#22c55e', items: [
-    { name: 'Deep squat hold (Asian squat)', time: '60-90 sec', cue: 'Squat all the way down, heels flat, elbows pushing knees apart. Hold and breathe. Opens hips, ankles and lower back at once. Hold a support if you tip back.' },
-    { name: 'Pigeon pose', time: '60 sec each', cue: 'Front shin across the mat, back leg straight behind, fold forward over the front leg. The deepest glute and hip-flexor opener.' },
-    { name: 'Couch stretch (hip flexor)', time: '45 sec each', cue: 'Rear foot up on a couch/bench, kneel on that leg, push hips forward and stand tall. Undoes desk-sitting tightness.' },
-    { name: 'Butterfly stretch', time: '60 sec', cue: 'Sit, soles of feet together, let knees drop, gently press them down. Opens the inner thighs and groin.' },
-    { name: '90/90 hip switches', time: '8-10 each side', cue: 'Sit with both knees bent at 90 degrees, one in front one to the side, rotate both knees to switch sides. Active hip mobility.' },
+    { name: 'Deep squat hold (Asian squat)', time: '60-90 sec', cue: 'Squat all the way down, heels flat, elbows pushing knees apart. Hold and breathe. Opens hips, ankles and lower back at once. Hold a support if you tip back.', video: 'deep squat hold mobility asian squat how to' },
+    { name: 'Pigeon pose', time: '60 sec each', cue: 'Front shin across the mat, back leg straight behind, fold forward over the front leg. The deepest glute and hip-flexor opener.', video: 'pigeon pose hip stretch beginners form' },
+    { name: 'Couch stretch (hip flexor)', time: '45 sec each', cue: 'Rear foot up on a couch/bench, kneel on that leg, push hips forward and stand tall. Undoes desk-sitting tightness.', video: 'couch stretch hip flexor how to' },
+    { name: 'Butterfly stretch', time: '60 sec', cue: 'Sit, soles of feet together, let knees drop, gently press them down. Opens the inner thighs and groin.', video: 'butterfly stretch groin inner thigh form' },
+    { name: '90/90 hip switches', time: '8-10 each side', cue: 'Sit with both knees bent at 90 degrees, one in front one to the side, rotate both knees to switch sides. Active hip mobility.', video: '90 90 hip switch mobility drill' },
+    { name: 'Kneeling hip flexor stretch', time: '45 sec each', cue: 'Kneel on one knee, other foot forward, tuck your pelvis under and push hips forward gently. A gentler version of the couch stretch, good if that one is too intense yet.', video: 'kneeling hip flexor stretch how to' },
+    { name: 'Frog stretch', time: '60-90 sec', cue: 'On all fours, knees wide, rock hips back slowly. Deep inner-thigh opener, go gently the first few times.', video: 'frog stretch hip mobility how to' },
+    { name: 'Lying figure-4 stretch', time: '45 sec each', cue: 'On your back, cross one ankle over the opposite knee, pull the uncrossed thigh toward your chest. Gentler alternative to pigeon for the glutes.', video: 'lying figure 4 stretch glute how to' },
   ]},
   { group: 'Shoulders & chest (open, fix posture)', color: '#f59e0b', items: [
-    { name: 'Doorway chest stretch', time: '45 sec', cue: 'Forearm on the doorframe at shoulder height, step through. Stretches the chest that pulls your shoulders forward. Do this often, it directly helps your posture.' },
-    { name: 'Cross-body shoulder stretch', time: '30 sec each', cue: 'Pull one straight arm across your chest with the other hand. Rear delt and shoulder.' },
-    { name: 'Overhead triceps + lat stretch', time: '30 sec each', cue: 'Bend one elbow behind your head, gently push with the other hand. Reach and lean for the lat.' },
-    { name: 'Thread the needle', time: '45 sec each', cue: 'On all fours, thread one arm under the body and rotate. Opens the upper back and shoulders.' },
-    { name: 'Shoulder dislocates (band/towel)', time: '10 slow reps', cue: 'Hold a band or towel wide, pass it overhead from front to back and return. Builds overhead shoulder range. Go wide if tight.' },
+    { name: 'Doorway chest stretch', time: '45 sec', cue: 'Forearm on the doorframe at shoulder height, step through. Stretches the chest that pulls your shoulders forward. Do this often, it directly helps your posture.', video: 'doorway chest stretch pec how to' },
+    { name: 'Cross-body shoulder stretch', time: '30 sec each', cue: 'Pull one straight arm across your chest with the other hand. Rear delt and shoulder.', video: 'cross body shoulder stretch rear delt' },
+    { name: 'Overhead triceps + lat stretch', time: '30 sec each', cue: 'Bend one elbow behind your head, gently push with the other hand. Reach and lean for the lat.', video: 'overhead triceps lat stretch form' },
+    { name: 'Thread the needle', time: '45 sec each', cue: 'On all fours, thread one arm under the body and rotate. Opens the upper back and shoulders.', video: 'thread the needle stretch thoracic how to' },
+    { name: 'Shoulder dislocates (band/towel)', time: '10 slow reps', cue: 'Hold a band or towel wide, pass it overhead from front to back and return. Builds overhead shoulder range. Go wide if tight.', video: 'shoulder dislocates band mobility how to' },
+    { name: 'Wall slides', time: '10 slow reps', cue: 'Back against a wall, arms in a goalpost shape, slide them up overhead keeping contact with the wall. Great for shoulder posture and overhead reach.', video: 'wall slides shoulder mobility exercise' },
+    { name: 'Wrist flexor/extensor stretch', time: '30 sec each', cue: 'Arm out straight, gently pull the fingers back then down. Keeps the wrists healthy for pressing and planks.', video: 'wrist flexor extensor stretch how to' },
   ]},
   { group: 'Spine & full body', color: '#a855f7', items: [
-    { name: 'Cat-cow', time: '10 slow reps', cue: 'On all fours, alternate arching and rounding your spine with your breath. Wakes up the whole spine.' },
-    { name: 'Thoracic rotation (open book)', time: '8 each side', cue: 'Lie on your side, knees bent, open the top arm to the other side following it with your eyes. Mid-back rotation.' },
-    { name: 'Child\'s pose', time: '60 sec', cue: 'Kneel, sit back on your heels, reach arms forward. Decompresses the spine and opens the lats.' },
+    { name: 'Cat-cow', time: '10 slow reps', cue: 'On all fours, alternate arching and rounding your spine with your breath. Wakes up the whole spine.', video: 'cat cow stretch spine mobility form' },
+    { name: 'Thoracic rotation (open book)', time: '8 each side', cue: 'Lie on your side, knees bent, open the top arm to the other side following it with your eyes. Mid-back rotation.', video: 'open book thoracic rotation stretch' },
+    { name: 'Child\'s pose', time: '60 sec', cue: 'Kneel, sit back on your heels, reach arms forward. Decompresses the spine and opens the lats.', video: 'childs pose yoga stretch form' },
+    { name: 'Cobra stretch', time: '30-45 sec', cue: 'Lie face down, push your chest up through straight or bent arms, hips staying down. Opens the front of the body after a day of sitting.', video: 'cobra stretch back how to' },
+    { name: 'Standing side bend', time: '20 sec each', cue: 'Reach one arm overhead and lean sideways, feel the stretch down your side (obliques and lats). Simple and often skipped.', video: 'standing side bend stretch how to' },
+    { name: 'Seated spinal twist', time: '30 sec each', cue: 'Sit, cross one leg over, rotate your torso toward the bent knee using your arm as leverage. Good rotational mobility for lifting and swimming.', video: 'seated spinal twist stretch how to' },
   ]},
 ];
+
 
 function getMobilityDoneKey() { return 'mobility_done_' + new Date().toISOString().split('T')[0]; }
 function getMobilityDone() { try { return JSON.parse(localStorage.getItem(getMobilityDoneKey()) || '[]'); } catch(e) { return []; } }
@@ -4509,6 +4520,10 @@ function renderMobility() {
             <div style="font-size:11px;font-weight:700;color:${g.color};white-space:nowrap">${it.time}</div>
           </div>
           <div style="font-size:12px;color:var(--text2);margin-top:4px;line-height:1.45">${it.cue}</div>
+          ${it.video ? `<a href="${videoUrl(it.video)}" target="_blank" onclick="event.stopPropagation()" style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 11px;background:#FF0000;border-radius:6px;text-decoration:none">
+            <span style="font-size:11px;color:#fff">▶</span>
+            <span style="font-size:11px;font-weight:600;color:#fff">Watch how</span>
+          </a>` : ''}
         </div>
       </div>`;
     });
@@ -4524,29 +4539,43 @@ const CALI_SECTIONS = [
     { name: 'Jumping jacks', detail: '30-45 sec', cue: 'Raise the heart rate and get blood into the muscles.', vid: 'jumping jacks warm up' },
     { name: 'Wrist warm-up', detail: '60 sec', cue: 'Essential for calisthenics. Rotate wrists, press palms together, lean weight onto hands gently. Protects against wrist strain in planks and dips.', vid: 'Chris Heria wrist warm up calisthenics' },
     { name: 'Scapular shrugs (on bar or floor)', detail: '10 reps', cue: 'Hang or push position, move only the shoulder blades up and down. Wakes up the scapula for pull and push skills.', vid: 'scapular shrugs calisthenics' },
+    { name: 'Cat-cow', detail: '10 slow reps', cue: 'On all fours, alternate arching and rounding your spine with your breath. Loosens the whole spine before floor work.', vid: 'THENX cat cow warm up' },
+    { name: 'World\'s greatest stretch', detail: '5 each side', cue: 'Lunge forward, drop the back knee, rotate the same-side arm up to the ceiling. One move that opens hips, hamstrings and thoracic spine together.', vid: 'THENX worlds greatest stretch' },
   ]},
   { group: 'Push strength', color: '#ef4444', items: [
+    { name: 'Wall push-up', detail: '3 × 10-15', cue: 'Hands on a wall, easiest push variation. Start here if a normal push-up is still too hard.', vid: 'wall push up beginner' },
     { name: 'Incline push-up → Push-up', detail: '3 × 8-12', cue: 'Start with hands on a bench/table (incline = easier). As you get stronger, lower the surface until you do full floor push-ups. Body straight, elbows ~45 degrees, chest to the surface.', vid: 'Chris Heria perfect push up' },
+    { name: 'Diamond push-up', detail: '3 × 6-10', cue: 'Hands together under your chest forming a diamond. More triceps, once regular push-ups feel easy.', vid: 'THENX diamond push up tutorial' },
     { name: 'Pike push-up', detail: '3 × 5-10', cue: 'Hips up in an upside-down V, lower your head toward the floor. Beginner shoulder-press builder and the first step toward a handstand push-up.', vid: 'THENX pike push up tutorial' },
+    { name: 'Elevated pike push-up', detail: '3 × 5-8', cue: 'Feet up on a bench, same pike position. More weight on the shoulders, the next step after regular pike push-ups.', vid: 'Chris Heria elevated pike push up' },
     { name: 'Bench dips → Parallel bar dips', detail: '3 × 8-12', cue: 'Start with hands on a bench, feet out front. Progress to parallel bars holding your bodyweight. Builds triceps and lower chest.', vid: 'Chris Heria dips tutorial' },
+    { name: 'Wall handstand hold (assisted)', detail: '3 × 15-30 sec', cue: 'Kick up to a wall, belly or back facing it, hold. First real step toward handstand push-ups. Have someone spot you the first few times.', vid: 'THENX wall handstand tutorial beginner' },
   ]},
   { group: 'Pull strength', color: '#22c55e', items: [
     { name: 'Bodyweight row (under a bar/table)', detail: '3 × 8-12', cue: 'Lie under a low bar or sturdy table, pull your chest up to it, body straight. The best beginner pulling move, the more horizontal you are the harder it gets.', vid: 'Chris Heria bodyweight rows' },
     { name: 'Dead hang', detail: '3 × max time', cue: 'Just hang from the bar. Builds the grip and shoulder strength you need for pull-ups. Aim to grow your hang time each week.', vid: 'THENX dead hang' },
+    { name: 'Scapular pull-up', detail: '3 × 6-10', cue: 'Hang, then without bending the elbows, pull your shoulder blades down and together to lift yourself an inch. Teaches the "engage before you pull" pattern.', vid: 'scapular pull up calisthenics' },
     { name: 'Negative pull-up', detail: '3 × 3-5', cue: 'Jump or step to the top of a pull-up (chin over bar), then lower yourself as SLOWLY as possible (aim 3-5 sec). The fastest way to your first pull-up. Also use your assist machine.', vid: 'Chris Heria how to do your first pull up' },
+    { name: 'Australian pull-up (low bar row)', detail: '3 × 8-12', cue: 'Bar at waist height, body straight underneath, feet on the floor, pull chest to bar. Easier than a full row, harder than a table row.', vid: 'THENX australian pull up tutorial' },
+    { name: 'Band-assisted pull-up', detail: '3 × 5-8', cue: 'Loop a resistance band over the bar, foot or knee in the band. Removes just enough bodyweight to let you complete full reps with good form.', vid: 'Chris Heria band assisted pull up' },
   ]},
   { group: 'Legs', color: '#a855f7', items: [
     { name: 'Bodyweight squat', detail: '3 × 15-20', cue: 'Feet shoulder-width, sit back and down, chest up, full depth. Slow and controlled.', vid: 'THENX bodyweight squat' },
     { name: 'Reverse lunge', detail: '3 × 10 each leg', cue: 'Step back into a lunge, front thigh parallel, push back up. Easier on the knees than forward lunges.', vid: 'reverse lunge bodyweight' },
+    { name: 'Assisted pistol squat (holding support)', detail: '3 × 5-8 each leg', cue: 'One leg extended forward, hold a doorframe or pole for balance, squat down on the other leg. The beginner route to a full single-leg squat.', vid: 'Chris Heria assisted pistol squat tutorial' },
     { name: 'Glute bridge → Single-leg bridge', detail: '3 × 15', cue: 'On your back, drive hips up and squeeze the glutes. Progress to one leg at a time.', vid: 'glute bridge bodyweight' },
+    { name: 'Wall sit', detail: '3 × 30-45 sec', cue: 'Back flat against a wall, knees at 90 degrees, hold. Builds the quad endurance that supports squats and lunges.', vid: 'wall sit exercise how to' },
     { name: 'Calf raises', detail: '3 × 20', cue: 'On a step for full range, rise onto the toes, slow lower into a stretch.', vid: 'bodyweight calf raise' },
   ]},
   { group: 'Core & skills (the fun Heria stuff)', color: '#f59e0b', items: [
     { name: 'Plank → Plank reaches', detail: '3 × 30-45 sec', cue: 'Forearms down, body dead straight, brace the abs. Progress by reaching one arm forward at a time.', vid: 'Chris Heria plank' },
     { name: 'Hollow body hold', detail: '3 × 20-30 sec', cue: 'On your back, lower back pressed down, arms and legs extended and lifted slightly. The foundation of every calisthenics skill. Bend knees to make it easier.', vid: 'THENX hollow body hold' },
+    { name: 'Hollow body rock', detail: '3 × 10-15', cue: 'Same hollow position, gently rock back and forth without losing the shape. Builds the core control skills need.', vid: 'THENX hollow body rocks tutorial' },
     { name: 'Tuck L-sit (on floor or bars)', detail: '3 × 10-20 sec', cue: 'Hands on the floor or parallettes, lift your body with knees tucked to your chest. Progress toward straightening the legs into a full L-sit.', vid: 'Chris Heria L sit tutorial' },
     { name: 'Leg raises (lying → hanging)', detail: '3 × 12-15', cue: 'Start lying on the floor (hands under glutes, press lower back down). Progress to hanging knee raises on a bar.', vid: 'Chris Heria leg raises' },
     { name: 'Pseudo planche lean', detail: '3 × 15-20 sec', cue: 'In a push-up position, lean your shoulders forward past your hands onto your wrists. The first building block toward the planche. Go only as far as your wrists allow.', vid: 'THENX pseudo planche lean tutorial' },
+    { name: 'Frog stand (crow pose)', detail: '3 × 10-20 sec', cue: 'Hands on the floor, knees resting on the backs of your upper arms, lean forward until feet lift. First balance skill on the way to a handstand.', vid: 'Chris Heria frog stand crow pose tutorial' },
+    { name: 'Skin the cat (on rings or bar, easy)', detail: '3 × 3-5', cue: 'Hang, tuck knees to chest and roll back and through into an inverted hang, then return. Great shoulder mobility and a fun beginner skill. Go slow and controlled.', vid: 'THENX skin the cat tutorial beginner' },
   ]},
 ];
 
