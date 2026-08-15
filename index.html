@@ -41,7 +41,6 @@
   .nav-week { font-size: 12px; color: var(--text3); font-family: 'DM Mono', monospace; }
 
   /* BOTTOM TAB BAR */
-  .tabbar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: var(--surface); border-top: 1px solid var(--border); display: flex; height: 60px; }
   .tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; transition: all 0.15s; border: none; background: none; color: var(--text3); font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.2px; }
   .tab-bar { position: fixed; bottom: 0; left: 0; right: 0; height: calc(60px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: var(--bg); border-top: 1px solid var(--border); display: flex; align-items: stretch; z-index: 100; }
   .tab.active { color: var(--accent); }
@@ -56,6 +55,10 @@
   /* SCREENS */
   .screen { display: none; }
   .screen.active { display: block; }
+  /* Nothing inside a screen may collapse its margin up past .main's padding,
+     which is what lets the first card slide under the fixed header. */
+  .screen > * { overflow: visible; }
+  .screen.active { padding-top: 1px; margin-top: -1px; }
 
   /* WORKOUT SCREEN */
   .day-header { padding: 20px 16px 12px; }
@@ -658,8 +661,10 @@
   /* MOBILE OPTIMIZATIONS */
   /* Safe area insets for notch/home bar phones */
   .nav { padding-top: max(0px, env(safe-area-inset-top)); height: calc(56px + env(safe-area-inset-top)); }
-  .tabbar { padding-bottom: env(safe-area-inset-bottom); height: calc(60px + env(safe-area-inset-bottom)); }
-  .main { padding-top: calc(72px + env(safe-area-inset-top)); padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .tab-bar { padding-bottom: env(safe-area-inset-bottom); height: calc(60px + env(safe-area-inset-bottom)); }
+  /* Clear the fixed nav (56px + notch) and the fixed tab bar (60px + home bar),
+     with breathing room so content never sits under either. */
+  .main { padding-top: calc(72px + env(safe-area-inset-top)); padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
   .coach-input-row { bottom: calc(60px + env(safe-area-inset-bottom)); }
   .timer-overlay { padding-bottom: env(safe-area-inset-bottom); }
   .more-menu-inner { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
@@ -719,7 +724,7 @@
 <body>
 
 <div class="nav">
-  <div class="nav-logo">Riza Gym <span style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v43 · 3 Aug</span></div>
+  <div class="nav-logo">Riza Gym <span style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v53 · 9 Aug</span></div>
   <div class="nav-week" id="nav-date"></div>
 </div>
 
@@ -745,17 +750,14 @@
     <!-- WARM-UP SECTION -->
     <div id="warmup-section"></div>
 
-    <!-- DAILY SUPPLEMENT SUMMARY -->
-    <div id="home-supp-card" style="margin:0 10px 12px"></div>
+    <div class="exercise-list" id="exercise-list"></div>
 
-    <!-- DAILY SUPPLEMENT SUMMARY -->
-    <div id="home-supp-card" style="margin:0 10px 12px"></div>
+    <!-- COOLDOWN SECTION -->
+    <div id="cooldown-section" style="margin-top:4px"></div>
 
-    <!-- DAILY NUTRITION TRACKER -->
-    <div id="home-nutrition-card" style="margin:0 10px 12px"></div>
-
-    <!-- DAILY MEAL PLAN -->
-    <div id="home-meal-card" style="margin:0 10px 12px"></div>
+    <div style="padding:8px 10px 24px">
+      <button onclick="finishWorkout()" style="width:100%;padding:16px;background:var(--accent);color:#000;border:none;border-radius:12px;font-size:16px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;touch-action:manipulation;min-height:54px">🏁 Finish Workout</button>
+    </div>
 
     <!-- DAILY POSTURE FIX -->
     <div style="margin:0 10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px">
@@ -781,17 +783,9 @@
       </div>
       <div style="font-size:11px;color:var(--text3);line-height:1.5;margin-top:10px">Tight chest from sitting + weak upper back = forward shoulders. This reverses it.</div>
     </div>
-
-    <div class="exercise-list" id="exercise-list"></div>
-
-    <!-- COOLDOWN SECTION -->
-    <div id="cooldown-section" style="margin-top:4px"></div>
-
-    <div style="padding:8px 10px 24px">
-      <button onclick="finishWorkout()" style="width:100%;padding:16px;background:var(--accent);color:#000;border:none;border-radius:12px;font-size:16px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;touch-action:manipulation;min-height:54px">🏁 Finish Workout</button>
-    </div>
   </div>
 
+  <!-- DAILY EXTRAS SCREEN: supplements, nutrition, meals, posture (moved off the workout screen to keep it clean) -->
   <!-- MEAL EDITOR MODAL -->
   <div id="meal-edit-overlay" style="display:none;position:fixed;inset:0;z-index:320;background:rgba(0,0,0,0.65);align-items:center;justify-content:center;padding:18px" onclick="if(event.target===this)closeMealEditor()">
     <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;width:100%;max-width:420px;max-height:85vh;overflow-y:auto;padding:18px">
@@ -904,8 +898,8 @@
         </div>
         <div class="meal-items">
           <div class="meal-item">3 whole eggs + 3 egg whites</div>
-          <div class="meal-item">80g oats (dry)</div>
-          <div class="meal-item">150g berries</div>
+          <div class="meal-item">40g oats (dry)</div>
+          <div class="meal-item">1 tbsp peanut butter (stirred into the oats)</div>
           <div class="meal-item">Coffee</div>
         </div>
         <div class="meal-macros">
@@ -983,11 +977,11 @@
             <div class="meal-name">Evening</div>
             <div class="meal-time">21:30</div>
           </div>
-          <div class="meal-kcal">~235 kcal</div>
+          <div class="meal-kcal">~300 kcal</div>
         </div>
         <div class="meal-items">
           <div class="meal-item">200g skyr</div>
-          <div class="meal-item">20g almonds</div>
+          <div class="meal-item">30g almonds</div>
         </div>
         <div class="meal-macros">
           <span class="meal-macro-chip p">P: 26g</span>
@@ -1328,15 +1322,6 @@
     </div>
   </div>
 
-<!-- HABITS SCREEN -->
-<div class="screen" id="screen-habits">
-  <div style="padding:0 16px 40px">
-    <div style="font-size:22px;font-weight:600;letter-spacing:-0.3px;padding:20px 0 4px">✅ Daily Habits</div>
-    <div style="font-size:13px;color:var(--text3);margin-bottom:16px;line-height:1.6">The non-negotiables that compound over time. Track daily, review weekly.</div>
-    <div id="habits-today"></div>
-    <div id="habits-grid-section" style="margin-top:20px"></div>
-  </div>
-</div>
 
 <!-- STATS DASHBOARD SCREEN -->
 <div class="screen" id="screen-stats">
@@ -3192,9 +3177,9 @@
     <div class="tab-icon">🏋️</div>
     <div class="tab-label">Workout</div>
   </div>
-  <div class="tab" id="tab-measurements" onclick="switchTab('measurements')">
-    <div class="tab-icon">📏</div>
-    <div class="tab-label">Body</div>
+  <div class="tab" id="tab-supplements" onclick="switchTab('supplements')">
+    <div class="tab-icon">💊</div>
+    <div class="tab-label">Supps</div>
   </div>
   <div class="tab" id="tab-macros" onclick="switchTab('macros')">
     <div class="tab-icon">🍽️</div>
@@ -3218,13 +3203,11 @@
 <div id="more-menu" style="display:none;position:fixed;bottom:calc(60px + env(safe-area-inset-bottom));right:0;left:0;z-index:200;background:var(--surface);border-top:1px solid var(--border);padding:8px 16px 12px" class="more-menu-inner">
   <div style="font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:10px">More screens</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-    <div onclick="switchTabAndClose('habits')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>✅</span><span style="font-size:13px;font-weight:500">Habits</span></div>
     <div onclick="switchTabAndClose('stats')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📊</span><span style="font-size:13px;font-weight:500">Stats</span></div>
     <div onclick="switchTabAndClose('photos')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📸</span><span style="font-size:13px;font-weight:500">Progress Photos</span></div>
     <div onclick="switchTabAndClose('progress')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📈</span><span style="font-size:13px;font-weight:500">Progress</span></div>
-    <div onclick="switchTabAndClose('checkin')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📋</span><span style="font-size:13px;font-weight:500">Check-in</span></div>
     <div onclick="switchTabAndClose('macros')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>🥗</span><span style="font-size:13px;font-weight:500">Nutrition</span></div>
-    <div onclick="switchTabAndClose('supplements')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>💊</span><span style="font-size:13px;font-weight:500">Supplements</span></div>
+    <div onclick="switchTabAndClose('measurements')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📏</span><span style="font-size:13px;font-weight:500">Body & Measurements</span></div>
     <div onclick="switchTabAndClose('calendar')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📅</span><span style="font-size:13px;font-weight:500">Calendar</span></div>
     <div onclick="switchTabAndClose('myclubs')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>🎟️</span><span style="font-size:13px;font-weight:500">myClubs</span></div>
     <div onclick="switchTabAndClose('massage')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>💆</span><span style="font-size:13px;font-weight:500">Massage Guide</span></div>
@@ -3466,10 +3449,10 @@ function switchTab(name) {
   if (document.getElementById('tab-' + name)) document.getElementById('tab-' + name).classList.add('active');
   // Run the screen's init safely — a single failure must not freeze navigation
   const inits = {
-    progress: renderProgress, checkin: () => { renderCheckinHistory(); renderWeightProjection(); },
+    progress: renderProgress,
     coach: initCoachUI, meals: initMeals, confession: renderConfessionHistory,
     measurements: initMeasurements, supplements: initSupplements, water: initWater,
-    calendar: initCalendar, sleep: initSleep, macros: initMacroTracker, habits: initHabits,
+    calendar: initCalendar, sleep: initSleep, macros: initMacroTracker,
     stats: initStats, photos: initPhotos, homeworkout: initHomeWorkout, tennis: initTennis,
     swimming: initSwimming, sauna: initSauna, strengthlog: initStrengthLog, eatout: initEatout,
     tools: renderDeloadCycleTracker, massage: initMassageGuide, myclubs: initMyClubs,
@@ -7386,11 +7369,11 @@ function getTodaySupps() {
 
 // ── HOME SCREEN SUPPLEMENT CARD ────────────────────────────
 const MEAL_PLAN = [
-  { name: 'Breakfast', time: '08:00', kcal: 640, p: 39, items: '3 whole eggs + 3 whites, 80g oats, 150g berries' },
+  { name: 'Breakfast', time: '08:00', kcal: 525, p: 41, items: '3 whole eggs + 3 whites, 40g oats, 1 tbsp peanut butter' },
   { name: 'Lunch', time: '13:00', kcal: 740, p: 45, items: '180g salmon or chicken, 60g rice (dry), 250g veg, 1 tbsp olive oil' },
   { name: 'Around training', time: 'post-workout', kcal: 450, p: 38, items: 'Whey + 300ml whole milk, banana, 1 tbsp peanut butter' },
   { name: 'Dinner', time: '19:30', kcal: 755, p: 49, items: '200g beef or turkey, 300g potatoes, big salad' },
-  { name: 'Evening', time: '21:30', kcal: 235, p: 26, items: '200g skyr, 20g almonds' },
+  { name: 'Evening', time: '21:30', kcal: 300, p: 27, items: '200g skyr, 30g almonds' },
 ];
 function getMealDoneKey() { return 'meals_done_' + getTodayKey(); }
 function getMealsDone() { try { return JSON.parse(localStorage.getItem(getMealDoneKey()) || '{}'); } catch(e) { return {}; } }
@@ -9984,13 +9967,14 @@ function renderGymWeekly() {
       const parts = k.split('_');
       const date = parts[parts.length - 1];
       const dayKey = parts[1];
-      const exIdx = parseInt(parts[2]);
+      // Works for both key formats: index for legacy logs, slug for name-based logs.
+      const exRef = parts.slice(2, parts.length - 1).join('_');
       const data = JSON.parse(localStorage.getItem(k));
       // count as logged only if at least one set has kg or reps entered
       const hasData = Object.values(data).some(s => s && (s.kg || s.reps));
       if (!hasData) continue;
       if (!perDate[date]) perDate[date] = { dayKey, ex: new Set() };
-      perDate[date].ex.add(exIdx);
+      perDate[date].ex.add(exRef);
     } catch(e) {}
   }
 
@@ -10106,13 +10090,28 @@ function renderProgress() {
         const parts = k.split('_');
         const date = parts[parts.length - 1];
         const dayKey = parts[1];
-        const exIdx = parseInt(parts[2]);
         const day = DAYS.find(d => d.key === dayKey);
         if (!day) continue;
-        const ex = day.exercises[exIdx];
-        if (!ex) continue;
+
+        // Two key formats exist:
+        //   log_{dayKey}_{index}_{date}   (legacy, index-based)
+        //   logn_{dayKey}_{slug}_{date}   (current, name-based)
+        // Resolve the exercise name from whichever we have.
+        const ref = parts.slice(2, parts.length - 1).join('_');
+        let exName = null;
+        if (k.startsWith('logn_')) {
+          const found = day.exercises.find(e => exSlug(e.name) === ref);
+          // Fall back to the slug itself so a renamed/swapped exercise still shows
+          exName = found ? found.name : ref.replace(/-/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase());
+        } else {
+          const ex = day.exercises[parseInt(ref)];
+          if (!ex) continue;
+          exName = ex.name;
+        }
+        if (!exName) continue;
+
         const data = JSON.parse(localStorage.getItem(k));
-        all.push({ date, dayKey, dayTitle: day.title, exName: ex.name, data });
+        all.push({ date, dayKey, dayTitle: day.title, exName, data });
       } catch(e) {}
     }
   }
@@ -10173,13 +10172,21 @@ function getAllLogs() {
       const parts = k.split('_');
       const date = parts[parts.length - 1];
       const dayKey = parts[1];
-      const exIdx = parseInt(parts[2]);
       const day = DAYS.find(d => d.key === dayKey);
       if (!day) continue;
-      const ex = day.exercises[exIdx];
-      if (!ex) continue;
+      const ref = parts.slice(2, parts.length - 1).join('_');
+      let exName = null;
+      if (k.startsWith('logn_')) {
+        const found = day.exercises.find(e => exSlug(e.name) === ref);
+        exName = found ? found.name : ref.replace(/-/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase());
+      } else {
+        const ex = day.exercises[parseInt(ref)];
+        if (!ex) continue;
+        exName = ex.name;
+      }
+      if (!exName) continue;
       const data = JSON.parse(localStorage.getItem(k));
-      all.push({ date, dayKey, exName: ex.name, data });
+      all.push({ date, dayKey, exName, data });
     } catch(e) {}
   }
   return all;
@@ -10861,7 +10868,49 @@ const MEALS = [
   { cat: ['Breakfast', 'High Protein'], name: 'High-Protein Banana Oats', desc: 'Overnight oats with protein powder. Prep night before, eat cold.', kcal: 480, protein: 36, carbs: 58, fat: 10, steps: '1. Combine 80g oats, 1 scoop vanilla whey, 200ml milk, 1 banana mashed, 1 tbsp chia seeds in a jar.\n2. Stir well. Refrigerate overnight.\n3. Eat cold in morning. Add berries on top. No cooking needed.', video: 'overnight oats protein powder recipe' },
   { cat: ['Dinner', 'High Protein'], name: 'Baked Cod + Tomato Olive Sauce', desc: 'Mediterranean white fish. Easy, high protein, anti-inflammatory.', kcal: 380, protein: 44, carbs: 12, fat: 14, steps: '1. Place 2 cod fillets in oven dish. Season with salt, pepper, olive oil.\n2. Make sauce: sauté garlic, cherry tomatoes, black olives, capers, white wine 5 min.\n3. Pour over cod. Bake at 200C for 15-18 min. Serve with crusty bread or lentils.', video: 'baked cod tomato olive Mediterranean recipe' },
   { cat: ['Snack', 'High Protein'], name: 'Ricotta + Walnut + Honey', desc: 'High-protein Italian snack. Satisfying, 5 min, no cooking.', kcal: 280, protein: 18, carbs: 14, fat: 16, steps: '1. Spoon 150g ricotta into a bowl.\n2. Top with a small handful of walnuts and a drizzle of honey.\n3. Optional: add cinnamon or vanilla. Eat as a snack or light dessert. Good post-workout if you need fast carbs + protein.', video: 'ricotta healthy snack ideas' },
-  { cat: ['Lunch', 'High Protein'], name: 'Turkey Lettuce Tacos', desc: 'Zero-carb taco shells using butter lettuce. Quick and crunchy.', kcal: 390, protein: 40, carbs: 10, fat: 20, steps: '1. Brown 300g lean turkey mince with cumin, smoked paprika, garlic, onion.\n2. Wash and dry large butter lettuce leaves — these are your shells.\n3. Fill each leaf with turkey, diced tomato, avocado, lime, hot sauce. Eat immediately.', video: 'turkey lettuce taco wrap low carb recipe' }
+  { cat: ['Lunch', 'High Protein'], name: 'Turkey Lettuce Tacos', desc: 'Zero-carb taco shells using butter lettuce. Quick and crunchy.', kcal: 390, protein: 40, carbs: 10, fat: 20, steps: '1. Brown 300g lean turkey mince with cumin, smoked paprika, garlic, onion.\n2. Wash and dry large butter lettuce leaves — these are your shells.\n3. Fill each leaf with turkey, diced tomato, avocado, lime, hot sauce. Eat immediately.', video: 'turkey lettuce taco wrap low carb recipe' },
+  { cat: ['Quick', 'High Protein'], name: 'Tuna Mayo Rice Bowl', desc: 'Five minutes, one bowl, no cooking if the rice is pre-cooked.', kcal: 520, protein: 42, carbs: 55, fat: 14, steps: '1. Drain 2 tins of tuna, mix with 1 tbsp light mayo, squeeze of lemon, black pepper.\\n2. Spoon over 200g cooked rice (microwave pouch is fine).\\n3. Top with spring onion, cucumber, soy sauce, sesame seeds.', video: 'tuna mayo rice bowl recipe' },
+  { cat: ['Quick', 'High Protein'], name: 'Cottage Cheese Toast', desc: 'Ninety seconds. High protein breakfast when you are running late.', kcal: 340, protein: 28, carbs: 32, fat: 10, steps: '1. Toast 2 slices wholegrain bread.\\n2. Spread 200g cottage cheese thickly over both.\\n3. Top with sliced tomato, olive oil, salt, pepper, chili flakes. Or go sweet with honey and cinnamon.', video: 'cottage cheese toast high protein' },
+  { cat: ['Quick', 'High Protein'], name: 'Microwave Egg Mug', desc: 'Two minutes, one mug, no pan. Genuinely useful on a rushed morning.', kcal: 300, protein: 26, carbs: 4, fat: 20, steps: '1. Crack 3 eggs into a large mug, whisk with a fork.\\n2. Add a handful of grated cheese, diced ham, salt and pepper.\\n3. Microwave 60 sec, stir, then 30-45 sec more until just set. Do not overcook.', video: 'microwave egg mug scramble recipe' },
+  { cat: ['Quick', 'High Protein'], name: 'Smoked Salmon Skyr Bagel', desc: 'No cooking at all. Assembles in three minutes.', kcal: 450, protein: 38, carbs: 42, fat: 14, steps: '1. Halve and toast a wholemeal bagel.\\n2. Spread 100g plain skyr on both halves instead of cream cheese, saves fat and adds protein.\\n3. Layer 100g smoked salmon, red onion, capers, dill, lots of black pepper and lemon.', video: 'smoked salmon bagel high protein' },
+  { cat: ['Quick', 'Low Carb'], name: 'Prawn and Avocado Plate', desc: 'Ten minutes, no cooking if you buy cooked prawns.', kcal: 400, protein: 36, carbs: 10, fat: 24, steps: '1. Arrange 250g cooked king prawns on a plate.\\n2. Slice one avocado alongside, add cherry tomatoes and rocket.\\n3. Dress with olive oil, lemon juice, garlic, salt. Add chili if you like heat.', video: 'prawn avocado salad recipe' },
+  { cat: ['Quick', 'High Protein'], name: 'Chicken Shawarma Wrap (leftovers)', desc: 'Built from batch-cooked chicken. Five minutes.', kcal: 540, protein: 46, carbs: 48, fat: 16, steps: '1. Warm a large wholemeal wrap in a dry pan 30 sec each side.\\n2. Fill with 180g pre-cooked spiced chicken, shredded lettuce, tomato, red onion, pickles.\\n3. Drizzle garlic yogurt sauce (yogurt, crushed garlic, lemon, salt). Roll tight.', video: 'chicken shawarma wrap recipe' },
+  { cat: ['Quick', 'Snack'], name: 'Protein Iced Coffee', desc: 'Two minutes. Covers a snack and a coffee at once.', kcal: 190, protein: 28, carbs: 8, fat: 4, steps: '1. Brew a double espresso, let it cool, or use cold brew.\\n2. Blend with 1 scoop vanilla or chocolate whey, 200ml milk, and ice.\\n3. Pour over more ice. Good mid-afternoon when you are hungry but not for a meal.', video: 'protein iced coffee recipe' },
+  { cat: ['Batch Cook', 'High Protein'], name: 'Chicken Thigh Traybake (4 portions)', desc: 'One tray, forty minutes, four dinners. Minimum effort batch cooking.', kcal: 520, protein: 44, carbs: 38, fat: 20, steps: '1. Toss 8 chicken thighs with olive oil, paprika, garlic powder, oregano, salt.\\n2. Spread on a large tray with 800g halved baby potatoes, peppers, red onion.\\n3. Roast at 200C for 40 min, turning once. Divide into 4 containers. Keeps 4 days.', video: 'chicken thigh traybake meal prep' },
+  { cat: ['Batch Cook', 'High Protein'], name: 'Beef and Bean Chili (5 portions)', desc: 'Cooks itself in one pot. Freezes well, tastes better on day two.', kcal: 480, protein: 42, carbs: 40, fat: 16, steps: '1. Brown 750g lean beef mince with onion and garlic in a large pot.\\n2. Add 2 tins chopped tomatoes, 2 tins kidney beans, tomato puree, cumin, paprika, chili, oregano.\\n3. Simmer 40 min uncovered. Divide into 5 containers. Serve with rice or on its own.', video: 'beef chili meal prep batch cook' },
+  { cat: ['Batch Cook', 'High Protein'], name: 'Turkey Meatballs in Tomato Sauce (5 portions)', desc: 'Make Sunday, eat all week. Good with pasta, rice or just vegetables.', kcal: 440, protein: 46, carbs: 24, fat: 18, steps: '1. Mix 800g turkey mince with 1 egg, 50g breadcrumbs, grated onion, garlic, parsley, salt.\\n2. Roll into 25 meatballs, brown in a pan, then simmer in 2 tins chopped tomatoes 25 min.\\n3. Portion into 5 containers. Freezes for 3 months.', video: 'turkey meatballs meal prep tomato sauce' },
+  { cat: ['Batch Cook', 'High Protein'], name: 'Egg Muffins (12 count)', desc: 'Twelve portable breakfasts from one muffin tin. Grab two on the way out.', kcal: 90, protein: 8, carbs: 2, fat: 6, steps: '1. Whisk 12 eggs with salt, pepper and a splash of milk.\\n2. Divide diced ham, spinach, peppers and grated cheese between 12 greased muffin holes.\\n3. Pour in egg, bake at 180C for 20 min. Cool, refrigerate 5 days. Macros shown per muffin.', video: 'egg muffins meal prep breakfast' },
+  { cat: ['Batch Cook', 'High Protein'], name: 'Lentil and Chicken Soup (6 portions)', desc: 'Cheap, filling, and freezes perfectly. Good for cold Vienna evenings.', kcal: 380, protein: 34, carbs: 42, fat: 8, steps: '1. Sauté onion, carrot, celery and garlic in a large pot.\\n2. Add 400g diced chicken breast, 300g red lentils, 2L stock, cumin, bay leaf.\\n3. Simmer 30 min until lentils collapse. Season well, finish with lemon juice. Portion into 6.', video: 'lentil chicken soup batch cook recipe' },
+  { cat: ['Batch Cook', 'High Protein'], name: 'Marinated Chicken Breast Batch (6 portions)', desc: 'The backbone of meal prep. Cook once, use in wraps, bowls, salads all week.', kcal: 260, protein: 48, carbs: 2, fat: 6, steps: '1. Marinate 6 chicken breasts in yogurt, lemon, garlic, paprika, oregano for 2 hours or overnight.\\n2. Bake at 200C for 22-25 min, or grill. Rest 5 min before slicing.\\n3. Slice and store in containers. Use across rice bowls, wraps, salads and pasta all week.', video: 'marinated chicken breast meal prep' },
+  { cat: ['Batch Cook', 'Vegetarian'], name: 'Chickpea Curry (5 portions)', desc: 'Storecupboard meal, costs very little, freezes well.', kcal: 400, protein: 18, carbs: 52, fat: 14, steps: '1. Fry onion, garlic, ginger, then add curry powder, cumin, turmeric for 30 sec.\\n2. Add 3 tins chickpeas, 2 tins chopped tomatoes, 1 tin coconut milk.\\n3. Simmer 25 min, stir in spinach at the end. Serve with rice. Add chicken or paneer for more protein.', video: 'chickpea curry batch cook recipe' },
+  { cat: ['Snack', 'High Protein'], name: 'Skyr with Peanut Butter', desc: 'Thirty seconds, 30g protein. The default evening snack.', kcal: 320, protein: 30, carbs: 12, fat: 16, steps: '1. Spoon 250g plain skyr into a bowl.\\n2. Stir through 1 level tbsp peanut butter until marbled.\\n3. Optional: cinnamon, a few nuts, or a small drizzle of honey. Level tbsp, not heaped, the calories climb fast.', video: 'skyr peanut butter high protein snack' },
+  { cat: ['Snack', 'High Protein'], name: 'Boiled Eggs with Salt and Chili', desc: 'Boil six on Sunday, snack all week. The simplest protein there is.', kcal: 160, protein: 13, carbs: 1, fat: 11, steps: '1. Boil eggs 8 min for firm yolks, then plunge into cold water.\\n2. Refrigerate unpeeled, they keep a week.\\n3. Peel, halve, sprinkle with salt, black pepper and chili flakes. Macros shown for 2 eggs.', video: 'perfect boiled eggs meal prep' },
+  { cat: ['Snack', 'High Protein'], name: 'Turkish Cacik with Vegetables', desc: 'Yogurt dip that turns raw vegetables into an actual snack.', kcal: 180, protein: 14, carbs: 14, fat: 8, steps: '1. Mix 250g strained yogurt with grated cucumber (squeeze out the water), crushed garlic, dried mint, salt.\\n2. Thin with a splash of water to a dipping consistency, drizzle with olive oil.\\n3. Serve with carrot, pepper and cucumber sticks. Keeps 3 days.', video: 'cacik turkish yogurt dip recipe' },
+  { cat: ['Snack', 'High Protein'], name: 'Tuna Cucumber Boats', desc: 'No bread, no cooking, high protein and genuinely filling.', kcal: 240, protein: 32, carbs: 6, fat: 10, steps: '1. Halve a large cucumber lengthways, scoop out the seeds to make a channel.\\n2. Mix 2 tins tuna with light mayo, red onion, lemon, black pepper.\\n3. Spoon into the cucumber halves. Eat with a fork.', video: 'tuna cucumber boats low carb snack' },
+  { cat: ['Snack', 'High Protein'], name: 'Cottage Cheese and Pineapple', desc: 'Old-school bodybuilder snack. Cheap and high in casein for the evening.', kcal: 260, protein: 30, carbs: 22, fat: 5, steps: '1. Spoon 250g cottage cheese into a bowl.\\n2. Add 150g fresh or tinned pineapple in juice (drained).\\n3. Black pepper on top sounds odd but works. Good before bed, casein digests slowly overnight.', video: 'cottage cheese pineapple snack' },
+  { cat: ['Snack', 'Quick'], name: 'Beef Jerky and Almonds', desc: 'Zero prep, travels anywhere, no fridge needed.', kcal: 280, protein: 26, carbs: 8, fat: 16, steps: '1. Portion 50g beef jerky and 20g almonds into a small container or bag.\\n2. Keep one in your gym bag and one at your desk.\\n3. Check the jerky label, some brands load it with sugar. Aim for under 5g sugar per 100g.', video: 'high protein travel snacks' },
+  { cat: ['Turkish', 'High Protein'], name: 'Turkish Chicken Shish (Tavuk Şiş)', desc: 'Marinated grilled chicken skewers. Excellent batch-cooked on Sunday.', kcal: 380, protein: 48, carbs: 8, fat: 16, steps: '1. Cube 600g chicken thigh, marinate in yogurt, tomato paste, olive oil, garlic, paprika, oregano for 4 hours.\\n2. Thread onto skewers with peppers and onion.\\n3. Grill or oven-roast at 220C for 18-20 min, turning. Serve with bulgur and salad.', video: 'tavuk sis turkish chicken skewers recipe' },
+  { cat: ['Turkish', 'High Protein'], name: 'Turkish Lentil Soup (Mercimek Çorbası)', desc: 'The national comfort food. Cheap, filling, and freezes beautifully.', kcal: 320, protein: 18, carbs: 48, fat: 6, steps: '1. Sauté onion, carrot and potato in olive oil, add 300g red lentils and 1.5L stock.\\n2. Simmer 25 min until everything is soft, then blend smooth.\\n3. Season with cumin, salt and lemon juice. Finish with a spoon of paprika butter and more lemon at the table.', video: 'mercimek corbasi turkish lentil soup recipe' },
+  { cat: ['Turkish', 'High Protein'], name: 'Karnıyarık (Stuffed Aubergine)', desc: 'Aubergine stuffed with spiced mince. A proper Turkish dinner.', kcal: 440, protein: 34, carbs: 26, fat: 24, steps: '1. Halve 4 aubergines lengthways, salt them, then fry or roast until soft.\\n2. Cook 500g beef mince with onion, garlic, tomato, parsley, pepper paste.\\n3. Split the aubergines open, stuff with mince, top with tomato and pepper slices. Bake 25 min at 190C.', video: 'karniyarik turkish stuffed eggplant recipe' },
+  { cat: ['Turkish', 'High Protein'], name: 'Turkish Meatballs (Köfte) Batch', desc: 'Make 30, freeze most. Grill or pan-fry straight from frozen.', kcal: 420, protein: 40, carbs: 12, fat: 24, steps: '1. Mix 800g beef mince with grated onion, 2 slices soaked bread, egg, cumin, parsley, salt, pepper.\\n2. Rest the mix in the fridge 1 hour, this is what makes them hold together.\\n3. Shape into 30 flat oval köfte. Grill 3-4 min each side. Freeze raw on a tray, then bag.', video: 'turkish kofte recipe authentic' },
+  { cat: ['Turkish', 'Vegetarian'], name: 'Zeytinyağlı Green Beans', desc: 'Olive-oil braised beans, eaten cold. Classic Turkish side, keeps 4 days.', kcal: 180, protein: 5, carbs: 16, fat: 12, steps: '1. Sauté sliced onion in generous olive oil until soft.\\n2. Add 500g trimmed green beans, 2 grated tomatoes, a little sugar, salt and water.\\n3. Cover and simmer gently 30-40 min until very soft. Cool completely, eat at room temperature with lemon.', video: 'zeytinyagli taze fasulye recipe' },
+  { cat: ['Turkish', 'High Protein'], name: 'Turkish Egg Bowl (Çılbır)', desc: 'Poached eggs on garlic yogurt with chili butter. Sounds fancy, takes 10 min.', kcal: 420, protein: 26, carbs: 10, fat: 30, steps: '1. Mix 250g thick yogurt with crushed garlic and salt, spread in a shallow bowl. Let it come to room temperature.\\n2. Poach 3 eggs, 3 min for runny yolks, and sit them on the yogurt.\\n3. Melt butter with paprika and chili flakes, pour over. Eat with bread.', video: 'cilbir turkish eggs yogurt recipe' },
+  { cat: ['Turkish', 'High Protein'], name: 'Ezogelin Soup', desc: 'Red lentil, bulgur and mint soup. More substantial than mercimek.', kcal: 340, protein: 16, carbs: 54, fat: 7, steps: '1. Fry onion and garlic, add tomato and pepper paste, cook 2 min.\\n2. Add 200g red lentils, 60g bulgur, 50g rice, 2L stock, dried mint, paprika.\\n3. Simmer 30 min until thick. Season with lemon and more mint. Freezes well in portions.', video: 'ezogelin corbasi recipe turkish soup' },
+  { cat: ['Dinner', 'High Protein'], name: 'Salmon Teriyaki with Rice', desc: 'Twenty minutes, restaurant-quality, hits your salmon target for the week.', kcal: 580, protein: 44, carbs: 56, fat: 20, steps: '1. Mix soy sauce, honey, grated ginger and garlic for the glaze.\\n2. Pan-sear 2 salmon fillets skin-side down 4 min, flip, add glaze and cook 3 min more, spooning it over.\\n3. Serve on rice with steamed broccoli and sesame seeds.', video: 'salmon teriyaki recipe easy' },
+  { cat: ['Dinner', 'High Protein'], name: 'Steak with Chimichurri and Potatoes', desc: 'Weekend dinner that still fits the plan if you keep the portion honest.', kcal: 620, protein: 50, carbs: 42, fat: 28, steps: '1. Roast 350g halved baby potatoes at 200C for 35 min.\\n2. Season a 250g sirloin generously, sear 3 min each side for medium-rare, then rest 5 min.\\n3. Blitz parsley, garlic, oregano, red wine vinegar, olive oil and chili for the chimichurri. Serve with a big salad.', video: 'steak chimichurri recipe' },
+  { cat: ['Dinner', 'Low Carb'], name: 'Chicken Stir-Fry with Cashews', desc: 'Fifteen minutes in one pan. Endlessly variable with whatever vegetables you have.', kcal: 450, protein: 46, carbs: 20, fat: 22, steps: '1. Slice 350g chicken breast thin, stir-fry on high heat 5 min, remove.\\n2. Stir-fry peppers, broccoli, mangetout, spring onion 4 min in the same pan.\\n3. Return chicken, add soy, oyster sauce, garlic, ginger and 30g cashews. Toss 1 min. Serve alone or on rice.', video: 'chicken cashew stir fry recipe' },
+  { cat: ['Dinner', 'High Protein'], name: 'Baked Feta and Chicken Traybake', desc: 'Everything on one tray. Feta melts into a sauce as it bakes.', kcal: 520, protein: 48, carbs: 22, fat: 28, steps: '1. Put 4 chicken breasts, 400g cherry tomatoes, red onion, olives and a block of feta in a roasting dish.\\n2. Drizzle with olive oil, oregano, garlic and black pepper.\\n3. Bake at 200C for 30 min. Crush the feta and tomatoes into a sauce. Serve with orzo or vegetables.', video: 'baked feta chicken traybake recipe' },
+  { cat: ['Dinner', 'High Protein'], name: 'Pork Tenderloin with Apple', desc: 'Lean cut, cooks in 20 min, feels like a proper meal.', kcal: 480, protein: 46, carbs: 34, fat: 16, steps: '1. Sear a 500g pork tenderloin all over in an ovenproof pan.\\n2. Add sliced apple, red onion, thyme and a splash of stock or cider.\\n3. Roast at 200C for 15-18 min until just cooked, rest 5 min, slice thick. Serve with potatoes and greens.', video: 'pork tenderloin apple recipe' },
+  { cat: ['Lunch', 'High Protein'], name: 'Chicken Caesar Jar Salad', desc: 'Layered in a jar so it does not go soggy. Prep three at once.', kcal: 460, protein: 44, carbs: 24, fat: 22, steps: '1. In a large jar: dressing at the bottom (yogurt, anchovy, garlic, lemon, parmesan), then chicken, then chickpeas.\\n2. Add cucumber and tomato, then romaine lettuce packed on top. The lettuce must stay above the dressing.\\n3. Seal and refrigerate up to 3 days. Shake into a bowl when you eat it.', video: 'mason jar caesar salad meal prep' },
+  { cat: ['Lunch', 'High Protein'], name: 'Beef and Broccoli Rice Box', desc: 'Meal-prep box that reheats without turning rubbery.', kcal: 540, protein: 46, carbs: 52, fat: 16, steps: '1. Sear 400g sliced lean beef quickly on high heat, remove.\\n2. Steam broccoli 3 min, then toss with the beef in soy, garlic, ginger, sesame oil and a little cornflour slurry.\\n3. Portion over 200g cooked rice per box. Keeps 4 days.', video: 'beef broccoli meal prep box' },
+  { cat: ['Lunch', 'High Protein'], name: 'Falafel and Halloumi Bowl', desc: 'Vegetarian but still 35g protein. Good when you want a break from meat.', kcal: 560, protein: 34, carbs: 46, fat: 28, steps: '1. Bake 8 falafel and pan-fry 100g halloumi until golden on both sides.\\n2. Build a bowl: bulgur or couscous, tomato, cucumber, red onion, parsley.\\n3. Top with the falafel and halloumi, drizzle tahini sauce (tahini, lemon, garlic, water) and add pickled chili.', video: 'falafel halloumi bowl recipe' },
+  { cat: ['Lunch', 'Low Carb'], name: 'Chicken and Avocado Salad', desc: 'Fast, low carb, and does not need reheating.', kcal: 480, protein: 44, carbs: 12, fat: 30, steps: '1. Slice 200g cooked chicken breast over a big bowl of mixed leaves.\\n2. Add one avocado, cherry tomatoes, cucumber, red onion, pumpkin seeds.\\n3. Dress with olive oil, lemon, dijon and black pepper. Keep the dressing separate if prepping ahead.', video: 'chicken avocado salad recipe' },
+  { cat: ['Vegetarian', 'High Protein'], name: 'Paneer Tikka Skewers', desc: 'Vegetarian protein that actually satisfies. Grill or oven-bake.', kcal: 420, protein: 30, carbs: 18, fat: 26, steps: '1. Cube 300g paneer, marinate in yogurt, garam masala, turmeric, ginger, garlic, lemon for 1 hour.\\n2. Thread onto skewers with peppers and onion.\\n3. Grill or bake at 220C for 15 min until charred at the edges. Serve with mint yogurt and salad.', video: 'paneer tikka skewers recipe' },
+  { cat: ['Vegetarian', 'High Protein'], name: 'Black Bean and Quinoa Bowl', desc: 'Complete plant protein. Batch the quinoa and build bowls all week.', kcal: 480, protein: 22, carbs: 62, fat: 16, steps: '1. Cook 200g quinoa in stock, fluff and cool.\\n2. Warm a tin of black beans with cumin, smoked paprika and lime.\\n3. Build bowls with quinoa, beans, sweetcorn, avocado, tomato salsa and coriander. Add feta or a fried egg for more protein.', video: 'black bean quinoa bowl recipe' },
+  { cat: ['Vegetarian', 'High Protein'], name: 'Spinach and Ricotta Stuffed Pasta Bake', desc: 'Comfort food that still lands near 30g protein per portion.', kcal: 520, protein: 28, carbs: 58, fat: 20, steps: '1. Mix 400g ricotta with wilted spinach, garlic, nutmeg, parmesan, salt and pepper.\\n2. Stuff into large pasta shells or layer with sheets, then cover with tomato sauce.\\n3. Top with mozzarella, bake at 190C for 30 min. Makes 4 portions.', video: 'spinach ricotta pasta bake recipe' },
+  { cat: ['Post-Workout', 'High Protein'], name: 'Chocolate Banana Recovery Shake', desc: 'Fast carbs and protein straight after training, when solid food is unappealing.', kcal: 450, protein: 40, carbs: 52, fat: 8, steps: '1. Blend 1.5 scoops chocolate whey, 1 banana, 300ml milk, 40g oats, ice.\\n2. Add a tsp of honey if training was hard and you need more carbs.\\n3. Drink within an hour of finishing. Blends thicker if you soak the oats first.', video: 'post workout protein shake recipe' },
+  { cat: ['Post-Workout', 'High Protein'], name: 'Rice Cakes with Turkey and Honey', desc: 'Fast carbs plus lean protein. Easy on the stomach right after lifting.', kcal: 380, protein: 34, carbs: 46, fat: 6, steps: '1. Top 4 rice cakes with 150g sliced turkey breast.\\n2. Drizzle a little honey over two of them, mustard on the others.\\n3. Eat within 30-60 min of training. Simple, cheap, and digests quickly.', video: 'rice cakes post workout snack' },
+  { cat: ['Post-Workout', 'High Protein'], name: 'Greek Yogurt Recovery Bowl', desc: 'When you want food rather than a shake after training.', kcal: 480, protein: 42, carbs: 54, fat: 8, steps: '1. Spoon 300g Greek yogurt into a bowl.\\n2. Add 1 scoop whey stirred through, then top with 50g granola and a chopped banana.\\n3. Drizzle honey. Hits protein and carbs together without feeling heavy.', video: 'greek yogurt post workout bowl' }
 ];
 
 
