@@ -724,7 +724,7 @@
 <body>
 
 <div class="nav">
-  <div class="nav-logo">Riza Gym <span style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v55 · 9 Aug</span></div>
+  <div class="nav-logo">Riza Gym <span id="version-badge" style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v61</span></div>
   <div class="nav-week" id="nav-date"></div>
 </div>
 
@@ -1288,72 +1288,12 @@
   </div>
 
   <!-- TOOLS SCREEN -->
-  <div class="screen" id="screen-tools">
+  <div class="screen" id="screen-learn">
     <div class="tools-wrap">
-      <div class="tools-title">Tools</div>
+      <div class="tools-title">📚 Learn</div>
+      <div style="font-size:13px;color:var(--text3);margin:-8px 0 18px;line-height:1.5">Tap any topic to read it, then ask the coach a follow-up question.</div>
 
-      <!-- TABS -->
-      <div style="display:flex;gap:8px;margin-bottom:20px">
-        <button class="meal-cat-btn active" id="tools-tab-tools" onclick="switchToolsTab('tools')">🔧 Tools</button>
-        <button class="meal-cat-btn" id="tools-tab-learn" onclick="switchToolsTab('learn')">📚 Learn</button>
-      </div>
-
-      <!-- TOOLS PANEL -->
-      <div id="tools-panel-tools">
-      <div class="tool-card">
-        <div class="tool-card-title">1RM Calculator</div>
-        <div class="tool-card-sub">Estimate your one-rep max from any working set</div>
-        <div class="tool-row">
-          <div class="tool-field"><label class="measure-label">Weight lifted (kg)</label><input class="field-input" type="number" id="orm-weight" placeholder="e.g. 80" inputmode="decimal" step="0.5"></div>
-          <div class="tool-field"><label class="measure-label">Reps completed</label><input class="field-input" type="number" id="orm-reps" placeholder="e.g. 6" inputmode="numeric" min="1" max="30"></div>
-        </div>
-        <button class="tool-btn" onclick="calc1RM()">Calculate 1RM</button>
-        <div id="orm-result" style="display:none">
-          <div class="orm-result-grid" id="orm-result-grid"></div>
-          <div class="orm-pct-title">Training percentages</div>
-          <div class="orm-pct-grid" id="orm-pct-grid"></div>
-        </div>
-      </div>
-
-      <!-- Warm-up Generator -->
-      <div class="tool-card">
-        <div class="tool-card-title">Warm-up Generator</div>
-        <div class="tool-card-sub">Enter your working weight, get exact warm-up sets</div>
-        <div class="tool-row">
-          <div class="tool-field"><label class="measure-label">Working weight (kg)</label><input class="field-input" type="number" id="wu-weight" placeholder="e.g. 100" inputmode="decimal" step="2.5"></div>
-          <div class="tool-field"><label class="measure-label">Exercise type</label>
-            <select class="field-input" id="wu-type">
-              <option value="compound">Compound (squat/bench/DL)</option>
-              <option value="overhead">Overhead press</option>
-              <option value="isolation">Isolation (curl/raise)</option>
-            </select>
-          </div>
-        </div>
-        <button class="tool-btn" onclick="calcWarmup()">Generate warm-up</button>
-        <div id="wu-result" style="display:none">
-          <div class="wu-table" id="wu-table"></div>
-          <div class="wu-note" id="wu-note"></div>
-        </div>
-      </div>
-
-      <!-- Deload Generator -->
-      <div class="tool-card">
-        <div class="tool-card-title">Deload Week Generator</div>
-        <div class="tool-card-sub">Auto-generates a reduced volume week. Recommended every 5-6 weeks at your age.</div>
-
-        <!-- DELOAD CYCLE TRACKER -->
-        <div id="deload-cycle-section" style="margin-bottom:12px"></div>
-
-        <button class="tool-btn" onclick="generateDeload()">Generate deload week</button>
-        <button class="tool-btn" style="margin-top:8px;background:rgba(200,255,0,0.1);color:var(--accent);border:1px solid rgba(200,255,0,0.3)" onclick="markDeloadDone()">✓ Mark deload done today</button>
-        <div id="deload-result" style="display:none">
-          <div id="deload-content"></div>
-        </div>
-      </div>
-    </div>
-
-      <!-- LEARN PANEL -->
-      <div id="tools-panel-learn" style="display:none">
+      <div id="tools-panel-learn">
         <div style="font-size:13px;color:var(--text3);margin-bottom:16px;line-height:1.6">Tap any topic to learn it. Then ask the AI any follow-up question.</div>
 
         <!-- TOPIC CATEGORIES -->
@@ -3158,24 +3098,27 @@
 </div>
 
 <!-- MOBILITY & FLEXIBILITY SCREEN -->
-<div class="screen" id="screen-mobility">
+<div class="screen" id="screen-move">
   <div style="padding:0 0 120px">
-    <div style="padding:20px 16px 12px">
-      <div style="font-size:22px;font-weight:600;letter-spacing:-0.3px">🤸 Mobility & Flexibility</div>
-      <div style="font-size:13px;color:var(--text3);margin-top:4px;line-height:1.5">Do this anytime, as often as you like. Goal: touch your toes, open hips and shoulders. Best done warm (after a workout or a hot shower). Never bounce, ease into each stretch and breathe.</div>
+    <!-- Toggle between the two -->
+    <div style="display:flex;gap:8px;padding:16px 16px 12px">
+      <div id="move-tab-mobility" onclick="setMoveView('mobility')" style="flex:1;text-align:center;padding:11px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation;background:var(--accent);color:#000">🤸 Mobility</div>
+      <div id="move-tab-cali" onclick="setMoveView('cali')" style="flex:1;text-align:center;padding:11px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation;background:var(--surface2);color:var(--text2);border:1px solid var(--border)">🤾 Calisthenics</div>
     </div>
-    <div id="mobility-content" style="padding:0 16px"></div>
-  </div>
-</div>
 
-<!-- CALISTHENICS SCREEN -->
-<div class="screen" id="screen-calisthenics">
-  <div style="padding:0 0 120px">
-    <div style="padding:20px 16px 12px">
-      <div style="font-size:22px;font-weight:600;letter-spacing:-0.3px">🤾 Calisthenics</div>
-      <div style="font-size:13px;color:var(--text3);margin-top:4px;line-height:1.5">Bodyweight strength + skills, Heria style. Zero equipment needed (a pull-up bar helps). Beginner-friendly progressions, work the easier version until it is solid, then level up. Great for travel, busy gym, or a home day.</div>
+    <div id="move-view-mobility">
+      <div style="padding:4px 16px 12px">
+        <div style="font-size:13px;color:var(--text3);line-height:1.5">Do this anytime, as often as you like. Goal: touch your toes, open hips and shoulders. Best done warm (after a workout or a hot shower). Never bounce, ease into each stretch and breathe.</div>
+      </div>
+      <div id="mobility-content" style="padding:0 16px"></div>
     </div>
-    <div id="calisthenics-content" style="padding:0 16px"></div>
+
+    <div id="move-view-cali" style="display:none">
+      <div style="padding:4px 16px 12px">
+        <div style="font-size:13px;color:var(--text3);line-height:1.5">Bodyweight strength + skills, Heria style. Zero equipment needed (a pull-up bar helps). Beginner-friendly progressions, work the easier version until it is solid, then level up. Great for travel, busy gym, or a home day.</div>
+      </div>
+      <div id="calisthenics-content" style="padding:0 16px"></div>
+    </div>
   </div>
 </div>
 
@@ -3247,9 +3190,9 @@
     <div class="tab-icon">🤖</div>
     <div class="tab-label">Coach</div>
   </div>
-  <div class="tab" id="tab-tools" onclick="switchTab('tools')">
-    <div class="tab-icon">🔧</div>
-    <div class="tab-label">Tools</div>
+  <div class="tab" id="tab-move" onclick="switchTab('move')">
+    <div class="tab-icon">🧘</div>
+    <div class="tab-label">Move</div>
   </div>
   <div class="tab" id="tab-more" onclick="toggleMoreMenu()">
     <div class="tab-icon">☰</div>
@@ -3271,11 +3214,10 @@
     <div onclick="switchTabAndClose('massage')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>💆</span><span style="font-size:13px;font-weight:500">Massage Guide</span></div>
     <div onclick="switchTabAndClose('homeworkout')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>🏠</span><span style="font-size:13px;font-weight:500">Home Workout</span></div>
     <div onclick="switchTabAndClose('meditation')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>🧘</span><span style="font-size:13px;font-weight:500">Meditation</span></div>
-    <div onclick="switchTabAndClose('mobility')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>🤸</span><span style="font-size:13px;font-weight:500">Mobility & Flexibility</span></div>
-    <div onclick="switchTabAndClose('calisthenics')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>🤾</span><span style="font-size:13px;font-weight:500">Calisthenics</span></div>
     <div onclick="switchTabAndClose('fertility')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>🌱</span><span style="font-size:13px;font-weight:500">Fertility & Sperm Quality</span></div>
     <div onclick="switchTabAndClose('meals')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>🥘</span><span style="font-size:13px;font-weight:500">Meal Prep Ideas</span></div>
     <div onclick="switchTabAndClose('loghistory')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📊</span><span style="font-size:13px;font-weight:500">Log History</span></div>
+    <div onclick="switchTabAndClose('learn')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📚</span><span style="font-size:13px;font-weight:500">Learn</span></div>
     <div onclick="switchTabAndClose('backup')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>💾</span><span style="font-size:13px;font-weight:500">Backup & Restore</span></div>
     <div onclick="switchTabAndClose('projection')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📉</span><span style="font-size:13px;font-weight:500">Weight Projection</span></div>
     <div onclick="switchTabAndClose('shopping')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>🛒</span><span style="font-size:13px;font-weight:500">Shopping List</span></div>
@@ -3325,6 +3267,16 @@
 <div class="toast" id="toast"></div>
 
 <script>
+// Build stamp. BUILD_DATE is set when the file is generated, so the badge always
+// shows the real build date instead of a hand-typed one that drifts.
+// Version only, no date. A hand-typed date drifts and starts lying; the version
+// number alone answers the only question that matters: am I on the latest build?
+const APP_VERSION = 'v61';
+document.addEventListener('DOMContentLoaded', () => {
+  const b = document.getElementById('version-badge');
+  if (b) b.textContent = APP_VERSION;
+});
+
 const DAYS = [
   {
     key: 'pull', name: 'Mon', label: 'PULL DAY', title: 'Pull', subtitle: 'Back, Biceps + Core',
@@ -3332,7 +3284,7 @@ const DAYS = [
       { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
     ],
     cooldown: [
-      { name: '2 min easy stretch', duration: '2 min', desc: 'Reach one arm overhead and lean to the side for a lat stretch, 30 sec each side. Then let your arms hang and fold forward loosely for 30 sec. Done. Optional, skip if short on time.', video: '' },
+      { name: '2 min easy stretch', duration: '2 min', desc: 'Both standing. 1) Lats: grab a rack upright or the cable frame, sit your hips back and let your arm straighten until the lat stretches, 30 sec each side. 2) Fold forward loosely and let your arms and head hang, 30 sec. Optional.', video: '' },
     ],
     exercises: [
       { name: 'Deadlift (conventional)', sets: 4, reps: '4-5', rest: '3 min', note: 'STRENGTH. Warm-up: 50%×5, 70%×3, then work sets. Feel cue: push the floor away, not pull the bar up. LAST SET: rest-pause. Add 5kg when you hit top of range all 4 sets.', video: 'conventional deadlift' },
@@ -3352,7 +3304,7 @@ const DAYS = [
       { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
     ],
     cooldown: [
-      { name: '2 min easy stretch', duration: '2 min', desc: 'Standing quad stretch: pull one heel to your glute, 30 sec each leg. Then reach for your toes for a hamstring stretch, 30 sec. That covers the legs. Optional.', video: '' },
+      { name: '2 min easy stretch', duration: '2 min', desc: 'Both standing next to the rack. 1) Quads: hold the rack for balance, pull one heel to your glute, 30 sec each leg. 2) Hamstrings: put one heel on a bench, keep the leg straight and hinge forward, 30 sec each leg. Optional.', video: '' },
     ],
     exercises: [
       { name: 'Steady Swim (separate session ok)', sets: 0, reps: '30-45 min', rest: '-', note: 'SWIM 2 of 3 this week. Steady continuous laps at a conversational effort. Can be done at a separate time from your lifting (evening, or a different part of the day) so it does not sap your working sets. Great low-impact calorie burn. Log the minutes.', video: 'freestyle swimming technique' },
@@ -3378,25 +3330,24 @@ const DAYS = [
     ]
   },
   {
-    key: 'hybrid', name: 'Thu', label: 'HYBRID + ABS', title: 'Hybrid + Ab Focus', subtitle: 'Full Body Maintenance + Core',
+    key: 'hybrid', name: 'Thu', label: 'ARMS + CORE', title: 'Arms + Core', subtitle: 'Biceps, Triceps and Abs',
     warmup: [
       { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
     ],
     cooldown: [
-      { name: '2 min easy stretch', duration: '2 min', desc: 'A quick full-body loosen: reach overhead and stretch tall, fold forward to your toes, then one gentle twist each side. Two minutes, no equipment. Optional.', video: '' },
+      { name: '2 min easy stretch', duration: '2 min', desc: 'Standing, 2 min. 1) Reach both arms overhead and stretch tall, then fold forward toward your toes, 30 sec. 2) Hold a rack upright and rotate your torso away from it for a gentle twist, 30 sec each side. Optional.', video: '' },
     ],
     exercises: [
-      { name: 'Incline Dumbbell Press', sets: 3, reps: '10-12', rest: '90 sec', note: 'CHEST MAINTENANCE. LOADED STRETCH: pause 1 sec at bottom. Same weight as Sunday. If weight drops, you need more sleep or food.', video: 'incline dumbbell press technique upper chest' },
-      { name: 'Pull-up or Lat Pulldown', sets: 4, reps: '8-10', rest: '90 sec', note: 'BACK MAINTENANCE. Feel cue: dead hang at bottom (LOADED STRETCH), drive elbows to back pockets. Full range every rep.', video: 'pull up' },
-      { name: 'Arnold Press (dumbbell)', sets: 3, reps: '10-12', rest: '60 sec', note: 'SHOULDER. Feel cue: rotate palms as you press — starts facing you, ends facing forward. Hits all 3 shoulder heads. Control the rotation both ways.', video: 'Jeff Nippard arnold press' },
-      { name: 'Dip (parallel bars)', sets: 3, reps: '8-12', rest: '90 sec', note: 'TRICEP + CHEST. ASSISTED MACHINE for now: the weight HELPS you, so LESS assist = stronger. Log the assist weight used, goal is to lower it over time. "Best" here shows your least assist. LOADED STRETCH: 3-sec descent to max stretch. LAST SET: rest-pause after failure. Once you can dip unassisted, add a belt to load them.', video: 'parallel bar dips' },
-      { name: 'Cable Curl (EZ bar)', sets: 3, reps: '12-15', rest: '60 sec', note: 'BICEP. Feel cue: keep elbows fixed at sides. 3-sec eccentric. DROP SET last set.', video: 'cable ez bar curl biceps' },
-      { name: 'Cable Crunch', sets: 4, reps: '15-20', rest: '45 sec', note: 'CORE. Feel cue: pull ribs toward hips. Progressive overload every week. DROP SET last set.', video: 'Jeff Nippard cable crunch abs' },
-      { name: 'Lying Leg Raise (floor)', sets: 3, reps: '12-15', rest: '60 sec', note: 'LOWER ABS. Lie on your back, hands under glutes. Feel cue: press lower back into the floor BEFORE lifting so the abs work, not the hip flexors. Slow 3-sec lower, stop before heels touch. Bend knees slightly if needed. Add an ankle weight or hold a light dumbbell between your feet once 15 reps feel easy.', video: 'lying leg raise floor abs technique' },
-      { name: 'Cable Woodchop (high to low)', sets: 3, reps: '12 each side', rest: '45 sec', note: 'ROTATIONAL CORE. Feel cue: rotation comes from torso, not arms — arms are just the connection. Only rotational core work in the program.', video: 'Jeff Nippard cable woodchop obliques' },
-      { name: 'Plank', sets: 3, reps: '45-60 sec', rest: '45 sec', note: 'CORE STABILITY (anti-extension). Forearms down, body dead straight from heels to head, brace the abs hard and squeeze glutes. Do not let hips sag or pike. Tap the timer to hold each set. Builds the deep core that protects your spine on squats and deadlifts.', video: 'plank proper form core', superset: '' },
-      { name: 'Bicycle Crunch', sets: 3, reps: '20 each side', rest: '45 sec', note: 'OBLIQUES + lower abs. Lie on back, bring opposite elbow to opposite knee, slow and controlled, fully extend the straight leg. Do not yank your neck. Rotation from the core, not the arms.', video: 'bicycle crunch abs technique' },
-      { name: 'Incline Bike or Treadmill Walk', sets: 0, reps: '15 min', rest: '', note: 'POST-WORKOUT CARDIO, 15 min. Either the incline bike OR an incline treadmill walk — both work, pick whatever is free. Treadmill walk hits glutes/hamstrings a bit more; bike is zero-impact (better when legs are trashed or joints ache). Keep it Zone 2: steady pace, breathing harder but could still talk. Optional on heavy-fatigue days.', video: 'incline bike cardio zone 2' },
+      { name: 'Dip (parallel bars)', sets: 3, reps: '8-12', rest: '90 sec', note: 'TRICEP + CHEST. ASSISTED MACHINE for now: the weight HELPS you, so LESS assist = stronger. Log the assist weight used, goal is to lower it over time. "Best" here shows your least assist. LOADED STRETCH: 3-sec descent to max stretch. LAST SET: rest-pause after failure. Once you can dip unassisted, add a belt to load them.', video: 'Chris Heria dips tutorial' },
+      { name: 'EZ Bar Curl', sets: 3, reps: '8-12', rest: '75 sec', note: 'BICEPS COMPOUND. Heaviest curl of the week, so this is where you add weight. Elbows pinned to your sides, no swinging. Control the lowering for 2-3 sec, that is where the growth is.', video: 'ez bar curl proper form' },
+      { name: 'Triceps Pushdown', sets: 3, reps: '10-12', rest: '60 sec', note: 'TRICEPS ISOLATION. Elbows glued to your ribs, only the forearms move. Squeeze hard at the bottom and hold 1 sec. Rope for a wider finish, bar for heavier loading.', video: 'triceps pushdown cable proper form' },
+      { name: 'Hammer Curl', sets: 3, reps: '10-12', rest: '60 sec', note: 'BRACHIALIS + FOREARM. Neutral grip, thumbs up throughout. This hits the muscle under the bicep that adds arm thickness, and it is not trained anywhere else in your week.', video: 'hammer curl proper form' },
+      { name: 'Cable Crunch', sets: 4, reps: '12-15', rest: '60 sec', note: 'WEIGHTED ABS. Kneel below the rope, hands beside your head. Feel cue: crunch your ribs toward your hips, do not pull with your arms. Round the spine deliberately, this is one of the few times you should.', video: 'cable crunch abs proper form' },
+      { name: 'Lying Leg Raise (floor)', sets: 3, reps: '12-15', rest: '45 sec', note: 'LOWER ABS. Hands under your glutes, press your lower back into the floor and keep it there. Lower slowly, stop before your back arches.', video: 'lying leg raise lower abs form' },
+      { name: 'Cable Woodchop (high to low)', sets: 3, reps: '10-12 each', rest: '45 sec', note: 'OBLIQUES + ROTATION. Pull from high to low across your body, arms straight, rotating through the torso not the arms. Useful carryover to swimming.', video: 'cable woodchop high to low form' },
+      { name: 'Plank', sets: 3, reps: '30-45 sec', rest: '45 sec', note: 'CORE BRACE. Forearms down, body in one straight line, squeeze glutes and abs hard. Quality over time, stop the set when your hips start to sag.', video: 'plank proper form' },
+      { name: 'Bicycle Crunch', sets: 3, reps: '15-20 each', rest: '45 sec', note: 'OBLIQUES. Slow and deliberate, opposite elbow toward opposite knee with a full extension of the other leg. Speed makes this useless, control makes it work.', video: 'bicycle crunch proper form' },
+      { name: 'Incline Bike or Treadmill Walk', sets: 0, reps: '15 min', rest: '-', note: 'ZONE 2 FINISHER. Incline 8-12%, speed 5-6 km/h. Steady, conversational effort. Ease off the last 1-2 min as your cooldown. Do not eat these calories back.', video: '' },
     ]
   },
   {
@@ -3405,18 +3356,17 @@ const DAYS = [
       { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
     ],
     cooldown: [
-      { name: '2 min easy stretch', duration: '2 min', desc: 'Doorway chest stretch 30 sec, then one arm across your body 30 sec each side. Quick shoulder and chest loosen. Optional, skip on a rushed day.', video: '' },
+      { name: '2 min easy stretch', duration: '2 min', desc: 'Both at the rack or cable frame. 1) Chest: hold an upright at shoulder height, turn away until the chest opens, 30 sec each side. 2) Pull one straight arm across your body with the other hand, 30 sec each side. Optional.', video: '' },
     ],
     exercises: [
-      { name: 'Incline Dumbbell Press', sets: 4, reps: '8-12', rest: '90 sec', note: 'UPPER CHEST (the aesthetic shelf). LOADED STRETCH: pause 1 sec at the bottom feeling the chest stretch. Press up and slightly together. Add weight when you hit 12 all 4 sets.', video: 'incline dumbbell press' },
-      { name: 'Lat Pulldown (wide grip)', sets: 4, reps: '10-12', rest: '90 sec', note: 'BACK WIDTH (the V-taper). Feel cue: drive elbows down and back, lead with the elbows not the hands. Full stretch at the top, squeeze at the bottom.', video: 'lat pulldown wide grip' },
-      { name: 'Seated Dumbbell Shoulder Press', sets: 4, reps: '8-12', rest: '90 sec', note: 'SHOULDER CAPS (3D delts). Press without locking out hard. Keep tension on the delts. This is a key aesthetics lift — round shoulders make the whole physique look bigger.', video: 'seated dumbbell shoulder press' },
-      { name: 'Chest-Supported Row', sets: 3, reps: '10-12', rest: '75 sec', note: 'BACK THICKNESS. Chest on the pad so there is zero momentum. Feel cue: squeeze the shoulder blades together hard at the top, hold 1 sec.', video: 'chest supported dumbbell row' },
-      { name: 'Cable Lateral Raise', sets: 4, reps: '12-15', rest: '45 sec', note: 'SIDE DELTS = SHOULDER WIDTH. Your #1 exercise for a wider frame. Go LIGHT and high-rep (12-20) — most people go too heavy and swing, which steals the work off the side delt. Feel cue: lead with the ELBOW not the hand, lift only to shoulder height, lower slow (3 sec). Quality over weight. DROP SET the last set.', video: 'cable lateral raise' },
-      { name: 'Reverse Pec Deck (rear delt)', sets: 3, reps: '15-20', rest: '45 sec', note: 'REAR DELTS = POSTURE + WIDTH. Pulls the shoulders back, fixes the forward-rounded look, and adds to the 3D delt cap. Feel cue: lead with the elbows, squeeze shoulder blades, pause at the back. Light, high-rep, controlled.', video: 'reverse pec deck rear delt' },
-      { name: 'Incline Dumbbell Curl', sets: 3, reps: '10-12', rest: '60 sec', note: 'BICEP PEAK. Lie back on an incline bench, arms hanging behind the body. LOADED STRETCH: this is the most stretched bicep position there is. 3-sec eccentric. DROP SET last set.', video: 'incline dumbbell curl' },
-      { name: 'Overhead Cable Triceps Extension', sets: 3, reps: '12-15', rest: '60 sec', note: 'TRICEP LONG HEAD = ARM SIZE. Overhead position puts the long head on full stretch. Feel cue: keep elbows tight, extend fully, feel the stretch behind the arm. DROP SET last set.', video: 'overhead cable triceps extension' },
-      { name: 'Incline Bike or Treadmill Walk', sets: 0, reps: '15 min', rest: '', note: 'POST-WORKOUT CARDIO, 15 min. Either the incline bike OR an incline treadmill walk — both work, pick whatever is free. Treadmill walk hits glutes/hamstrings a bit more; bike is zero-impact (better when legs are trashed or joints ache). Keep it Zone 2: steady pace, breathing harder but could still talk. Optional on heavy-fatigue days.', video: 'incline bike cardio zone 2' },
+      { name: 'Incline Dumbbell Press', sets: 4, reps: '8-10', rest: '90 sec', note: 'UPPER CHEST, main press of the day. Bench at 30 degrees, no higher, or it becomes a shoulder press. LOADED STRETCH: pause 1 sec at the bottom. Push for a rep more than Sunday.', video: 'incline dumbbell press technique upper chest' },
+      { name: 'Lat Pulldown (wide grip)', sets: 4, reps: '8-12', rest: '90 sec', note: 'LAT WIDTH. Wide grip, lean back slightly, drive elbows down and back to your ribs. Full stretch at the top every rep, let the shoulder blades rise.', video: 'lat pulldown wide grip proper form' },
+      { name: 'Seated Dumbbell Shoulder Press', sets: 4, reps: '8-10', rest: '90 sec', note: 'SHOULDER MASS. Back supported, dumbbells start at ear height. Press up and slightly together, do not clang them. Stop 2 reps short of failure on the first two sets.', video: 'seated dumbbell shoulder press form' },
+      { name: 'Chest-Supported Row', sets: 3, reps: '10-12', rest: '75 sec', note: 'MID-BACK THICKNESS. Chest on the pad removes all cheating. Feel cue: squeeze the shoulder blades together at the top and hold 1 sec. Do not shrug.', video: 'chest supported row proper form' },
+      { name: 'Dumbbell Pullover', sets: 3, reps: '10-12', rest: '60 sec', note: 'LATS + CHEST, and the only pullover in your week. Lie across or along a bench, lower one dumbbell behind your head with slightly bent arms until you feel a deep stretch. Slow and controlled, never bounce out of the bottom.', video: 'dumbbell pullover proper form' },
+      { name: 'Cable Lateral Raise', sets: 4, reps: '12-15', rest: '45 sec', note: 'SIDE DELT WIDTH. Cable keeps tension at the bottom where dumbbells lose it. Lead with the elbow, stop at shoulder height, lower slowly. Light weight, strict form.', video: 'cable lateral raise proper form' },
+      { name: 'Reverse Pec Deck (rear delt)', sets: 3, reps: '12-15', rest: '45 sec', note: 'REAR DELTS + POSTURE. The direct fix for rounded shoulders. Slight bend in the elbows, open the arms wide, squeeze for 1 sec. Go lighter than feels impressive.', video: 'reverse pec deck rear delt form' },
+      { name: 'Incline Bike or Treadmill Walk', sets: 0, reps: '15 min', rest: '-', note: 'ZONE 2 FINISHER. Incline 8-12%, speed 5-6 km/h. Steady, conversational effort. Ease off the last 1-2 min as your cooldown. Do not eat these calories back.', video: '' },
     ]
   },
   {
@@ -3425,7 +3375,7 @@ const DAYS = [
       { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
     ],
     cooldown: [
-      { name: '2 min easy stretch', duration: '2 min', desc: 'Standing hamstring stretch reaching for your toes 30 sec, then figure-4: cross one ankle over the opposite knee and sit back, 30 sec each side for the glutes. Done. Optional.', video: '' },
+      { name: '2 min easy stretch', duration: '2 min', desc: 'Both using a bench. 1) Hamstrings: heel on the bench, leg straight, hinge forward with a flat back, 30 sec each leg. 2) Glutes: sit on the bench, cross one ankle over the opposite knee and lean forward, 30 sec each side. Optional.', video: '' },
     ],
     exercises: [
       { name: 'Steady Swim (separate session ok)', sets: 0, reps: '30-45 min', rest: '-', note: 'SWIM 3 of 3 this week. Steady continuous laps at a conversational effort. Can be done at a separate time from your lifting (evening, or a different part of the day) so it does not sap your working sets. Great low-impact calorie burn. Log the minutes.', video: 'freestyle swimming technique' },
@@ -3445,7 +3395,7 @@ const DAYS = [
       { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
     ],
     cooldown: [
-      { name: '2 min easy stretch', duration: '2 min', desc: 'Just two quick chest and shoulder stretches: stand in a doorway, forearms on the frame, lean through for 30 sec. Then one arm across your body, hold 30 sec each side. That is it. Optional, skip on a rushed day.', video: '' },
+      { name: '2 min easy stretch', duration: '2 min', desc: 'Both at the rack. 1) Chest: hold a rack upright at shoulder height, turn your body away until you feel the chest open, 30 sec each side. 2) Triceps: one elbow bent behind your head, gently push with the other hand, 30 sec each side. Done, no mat needed. Optional.', video: '' },
     ],
     exercises: [
       { name: 'Barbell Bench Press', sets: 4, reps: '5-6', rest: '2-3 min', note: 'STRENGTH. Warm-up: 50%×8, 70%×5, then work sets. Feel cue: push yourself away from the bar, not bar away from you. LAST SET: rest-pause — hit failure, rest 15 sec, squeeze 2-3 more. Add 2.5kg when you hit top of range all 4 sets.', video: 'barbell bench press' },
@@ -3513,11 +3463,10 @@ function switchTab(name) {
     calendar: initCalendar, sleep: initSleep, macros: initMacroTracker,
     stats: initStats, photos: initPhotos, homeworkout: initHomeWorkout, tennis: initTennis,
     swimming: initSwimming, sauna: initSauna, strengthlog: initStrengthLog, eatout: initEatout,
-    tools: renderDeloadCycleTracker, massage: initMassageGuide, myclubs: initMyClubs,
+    learn: initLearn, massage: initMassageGuide, myclubs: initMyClubs,
     meditation: initMeditation, projection: initProjection, steps: initSteps,
     tennislog: initTennisLog, cheatlog: initCheatLog, shopping: initShopping,
-    mobility: initMobility,
-    calisthenics: initCalisthenics,
+    move: initMove,
     fertility: initFertility,
     loghistory: initLogHistory,
     backup: initBackup,
@@ -4552,6 +4501,31 @@ function toggleMobilityDone(id) {
   localStorage.setItem(getMobilityDoneKey(), JSON.stringify(done));
   renderMobility();
 }
+
+// Combined Move tab: mobility stretches and calisthenics behind one toggle,
+// so both fit in a single bottom-bar slot.
+function setMoveView(which) {
+  const mob = document.getElementById('move-view-mobility');
+  const cal = document.getElementById('move-view-cali');
+  const tabM = document.getElementById('move-tab-mobility');
+  const tabC = document.getElementById('move-tab-cali');
+  if (!mob || !cal) return;
+  const on  = 'flex:1;text-align:center;padding:11px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation;background:var(--accent);color:#000';
+  const off = 'flex:1;text-align:center;padding:11px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation;background:var(--surface2);color:var(--text2);border:1px solid var(--border)';
+  const showMob = which === 'mobility';
+  mob.style.display = showMob ? 'block' : 'none';
+  cal.style.display = showMob ? 'none' : 'block';
+  if (tabM) tabM.style.cssText = showMob ? on : off;
+  if (tabC) tabC.style.cssText = showMob ? off : on;
+  localStorage.setItem('move_view', which);
+  window.scrollTo({ top: 0 });
+}
+function initMove() {
+  if (typeof renderMobility === 'function') { try { renderMobility(); } catch(e) {} }
+  if (typeof renderCalisthenics === 'function') { try { renderCalisthenics(); } catch(e) {} }
+  setMoveView(localStorage.getItem('move_view') || 'mobility');
+}
+
 function initMobility() { renderMobility(); }
 function renderMobility() {
   const c = document.getElementById('mobility-content');
@@ -5274,14 +5248,6 @@ const LEARN_QUICK_QUESTIONS = [
 
 let activeLearnCat = 'Foundations';
 let expandedLearnTopic = null;
-
-function switchToolsTab(tab) {
-  ['tools', 'learn'].forEach(t => {
-    document.getElementById(`tools-tab-${t}`).classList.toggle('active', t === tab);
-    document.getElementById(`tools-panel-${t}`).style.display = t === tab ? 'block' : 'none';
-  });
-  if (tab === 'learn') initLearn();
-}
 
 function initLearn() {
   renderLearnCatPicker();
@@ -8491,184 +8457,7 @@ function drawMeasureChart(key) {
 }
 
 // ── 1RM CALCULATOR ────────────────────────────────────────
-function calc1RM() {
-  const kg = parseFloat(document.getElementById('orm-weight').value);
-  const reps = parseInt(document.getElementById('orm-reps').value);
-  if (isNaN(kg) || isNaN(reps) || kg <= 0 || reps <= 0) { showToast('Enter weight and reps'); return; }
-  const epley = kg * (1 + reps / 30);
-  const brzycki = kg * (36 / (37 - reps));
-  const lombardi = kg * Math.pow(reps, 0.1);
-  const avg = (epley + brzycki + lombardi) / 3;
-  const orm = Math.round(avg * 2) / 2;
-  const pcts = [
-    { label: '95% (near max)', pct: 0.95 },
-    { label: '90% (heavy)', pct: 0.90 },
-    { label: '85% (strength)', pct: 0.85 },
-    { label: '80% (strength)', pct: 0.80 },
-    { label: '75% (hypertrophy)', pct: 0.75 },
-    { label: '70% (hypertrophy)', pct: 0.70 },
-    { label: '65% (volume)', pct: 0.65 },
-    { label: '60% (warm-up)', pct: 0.60 },
-  ];
-  const resultDiv = document.getElementById('orm-result');
-  const gridEl = document.getElementById('orm-result-grid');
-  const pctEl = document.getElementById('orm-pct-grid');
-  gridEl.innerHTML = `
-    <div class="orm-cell"><div class="orm-cell-label">Estimated 1RM</div><div class="orm-cell-val">${orm} kg</div></div>
-    <div class="orm-cell"><div class="orm-cell-label">Epley</div><div class="orm-cell-val">${Math.round(epley * 2) / 2} kg</div></div>
-    <div class="orm-cell"><div class="orm-cell-label">Brzycki</div><div class="orm-cell-val">${Math.round(brzycki * 2) / 2} kg</div></div>`;
-  pctEl.innerHTML = pcts.map(p => {
-    const w = Math.round(orm * p.pct * 2) / 2;
-    return `<div class="orm-pct-row"><div class="orm-pct-label">${p.label}</div><div class="orm-pct-val">${w} kg</div></div>`;
-  }).join('');
-  resultDiv.style.display = 'block';
-}
-
 // ── WARM-UP GENERATOR ─────────────────────────────────────
-function calcWarmup() {
-  const kg = parseFloat(document.getElementById('wu-weight').value);
-  const type = document.getElementById('wu-type').value;
-  if (isNaN(kg) || kg <= 0) { showToast('Enter working weight'); return; }
-  let sets = [];
-  if (type === 'compound') {
-    sets = [
-      { label: 'Empty bar', weight: 20, reps: '10 reps', note: 'Movement pattern, breathing' },
-      { label: 'Set 1', weight: Math.round(kg * 0.40 / 2.5) * 2.5, reps: '8 reps', note: 'Slow and controlled' },
-      { label: 'Set 2', weight: Math.round(kg * 0.60 / 2.5) * 2.5, reps: '5 reps', note: 'Start to feel the weight' },
-      { label: 'Set 3', weight: Math.round(kg * 0.75 / 2.5) * 2.5, reps: '3 reps', note: 'Working speed' },
-      { label: 'Set 4', weight: Math.round(kg * 0.90 / 2.5) * 2.5, reps: '1 rep', note: 'Prime CNS' },
-      { label: 'WORK', weight: kg, reps: 'Working sets', note: '' },
-    ];
-  } else if (type === 'overhead') {
-    sets = [
-      { label: 'Empty bar', weight: 20, reps: '10 reps', note: 'Shoulder circles first' },
-      { label: 'Set 1', weight: Math.round(kg * 0.50 / 2.5) * 2.5, reps: '6 reps', note: 'Feel the lockout' },
-      { label: 'Set 2', weight: Math.round(kg * 0.70 / 2.5) * 2.5, reps: '4 reps', note: '' },
-      { label: 'Set 3', weight: Math.round(kg * 0.85 / 2.5) * 2.5, reps: '2 reps', note: '' },
-      { label: 'WORK', weight: kg, reps: 'Working sets', note: '' },
-    ];
-  } else {
-    sets = [
-      { label: 'Set 1', weight: Math.round(kg * 0.50 / 2.5) * 2.5, reps: '15 reps', note: 'Feel the muscle' },
-      { label: 'Set 2', weight: Math.round(kg * 0.75 / 2.5) * 2.5, reps: '8 reps', note: 'Working tempo' },
-      { label: 'WORK', weight: kg, reps: 'Working sets', note: '' },
-    ];
-  }
-  const tableEl = document.getElementById('wu-table');
-  const noteEl = document.getElementById('wu-note');
-  tableEl.innerHTML = sets.map(s => `
-    <div class="wu-row">
-      <div class="wu-set-num">${s.label}</div>
-      <div class="wu-weight">${s.weight} kg</div>
-      <div class="wu-reps">${s.reps}${s.note ? ' — ' + s.note : ''}</div>
-    </div>`).join('');
-  noteEl.textContent = type === 'compound'
-    ? 'Rest 60-90 sec between warm-up sets. No rest between last warm-up and first working set, just load and go.'
-    : type === 'overhead'
-    ? 'Do 10 band pull-aparts before touching the bar. Rotator cuff first.'
-    : 'No rest between warm-up and working sets for isolation. Keep blood in the muscle.';
-  document.getElementById('wu-result').style.display = 'block';
-}
-
-// ── DELOAD GENERATOR ──────────────────────────────────────
-function renderDeloadCycleTracker() {
-  const el = document.getElementById('deload-cycle-section');
-  if (!el) return;
-  const lastDeload = localStorage.getItem('last_deload_date');
-  const trained = getTrainedDates();
-  const today = getTodayKey();
-  if (!lastDeload) {
-    el.innerHTML = `<div style="font-size:12px;color:var(--text3);padding:8px 0 4px">No deload logged yet. Tap "Mark deload done" after completing a deload week.</div>`;
-    return;
-  }
-  const daysSince = Math.floor((new Date(today) - new Date(lastDeload)) / (1000*60*60*24));
-  const weeksSince = Math.floor(daysSince / 7);
-  const isOverdue = weeksSince >= 6;
-  const isDueSoon = weeksSince >= 5;
-  const color = isOverdue ? 'var(--red)' : isDueSoon ? 'var(--orange)' : 'var(--accent)';
-  const message = isOverdue
-    ? '⚠️ Overdue — schedule a deload this week'
-    : isDueSoon
-    ? '⏰ Deload due next week — plan for it'
-    : '✅ On track';
-  el.innerHTML = `
-    <div style="background:var(--surface3);border-radius:8px;padding:10px 12px;margin-bottom:8px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-        <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.6px">Deload cycle</div>
-        <div style="font-size:12px;font-weight:600;color:${color}">${weeksSince}w since last deload</div>
-      </div>
-      <div style="font-size:12px;color:${color}">${message}</div>
-      <div style="font-size:10px;color:var(--text3);margin-top:4px">Last deload: ${formatDate(lastDeload)}</div>
-    </div>`;
-}
-
-function markDeloadDone() {
-  localStorage.setItem('last_deload_date', getTodayKey());
-  renderDeloadCycleTracker();
-  showToast('Deload week logged ✓');
-}
-
-
-function generateDeload() {
-  const deloadDays = [
-    {
-      day: 'Sunday: Push (Deload)',
-      exercises: [
-        'Bench Press: 3×8 @ 50% of normal weight',
-        'Overhead Press: 2×10 @ 50%',
-        'Incline DB Press: 2×12 @ 50%',
-        'Lateral Raise: 2×15 @ 50%',
-        'Skip triceps and core this week',
-      ]
-    },
-    {
-      day: 'Monday: Pull (Deload)',
-      exercises: [
-        'Romanian Deadlift only (skip conventional): 3×8 @ 50%',
-        'Lat Pulldown: 3×10 @ 50%',
-        'Face Pull: 2×15 @ 50%',
-        'Biceps Curl: 2×12 @ 50%',
-        'Skip rows and hanging leg raise',
-      ]
-    },
-    {
-      day: 'Tuesday: Lower (Deload)',
-      exercises: [
-        'Squat: 3×8 @ 50% of normal weight',
-        'Leg Press: 2×12 @ 50%',
-        'Walking Lunge: 2×10 each leg, bodyweight only',
-        'Skip RDL, calf raise, and cable crunch',
-      ]
-    },
-    { day: 'Wednesday: Full rest', exercises: ['No training. Walk only if you feel like it.'] },
-    {
-      day: 'Thursday: Optional light full body',
-      exercises: [
-        'Bodyweight squats: 2×15',
-        'Push-ups: 2×15',
-        'Band pull-aparts: 2×20',
-        'Plank: 2×30 sec',
-        'Total: 20 minutes, no weights',
-      ]
-    },
-    { day: 'Friday: Full rest', exercises: ['Recovery day. Prioritize sleep and eating well.'] },
-    { day: 'Saturday: Full rest', exercises: ['You come back Monday at full intensity.'] },
-  ];
-  const content = document.getElementById('deload-content');
-  content.innerHTML = `
-    <div style="font-size:12px;color:var(--text3);line-height:1.6;margin:10px 0 12px;padding:10px 12px;background:rgba(200,255,0,0.08);border-radius:var(--r2);border-left:3px solid var(--accent)">
-      Deload keeps all the same exercises, same frequency, but cuts volume to 50% and weight to 50%. The goal is active recovery, not progress. Do this every 5-6 weeks.
-    </div>
-    ${deloadDays.map(d => `
-      <div class="deload-day">
-        <div class="deload-day-title">${d.day}</div>
-        ${d.exercises.map(e => `<div class="deload-ex">• ${e}</div>`).join('')}
-      </div>`).join('')}`;
-  document.getElementById('deload-result').style.display = 'block';
-}
-
-
-
 function initNavDate() {
   const d = new Date();
   document.getElementById('nav-date').textContent = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
