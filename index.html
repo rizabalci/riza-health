@@ -724,7 +724,7 @@
 <body>
 
 <div class="nav">
-  <div class="nav-logo">Riza Gym <span id="version-badge" style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v63</span></div>
+  <div class="nav-logo">Riza Gym <span id="version-badge" style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v64</span></div>
   <div class="nav-week" id="nav-date"></div>
 </div>
 
@@ -756,7 +756,7 @@
     <div id="cooldown-section" style="margin-top:4px"></div>
 
     <div style="padding:8px 10px 24px">
-      <button onclick="finishWorkout()" style="width:100%;padding:16px;background:var(--accent);color:#000;border:none;border-radius:12px;font-size:16px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;touch-action:manipulation;min-height:54px">🏁 Finish Workout</button>
+      <button id="finish-btn" onclick="finishWorkout()" style="width:100%;padding:16px;background:var(--accent);color:#000;border:none;border-radius:12px;font-size:16px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;touch-action:manipulation;min-height:54px">🏁 Finish Workout</button>
     </div>
 
     <!-- DAILY POSTURE FIX -->
@@ -3374,7 +3374,7 @@
 // shows the real build date instead of a hand-typed one that drifts.
 // Version only, no date. A hand-typed date drifts and starts lying; the version
 // number alone answers the only question that matters: am I on the latest build?
-const APP_VERSION = 'v63';
+const APP_VERSION = 'v64';
 document.addEventListener('DOMContentLoaded', () => {
   const b = document.getElementById('version-badge');
   if (b) b.textContent = APP_VERSION;
@@ -9050,6 +9050,7 @@ function isDirectVideo(query) {
 function renderExercises() {
   renderWarmup();
   renderSessionTimer();
+  if (typeof renderFinishButton === 'function') renderFinishButton();
   const day = DAYS[currentDay];
   const list = document.getElementById('exercise-list');
   list.innerHTML = '';
@@ -9837,9 +9838,43 @@ function finishWorkout() {
   document.getElementById('finish-overlay').style.display = 'flex';
 }
 
+
+// Remember which days have been finished, so the button reflects a completed
+// session instead of looking identical before and after.
+function finishedKey() { return 'finished_' + getTodayKey(); }
+function getFinishedDays() {
+  try { return JSON.parse(localStorage.getItem(finishedKey()) || '[]'); } catch(e) { return []; }
+}
+function markDayFinished(dayKey) {
+  const done = getFinishedDays();
+  if (!done.includes(dayKey)) done.push(dayKey);
+  localStorage.setItem(finishedKey(), JSON.stringify(done));
+}
+function renderFinishButton() {
+  const btn = document.getElementById('finish-btn');
+  if (!btn) return;
+  const day = DAYS[currentDay];
+  if (!day) return;
+  const isDone = getFinishedDays().includes(day.key);
+  if (isDone) {
+    btn.textContent = '✓ Workout complete';
+    btn.style.background = 'transparent';
+    btn.style.color = '#22c55e';
+    btn.style.border = '2px solid #22c55e';
+  } else {
+    btn.textContent = '🏁 Finish Workout';
+    btn.style.background = 'var(--accent)';
+    btn.style.color = '#000';
+    btn.style.border = 'none';
+  }
+}
+
 function closeFinish() {
   document.getElementById('finish-overlay').style.display = 'none';
-  // Clear feedback that the session is done, and get out of the exercise list
+  const day = DAYS[currentDay];
+  if (day) markDayFinished(day.key);
+  renderFinishButton();
+  if (typeof initDayPicker === 'function') { try { initDayPicker(); } catch(e) {} }
   showToast('Workout saved ✓');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
