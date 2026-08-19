@@ -724,7 +724,7 @@
 <body>
 
 <div class="nav">
-  <div class="nav-logo">Riza Gym <span id="version-badge" style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v64</span></div>
+  <div class="nav-logo">Riza Gym <span id="version-badge" style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v65</span></div>
   <div class="nav-week" id="nav-date"></div>
 </div>
 
@@ -3374,7 +3374,7 @@
 // shows the real build date instead of a hand-typed one that drifts.
 // Version only, no date. A hand-typed date drifts and starts lying; the version
 // number alone answers the only question that matters: am I on the latest build?
-const APP_VERSION = 'v64';
+const APP_VERSION = 'v65';
 document.addEventListener('DOMContentLoaded', () => {
   const b = document.getElementById('version-badge');
   if (b) b.textContent = APP_VERSION;
@@ -3410,7 +3410,7 @@ const DAYS = [
       { name: '2 min easy stretch', duration: '2 min', desc: 'Both standing next to the rack. 1) Quads: hold the rack for balance, pull one heel to your glute, 30 sec each leg. 2) Hamstrings: put one heel on a bench, keep the leg straight and hinge forward, 30 sec each leg. Optional.', video: '' },
     ],
     exercises: [
-      { name: 'Steady Swim (separate session ok)', sets: 0, reps: '30-45 min', rest: '-', note: 'SWIM 2 of 3 this week. Steady continuous laps at a conversational effort. Can be done at a separate time from your lifting (evening, or a different part of the day) so it does not sap your working sets. Great low-impact calorie burn. Log the minutes.', video: 'freestyle swimming technique' },
+      { name: 'Steady Swim (separate session ok)', sets: 0, reps: '1000-1500 m', rest: '-', note: 'SWIM 2 of 3 this week. About 40-60 lengths of a 25 m pool. Steady continuous laps at a conversational effort. Can be done at a separate time from your lifting (evening, or a different part of the day) so it does not sap your working sets. Great low-impact calorie burn. Log the minutes.', video: 'freestyle swimming technique' },
       { name: 'Machine Hip Thrust', sets: 4, reps: '8-10', rest: '2-3 min', note: 'THE #1 GLUTE BUILDER. Back pad on shoulder blades, feet flat. Feel cue: drive through HEELS, squeeze glutes hard, full lockout with ribs down — do not arch the lower back. PAUSE 2 sec at the top of every rep. Add weight when you hit 10 reps all 4 sets.', video: 'hip thrust' },
       { name: 'Barbell Squat', sets: 3, reps: '6-8', rest: '3 min', note: 'QUADS + GLUTES + STRENGTH. Warm-up: 50%×8, 70%×5, then work sets. Feel cue: spread the floor with your feet — creates knee stability and glute activation. Hit at least parallel depth. Add 2.5kg when you hit 8 reps all 3 sets.', video: 'barbell squat' },
       { name: 'Romanian Deadlift (RDL)', sets: 3, reps: '8-10', rest: '2 min', note: 'GLUTE + HAMSTRING STRETCH. Soft knees, push hips BACK (not down), bar close to legs. LOADED STRETCH: lower until you feel a deep hamstring/glute stretch (mid-shin), pause 1 sec there — this is where the growth happens. Squeeze glutes to stand.', video: 'Jeff Nippard romanian deadlift RDL technique' },
@@ -3427,7 +3427,7 @@ const DAYS = [
     warmup: [],
     cooldown: [],
     exercises: [
-      { name: 'Easy Recovery Swim', sets: 0, reps: '20-30 min', rest: '-', note: 'SWIM 1 of 3 this week. Relaxed pace, catch your breath between laps. Low-impact, easy on the joints at your weight, and a gentle calorie burn on your recovery day. Any stroke you like. Log the minutes.', video: 'freestyle swimming technique beginner' },
+      { name: 'Easy Recovery Swim', sets: 0, reps: '600-800 m', rest: '-', note: 'SWIM 1 of 3 this week. About 24-32 lengths of a 25 m pool. Relaxed pace, catch your breath between laps. Low-impact, easy on the joints at your weight, and a gentle calorie burn on your recovery day. Any stroke you like. Log the minutes.', video: 'freestyle swimming technique beginner' },
       { name: 'Mobility and Stretching', sets: 0, reps: '20-25 min', rest: '-', note: 'Focus on whatever is sore from Mon/Tue. Hip flexors, hamstrings, thoracic spine, shoulders.', video: 'full body mobility stretching routine' },
       
     ]
@@ -3481,7 +3481,7 @@ const DAYS = [
       { name: '2 min easy stretch', duration: '2 min', desc: 'Both using a bench. 1) Hamstrings: heel on the bench, leg straight, hinge forward with a flat back, 30 sec each leg. 2) Glutes: sit on the bench, cross one ankle over the opposite knee and lean forward, 30 sec each side. Optional.', video: '' },
     ],
     exercises: [
-      { name: 'Steady Swim (separate session ok)', sets: 0, reps: '30-45 min', rest: '-', note: 'SWIM 3 of 3 this week. Steady continuous laps at a conversational effort. Can be done at a separate time from your lifting (evening, or a different part of the day) so it does not sap your working sets. Great low-impact calorie burn. Log the minutes.', video: 'freestyle swimming technique' },
+      { name: 'Steady Swim (separate session ok)', sets: 0, reps: '1000-1500 m', rest: '-', note: 'SWIM 3 of 3 this week. About 40-60 lengths of a 25 m pool. Steady continuous laps at a conversational effort. Can be done at a separate time from your lifting (evening, or a different part of the day) so it does not sap your working sets. Great low-impact calorie burn. Log the minutes.', video: 'freestyle swimming technique' },
       { name: 'Machine Hip Thrust', sets: 4, reps: '8-10', rest: '2-3 min', note: 'THE #1 GLUTE BUILDER, second hit of the week. Pad on shoulder blades, feet flat. Feel cue: drive through HEELS, squeeze hard, full lockout with ribs down. PAUSE 2 sec at the top of every rep. Push close to failure.', video: 'hip thrust' },
       { name: 'Romanian Deadlift (RDL)', sets: 4, reps: '8-10', rest: '2 min', note: 'HAMSTRING + GLUTE STRETCH. Soft knees, push hips BACK, bar close to the legs. LOADED STRETCH: lower to a deep stretch at mid-shin, pause 1 sec — this is where hamstrings grow. Squeeze glutes to stand.', video: 'romanian deadlift' },
       { name: 'Lying Leg Curl', sets: 4, reps: '10-12', rest: '75 sec', note: 'HAMSTRING ISOLATION. Feel cue: curl heels toward glutes. Keep your HIPS PRESSED DOWN into the pad, do not let them lift. 3-sec eccentric (slow lower). DROP SET the last set.', video: 'lying leg curl hamstrings form' },
@@ -9634,32 +9634,45 @@ function isBodyweightMove(ex) {
 }
 function renderDurationLog(ex, exIdx, dayKey, alreadyLogged) {
   const saved = getSavedLog(dayKey, exIdx);
+  const isSwim = /swim/i.test(ex.name || '');
   const sMins = saved && saved.duration ? (saved.mins || '') : '';
   const sLvl = saved && saved.duration ? (saved.level || '') : '';
+  const sMetres = saved && saved.duration ? (saved.metres || '') : '';
   const lt = getDurationLastTime(dayKey, exIdx);
   let ltHtml = '';
   if (lt) {
     const d = new Date(lt.date + 'T12:00:00');
     const ds = d.getDate() + '/' + (d.getMonth() + 1);
     const parts = [];
+    if (lt.metres) parts.push(lt.metres + ' m');
     if (lt.mins) parts.push(lt.mins + ' min');
     if (lt.level) parts.push('lvl ' + lt.level);
     ltHtml = `<div class="last-time-row"><span class="last-time-label">Last time (${ds})</span><span class="last-time-sets">${parts.join(' · ')}</span></div>`;
   }
+
+  // Swimming is measured in distance, not minutes or machine resistance.
+  const fields = isSwim
+    ? `<div style="margin-bottom:10px">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Metres swum</div>
+        <input class="set-input" type="number" inputmode="numeric" placeholder="e.g. 800" id="dur-metres-${exIdx}" value="${sMetres}" style="width:100%">
+        <div style="font-size:11px;color:var(--text3);margin-top:6px;line-height:1.4">A 25 m pool: 1 length = 25 m, so 32 lengths = 800 m.</div>
+      </div>`
+    : `<div style="display:flex;gap:8px;margin-bottom:10px">
+        <div style="flex:1">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Minutes</div>
+          <input class="set-input" type="number" inputmode="numeric" placeholder="min" id="dur-min-${exIdx}" value="${sMins}" style="width:100%">
+        </div>
+        <div style="flex:1">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Level / resistance</div>
+          <input class="set-input" type="text" inputmode="text" placeholder="e.g. 8" id="dur-lvl-${exIdx}" value="${sLvl}" style="width:100%">
+        </div>
+      </div>`;
+
   return `<div class="log-section">
-    <div class="log-title">Log Activity</div>
+    <div class="log-title">${isSwim ? 'Log Swim' : 'Log Activity'}</div>
     ${ltHtml}
-    <div style="display:flex;gap:8px;margin-bottom:10px">
-      <div style="flex:1">
-        <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Minutes</div>
-        <input class="set-input" type="number" inputmode="numeric" placeholder="min" id="dur-min-${exIdx}" value="${sMins}" style="width:100%">
-      </div>
-      <div style="flex:1">
-        <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Level / resistance</div>
-        <input class="set-input" type="text" inputmode="text" placeholder="e.g. 8" id="dur-lvl-${exIdx}" value="${sLvl}" style="width:100%">
-      </div>
-    </div>
-    <button class="log-save-btn dur-save-btn${alreadyLogged ? ' saved' : ''}" onclick="saveDurationLog(${exIdx})">${alreadyLogged ? '✓ Saved' : 'Save Activity'}</button>
+    ${fields}
+    <button class="log-save-btn dur-save-btn${alreadyLogged ? ' saved' : ''}" onclick="saveDurationLog(${exIdx})">${alreadyLogged ? '✓ Saved' : (isSwim ? 'Save Swim' : 'Save Activity')}</button>
   </div>`;
 }
 
@@ -9667,7 +9680,8 @@ function saveDurationLog(exIdx) {
   const day = DAYS[currentDay];
   const mins = document.getElementById(`dur-min-${exIdx}`)?.value;
   const level = document.getElementById(`dur-lvl-${exIdx}`)?.value;
-  const log = { mins: mins || '', level: level || '', duration: true };
+  const metres = document.getElementById(`dur-metres-${exIdx}`)?.value;
+  const log = { mins: mins || '', level: level || '', metres: metres || '', duration: true };
   localStorage.setItem(getLogKey(day.key, exIdx), JSON.stringify(log));
   const card = document.getElementById(`ex-card-${exIdx}`);
   if (card) card.classList.add('logged');
@@ -9689,12 +9703,12 @@ function getDurationLastTime(dayKey, exIdx) {
     if (date >= today) continue;
     try {
       const log = JSON.parse(localStorage.getItem(k));
-      if (log && log.duration && (log.mins || log.level)) {
+      if (log && log.duration && (log.mins || log.level || log.metres)) {
         if (!bestDate || date > bestDate) { bestDate = date; best = log; }
       }
     } catch(e) {}
   }
-  return best ? { date: bestDate, mins: best.mins, level: best.level } : null;
+  return best ? { date: bestDate, mins: best.mins, level: best.level, metres: best.metres } : null;
 }
 
 // Does a saved log exist for this exercise today, with real data?
