@@ -724,7 +724,7 @@
 <body>
 
 <div class="nav">
-  <div class="nav-logo">Riza Gym <span id="version-badge" style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v70</span></div>
+  <div class="nav-logo">Riza Gym <span id="version-badge" style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v0</span></div>
   <div class="nav-week" id="nav-date"></div>
 </div>
 
@@ -746,6 +746,9 @@
 
     <!-- GYM SESSION TIMER -->
     <div id="session-timer-bar" style="margin:0 10px 12px"></div>
+
+    <!-- DESK BREAK QUICK ACCESS -->
+    <div id="home-deskbreak-card" style="margin:0 10px 12px"></div>
 
     <!-- WARM-UP SECTION -->
     <div id="warmup-section"></div>
@@ -935,17 +938,17 @@
             <div class="meal-name">Around training</div>
             <div class="meal-time">post-workout</div>
           </div>
-          <div class="meal-kcal">~270 kcal</div>
+          <div class="meal-kcal">~275 kcal</div>
         </div>
         <div class="meal-items">
-          <div class="meal-item">Whey shake (1 scoop)</div>
-          <div class="meal-item">200ml milk</div>
-          <div class="meal-item">Half a banana</div>
+          <div class="meal-item">Whey shake (1 scoop), mixed with water</div>
+          <div class="meal-item">1 banana</div>
+          <div class="meal-item">1 tsp peanut butter</div>
         </div>
         <div class="meal-macros">
-          <span class="meal-macro-chip p">P: 33g</span>
-          <span class="meal-macro-chip c">C: 24g</span>
-          <span class="meal-macro-chip f">F: 4g</span>
+          <span class="meal-macro-chip p">P: 27g</span>
+          <span class="meal-macro-chip c">C: 32g</span>
+          <span class="meal-macro-chip f">F: 8g</span>
         </div>
       </div>
 
@@ -3234,6 +3237,17 @@
   </div>
 </div>
 
+<!-- DESK BREAK SCREEN -->
+<div class="screen" id="screen-deskbreak">
+  <div style="padding:0 0 40px">
+    <div style="padding:20px 16px 4px">
+      <div style="font-size:22px;font-weight:600;letter-spacing:-0.3px">⏱ Desk Break</div>
+      <div style="font-size:13px;color:var(--text3);margin-top:4px;line-height:1.5">One button. Two minutes. No thinking required.</div>
+    </div>
+    <div id="deskbreak-content" style="padding:16px"></div>
+  </div>
+</div>
+
 <!-- BACKUP & RESTORE SCREEN -->
 <div class="screen" id="screen-backup">
   <div style="padding:0 0 120px">
@@ -3319,6 +3333,7 @@
     <div onclick="switchTabAndClose('meals')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>🥘</span><span style="font-size:13px;font-weight:500">Meal Prep Ideas</span></div>
     <div onclick="switchTabAndClose('loghistory')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📊</span><span style="font-size:13px;font-weight:500">Log History</span></div>
     <div onclick="switchTabAndClose('learn')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📚</span><span style="font-size:13px;font-weight:500">Learn</span></div>
+    <div onclick="switchTabAndClose('deskbreak')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>⏱</span><span style="font-size:13px;font-weight:500">Desk Break</span></div>
     <div onclick="switchTabAndClose('backup')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>💾</span><span style="font-size:13px;font-weight:500">Backup & Restore</span></div>
     <div onclick="switchTabAndClose('projection')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📉</span><span style="font-size:13px;font-weight:500">Weight Projection</span></div>
     <div onclick="switchTabAndClose('shopping')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>🛒</span><span style="font-size:13px;font-weight:500">Shopping List</span></div>
@@ -3372,7 +3387,7 @@
 // shows the real build date instead of a hand-typed one that drifts.
 // Version only, no date. A hand-typed date drifts and starts lying; the version
 // number alone answers the only question that matters: am I on the latest build?
-const APP_VERSION = 'v70';
+const APP_VERSION = 'v0';
 document.addEventListener('DOMContentLoaded', () => {
   const b = document.getElementById('version-badge');
   if (b) b.textContent = APP_VERSION;
@@ -3571,6 +3586,7 @@ function switchTab(name) {
     fertility: initFertility,
     loghistory: initLogHistory,
     backup: initBackup,
+    deskbreak: initDeskBreak,
   };
   const fn = inits[name];
   if (typeof fn === 'function') {
@@ -4730,6 +4746,203 @@ function toggleCaliDone(id) {
   localStorage.setItem(getCaliDoneKey(), JSON.stringify(done));
   renderCalisthenics();
 }
+// ── DESK BREAK ──────────────────────────────────────────────────────────
+// A small, curated pool for 2-minute screen breaks: no equipment, no skill
+// work, safe to do next to a desk. Deliberately separate from the full
+// calisthenics library, which includes things like L-sits and handstands
+// that don't belong in a random 2-minute pick.
+const DESK_BREAK_POOL = [
+  { name: 'Bodyweight Squats', dur: 60, cue: 'Feet shoulder-width, sit back and down, chest up. Slow and controlled, full depth if you can.', vid: 'bodyweight squat proper form' },
+  { name: 'Push-ups', dur: 45, cue: 'Hands under shoulders, body straight, chest to the floor. Go to a knee version if that is too much.', vid: 'push up proper form' },
+  { name: 'Standing Forward Fold', dur: 45, cue: 'Hinge at the hips and hang, knees soft. Let your head and arms dangle, breathe into it.', vid: 'standing forward fold stretch how to' },
+  { name: 'Wall Sit', dur: 40, cue: 'Back flat against a wall, knees at 90 degrees, hold. Builds quad endurance and wakes you up.', vid: 'wall sit exercise how to' },
+  { name: 'Jumping Jacks', dur: 45, cue: 'Quick and light, gets the heart rate up and blood moving after sitting still.', vid: 'jumping jacks proper form' },
+  { name: 'Doorway Chest Stretch', dur: 45, cue: 'Forearm on the frame at shoulder height, step through gently. Undoes hunched desk posture.', vid: 'doorway chest stretch pec how to' },
+  { name: 'Standing Calf Raises', dur: 45, cue: 'Rise onto your toes, pause, lower slowly. Hold a wall for balance if needed.', vid: 'standing calf raise how to' },
+  { name: 'Cat-Cow', dur: 45, cue: 'On all fours (or standing hands-on-knees version), alternate arching and rounding your spine slowly.', vid: 'cat cow stretch spine mobility form' },
+  { name: 'High Knees', dur: 40, cue: 'Jog on the spot driving your knees up toward your chest. Quick, gets you breathing.', vid: 'high knees exercise how to' },
+  { name: 'Reverse Lunges', dur: 50, cue: 'Step back into a lunge, front thigh toward parallel, push back to standing. Alternate legs.', vid: 'reverse lunge bodyweight form' },
+  { name: 'Shoulder Rolls + Neck Stretch', dur: 40, cue: 'Roll the shoulders back slowly ten times, then gently tilt your head ear-to-shoulder each side. Direct fix for screen-neck.', vid: 'neck and shoulder stretch desk how to' },
+  { name: 'Glute Bridges', dur: 45, cue: 'On your back (or standing hip hinge version), drive the hips up and squeeze the glutes. Undoes hip-flexor tightness from sitting.', vid: 'glute bridge exercise how to' },
+  { name: 'Standing Quad Stretch', dur: 40, cue: 'Hold a wall for balance, pull one heel to your glute, hold, then switch. Slow and controlled.', vid: 'standing quad stretch how to' },
+  { name: 'Plank', dur: 30, cue: 'Forearms down, body dead straight, brace the abs. Quality over time, stop if your hips sag.', vid: 'plank proper form' },
+  { name: 'Mountain Climbers', dur: 35, cue: 'Plank position, drive knees toward your chest quickly, alternating. Keep the hips low and steady.', vid: 'mountain climbers exercise how to' },
+  { name: 'Standing Twist', dur: 40, cue: 'Feet planted, rotate your torso side to side with control, let your arms swing loosely. Wakes up the spine and obliques.', vid: 'standing torso twist exercise how to' },
+  { name: 'Single-Leg Balance', dur: 30, cue: 'Stand on one leg, knee slightly soft, hold. Switch legs halfway. Simple but genuinely improves ankle stability over time.', vid: 'single leg balance exercise how to' },
+  { name: 'Wrist Circles + Stretch', dur: 40, cue: 'Rotate both wrists slowly each direction, then extend one arm and gently pull the fingers back. Direct relief after typing.', vid: 'wrist stretch for typing desk exercise' },
+  { name: 'Standing Hip Circles', dur: 40, cue: 'Hands on hips, draw big slow circles with your hips each direction. Loosens the lower back and hips from sitting.', vid: 'standing hip circles mobility exercise' },
+  { name: 'Toe Touches', dur: 40, cue: 'Feet together, soft knees, reach for your toes and hang for a breath, roll back up slowly. Simple hamstring reset.', vid: 'standing toe touch stretch how to' },
+  { name: 'Side Lunges', dur: 45, cue: 'Step wide to one side, sit back into that hip, push back to centre, alternate sides. Trains a movement pattern squats miss.', vid: 'side lunge exercise proper form' },
+  { name: 'Standing Marching', dur: 40, cue: 'March in place lifting your knees to hip height, pump your arms. Gentle, gets the blood moving without jarring anything.', vid: 'standing march in place exercise' },
+  { name: 'Chest Opener (clasped hands)', dur: 35, cue: 'Clasp your hands behind your back, straighten your arms and lift slightly, pull your shoulder blades together. Fixes hunched posture fast.', vid: 'chest opener stretch clasped hands' },
+  { name: 'Standing Figure-4 Stretch', dur: 40, cue: 'Hold a wall for balance, cross one ankle over the opposite knee, sit back slightly. Glute stretch, no floor needed.', vid: 'standing figure 4 stretch glute' },
+  { name: 'Air Punches', dur: 35, cue: 'Throw quick alternating punches in front of you, twist through the torso with each one. Light cardio, no equipment.', vid: 'shadow boxing punches exercise how to' },
+  { name: 'Standing Oblique Crunch', dur: 40, cue: 'Hands behind your head, lift one knee and bring the opposite elbow toward it, alternate sides. Standing ab work, easy on the back.', vid: 'standing oblique crunch exercise' },
+  { name: 'Ankle Circles', dur: 30, cue: 'Lift one foot slightly, circle the ankle both directions, then switch feet. Easy to forget, genuinely helps if you sit all day.', vid: 'ankle circles mobility exercise how to' },
+  { name: 'Overhead Reach + Side Bend', dur: 35, cue: 'Reach both arms overhead, lean gently to one side then the other. Counters the forward hunch of a desk day.', vid: 'overhead reach side bend stretch' },
+  { name: 'Standing Knee-to-Chest', dur: 40, cue: 'Hold a wall or chair for balance, pull one knee up to your chest, hold, switch. Loosens the hip flexors and glutes.', vid: 'standing knee to chest stretch how to' },
+  { name: 'Squat Pulses', dur: 40, cue: 'Hold a shallow squat position and pulse up and down a few inches. Short and burns more than it looks like it should.', vid: 'squat pulses exercise how to' },
+  { name: 'Standing Cross-Body Reach', dur: 35, cue: 'Reach one arm across your body, other hand gently pulling it closer. Rear shoulder and upper back stretch.', vid: 'cross body shoulder stretch standing' },
+  { name: 'Butt Kicks', dur: 35, cue: 'Jog in place kicking your heels up toward your glutes. Quick heart-rate bump, no space needed.', vid: 'butt kicks exercise how to' },
+  { name: 'Standing Spinal Roll', dur: 40, cue: 'Slowly round forward from the neck down, vertebra by vertebra, then roll back up to standing. Releases spinal tension built up from sitting.', vid: 'standing spinal roll down stretch' },
+  { name: 'Triceps Dip (chair)', dur: 40, cue: 'Hands on the edge of a sturdy chair behind you, lower your hips down and press back up. Uses furniture you already have.', vid: 'chair tricep dip exercise how to' },
+  { name: 'Standing Chest + Bicep Stretch', dur: 35, cue: 'Clasp hands behind your back, straighten arms, lift slightly while opening the chest. Undoes the forward-shoulder desk slump.', vid: 'standing chest bicep stretch behind back' },
+  { name: 'Alternating Toe Taps', dur: 40, cue: 'Tap one foot out to the side and back, alternating quickly. Light, low-impact cardio you can do in any shoes.', vid: 'alternating toe taps exercise cardio' },
+  { name: 'Standing Quad + Hip Flexor Stretch', dur: 40, cue: 'Hold a wall, pull one heel to your glute, then gently push your hip forward too. Combines two stretches in one hold.', vid: 'standing quad hip flexor stretch combo' },
+  { name: 'Skater Hops (low impact)', dur: 35, cue: 'Step side to side with a small hop, swinging your arms across your body. Keep it light and controlled, not a full jump.', vid: 'skater hops low impact exercise' },
+  { name: 'Standing Cat-Cow (hands on thighs)', dur: 40, cue: 'Hands on your thighs, hinge slightly forward, alternate arching and rounding your back. The standing version when you cannot get on the floor.', vid: 'standing cat cow variation office' },
+  { name: 'Calf Stretch (wall lean)', dur: 40, cue: 'Hands on a wall, one leg back straight with the heel down, lean forward. Undoes tight calves from shoes and sitting.', vid: 'calf stretch wall lean how to' },
+  { name: 'Standing Bicycle (slow)', dur: 40, cue: 'Standing, bring one elbow to the opposite knee slowly, alternate. A gentler, standing version of the floor bicycle crunch.', vid: 'standing bicycle crunch slow variation' },
+  { name: 'Neck Rolls', dur: 35, cue: 'Slowly roll your head in a half-circle from shoulder to shoulder, never tilting fully back. Direct relief for screen-neck tension.', vid: 'neck rolls stretch desk exercise' },
+  { name: 'Standing Long Arm Circles', dur: 40, cue: 'Arms straight out to the sides, make big slow circles forward then backward. Opens the shoulders after hours at a keyboard.', vid: 'arm circles shoulder mobility exercise' },
+  { name: 'Step-Ups (low surface)', dur: 45, cue: 'Step up onto a low sturdy step or box, alternate leading legs. Uses whatever low platform is nearby.', vid: 'step up exercise low box how to' },
+  { name: 'Standing Forward Fold with Twist', dur: 40, cue: 'Fold forward gently, then rotate to reach one hand toward the opposite foot, alternate. Combines a hamstring stretch with rotation.', vid: 'standing forward fold twist stretch' },
+  { name: 'Wall Push-ups', dur: 40, cue: 'Hands on a wall at shoulder height, lean in and push back out. Easier on the shoulders than floor push-ups if you are stiff.', vid: 'wall push up exercise how to' },
+  { name: 'Standing IT Band Stretch', dur: 40, cue: 'Cross one leg behind the other, lean your hips to the side away from the back leg. Targets the outer hip and thigh, often tight from sitting.', vid: 'standing IT band stretch how to' },
+  { name: 'Jump Rope (no rope)', dur: 40, cue: 'Small light hops on the balls of your feet as if skipping, no rope needed. Quick cardio hit in a small space.', vid: 'jump rope without rope exercise' },
+  { name: 'Standing Lat Stretch', dur: 35, cue: 'Reach one arm overhead and lean to the opposite side, feel the stretch down your side and lat. Good after hours hunched over a keyboard.', vid: 'standing lat stretch side bend how to' },
+  { name: 'Heel-to-Toe Walk', dur: 40, cue: 'Walk in a straight line placing heel directly in front of toe each step. Simple balance drill, harder than it sounds.', vid: 'heel to toe walk balance exercise' },
+  { name: 'Burpees (no push-up)', dur: 40, cue: 'Squat down, kick feet back to a plank, jump feet back in, stand and jump. Leave out the push-up if you want it easier. Full-body and gets the heart rate up fast.', vid: 'burpee no push up exercise how to' },
+  { name: 'Superman Hold', dur: 35, cue: 'Lie face down, lift your arms, chest and legs off the floor together, hold. Direct work for the lower back and glutes, the muscles a desk day never uses.', vid: 'superman exercise lower back how to' },
+  { name: 'Bicycle Crunches', dur: 40, cue: 'On your back, alternate opposite elbow to opposite knee with a full extension of the other leg. Slow and controlled, not fast and sloppy.', vid: 'bicycle crunch proper form' },
+  { name: 'Bear Crawl', dur: 35, cue: 'Hands and feet on the floor, knees hovering just above it, crawl forward and back a few steps. Full-body and genuinely tiring in a short burst.', vid: 'bear crawl exercise how to' },
+  { name: 'Inchworm', dur: 40, cue: 'Fold forward, walk your hands out to a plank, hold briefly, walk them back and stand. Hamstring stretch and core work combined.', vid: 'inchworm exercise stretch how to' },
+  { name: 'Donkey Kicks', dur: 40, cue: 'On hands and knees, kick one leg straight back and up, squeezing the glute at the top, alternate sides. Direct glute work with no equipment.', vid: 'donkey kicks glute exercise how to' },
+  { name: 'Fire Hydrants', dur: 40, cue: 'On hands and knees, lift one bent knee out to the side, hip height, alternate. Targets the outer glute, often weak from sitting all day.', vid: 'fire hydrant exercise glute how to' },
+  { name: 'Russian Twists', dur: 40, cue: 'Sit with knees bent, lean back slightly, rotate your torso side to side. Feet can stay down if a lifted version is too hard.', vid: 'russian twist exercise proper form' },
+  { name: 'Lying Leg Raises', dur: 35, cue: 'On your back, hands under your glutes, lower back pressed down, raise and lower straight legs slowly. Stop before your back arches off the floor.', vid: 'lying leg raise abs proper form' },
+  { name: 'Hip Thrusts (floor)', dur: 40, cue: 'On your back, knees bent, feet flat, drive your hips up and squeeze the glutes at the top. Undoes the hip-flexor tightness of sitting all day.', vid: 'hip thrust floor exercise how to' },
+  { name: 'Side Plank', dur: 30, cue: 'Prop up on one forearm, body in a straight line, hips lifted. Hold, then switch sides. Direct oblique and shoulder-stability work.', vid: 'side plank proper form' },
+  { name: 'Spiderman Push-up', dur: 35, cue: 'In a push-up, bring one knee toward the same-side elbow as you lower, alternate sides each rep. Combines a push-up with hip mobility.', vid: 'spiderman push up exercise how to' },
+  { name: 'Flutter Kicks', dur: 30, cue: 'On your back, hands under your glutes, small fast alternating leg kicks a few inches off the floor. Short and burns more than it looks like it should.', vid: 'flutter kicks abs exercise how to' },
+  { name: 'Childs Pose to Cobra Flow', dur: 40, cue: 'From child\'s pose, slide forward onto your belly and press up into a gentle cobra, then reverse. Full-spine reset, feels good after sitting.', vid: 'childs pose cobra flow stretch' },
+  { name: 'Crab Walk', dur: 35, cue: 'Sit, hands behind you, lift your hips, walk forward and back on hands and feet. Works the shoulders, triceps and core in an unusual way.', vid: 'crab walk exercise how to' },
+  { name: 'Reverse Snow Angels', dur: 35, cue: 'Lie face down, arms at your sides, sweep them overhead and back like a snow angel, squeezing the upper back. Direct fix for rounded shoulders.', vid: 'reverse snow angel exercise upper back' },
+  { name: 'Seated Forward Fold', dur: 45, cue: 'Sit with legs straight, reach for your toes keeping your back as flat as you can. Loop a towel around your feet if you cannot reach.', vid: 'seated forward fold stretch proper form' },
+  { name: 'Pigeon Pose', dur: 45, cue: 'Front shin across the floor, back leg extended behind you, fold forward over the front leg. Deep glute and hip stretch, hold each side.', vid: 'pigeon pose hip stretch beginners form' },
+  { name: 'Dead Bug', dur: 40, cue: 'On your back, arms up and knees bent at 90 degrees, slowly extend the opposite arm and leg, return, alternate. Genuinely tough core control work, go slow.', vid: 'dead bug exercise core how to' },
+  { name: 'Hollow Body Hold', dur: 25, cue: 'On your back, lower back pressed into the floor, arms and legs extended and lifted slightly. Short hold, this one is harder than it looks.', vid: 'hollow body hold exercise how to' },
+  { name: 'Loaded Backpack Squats', dur: 45, cue: 'Wear or hold a backpack with a couple of books inside, squat down and stand. Extra load makes the same squat work harder in less time.', vid: 'backpack loaded squat home workout' },
+  { name: 'Water Jug Bicep Curls', dur: 40, cue: 'Hold a full water jug or bottle in each hand, curl up slowly, lower with control. Whatever weight is in your kitchen works.', vid: 'water bottle bicep curl home exercise' },
+  { name: 'Backpack Overhead Press', dur: 40, cue: 'Hold a loaded backpack at shoulder height with both hands, press it overhead, lower with control. Simple shoulder work with household weight.', vid: 'backpack overhead press home exercise' },
+  { name: 'Towel Row (door anchor)', dur: 40, cue: 'Loop a towel around a sturdy door handle or railing, lean back, pull your chest toward your hands. Improvised row for the back.', vid: 'towel row door anchor exercise home' },
+  { name: 'Book-Loaded Deadlift', dur: 45, cue: 'Hold two heavy books or a loaded bag at arm\'s length, hinge at the hips keeping your back flat, lower and stand. Same hip-hinge pattern as a real deadlift.', vid: 'suitcase deadlift home exercise no weights' },
+  { name: 'Chair-Assisted Single-Leg Squat', dur: 40, cue: 'Hold a chair back for balance, squat down on one leg as far as you comfortably can, stand back up, switch legs. A genuine step toward a pistol squat.', vid: 'chair assisted single leg squat tutorial' },
+  { name: 'Water Jug Lateral Raise', dur: 40, cue: 'Hold light water bottles at your sides, raise them out to shoulder height with a slight bend in the elbow, lower slowly. Light load, strict form matters here.', vid: 'lateral raise light dumbbell home' },
+  { name: 'Backpack Lunges', dur: 45, cue: 'Wear a loaded backpack, step into a lunge, push back up, alternate legs. Same movement as your gym lunges with extra resistance.', vid: 'weighted backpack lunges home exercise' },
+  { name: 'Isometric Wall Push', dur: 30, cue: 'Push both palms hard against a wall, arms bent at 90 degrees, hold the tension without moving. Simple isometric chest and shoulder work.', vid: 'isometric wall push chest exercise' },
+  { name: 'Towel Face Pull (door anchor)', dur: 40, cue: 'Loop a towel around a door handle at chest height, pull it toward your face with elbows high. Direct fix for rounded shoulders using no equipment.', vid: 'towel face pull rear delt home' },
+  { name: 'Book-Loaded Farmer Carry', dur: 40, cue: 'Hold something heavy in each hand, walk a slow lap around the room or on the spot, standing tall. Simple, effective, and genuinely humbling.', vid: 'farmers carry home exercise no weights' },
+  { name: 'Chair Step-Downs', dur: 45, cue: 'Stand on a low sturdy step or chair edge, lower one foot to tap the floor and return, alternate legs under control. Builds single-leg strength and control.', vid: 'step down exercise single leg control' },
+  { name: 'Isometric Doorframe Row', dur: 30, cue: 'Grip a doorframe at chest height, lean back and pull against it hard without moving, hold the tension. Isometric back work needing nothing but a doorway.', vid: 'isometric doorframe row exercise' },
+  { name: 'Box Breathing', dur: 60, cue: 'Inhale for 4 counts, hold for 4, exhale for 4, hold for 4, repeat. Genuinely lowers stress and heart rate, useful when you need calm rather than movement.', vid: 'box breathing technique how to' },
+  { name: '4-7-8 Breathing', dur: 60, cue: 'Inhale through the nose for 4 counts, hold for 7, exhale slowly through the mouth for 8. A reset for when the screen has you wound up rather than tired.', vid: '4-7-8 breathing technique how to' },
+  { name: 'Diaphragmatic Breathing', dur: 60, cue: 'One hand on your chest, one on your belly, breathe so only the belly hand moves. Slows the nervous system down properly, not just the breath.', vid: 'diaphragmatic breathing technique how to' },
+  { name: 'Eyes-Closed Standing Reset', dur: 45, cue: 'Stand still, close your eyes, breathe slowly and just notice your body for the full time. Not a stretch, a genuine mental reset from the screen.', vid: 'standing meditation reset exercise' },
+  { name: '5-4-3-2-1 Grounding', dur: 50, cue: 'Silently notice 5 things you can see, 4 you can hear, 3 you can touch, 2 you can smell, 1 you can taste. A simple attention reset, no movement needed.', vid: '5 4 3 2 1 grounding technique anxiety' },
+  { name: 'Standing Single-Leg Reach', dur: 40, cue: 'Balance on one leg, hinge forward and reach the opposite hand toward the floor, return to standing, alternate legs. Balance and hamstring work combined.', vid: 'single leg reach balance exercise how to' },
+  { name: 'Wall Angels', dur: 40, cue: 'Back against a wall, arms in a goalpost shape, slide them up overhead keeping contact with the wall. Direct fix for hunched shoulder posture.', vid: 'wall angels exercise posture how to' },
+  { name: 'Chin Tucks', dur: 30, cue: 'Gently draw your chin straight back, not down, as if making a double chin, hold, release. Fixes the forward-head posture screens cause.', vid: 'chin tucks exercise forward head posture' },
+  { name: 'Standing Bird Dog', dur: 40, cue: 'Standing, extend one arm forward and the opposite leg back, hold briefly, return and alternate. A standing version of the floor bird dog for balance and core.', vid: 'standing bird dog exercise balance' },
+  { name: 'Shoulder Blade Squeezes', dur: 35, cue: 'Sit or stand tall, pull your shoulder blades together and down, hold 2 seconds, release, repeat. Small movement, real fix for slumped posture.', vid: 'shoulder blade squeeze exercise posture' },
+  { name: 'Towel Overhead Stretch', dur: 40, cue: 'Hold a towel wide with both hands, raise it overhead and gently pass it behind your head if your shoulders allow. Opens tight shoulders from typing.', vid: 'towel overhead shoulder stretch exercise' },
+  { name: 'Standing Calf Raise Hold', dur: 30, cue: 'Rise onto your toes and hold at the top rather than pulsing, keep your balance steady. An isometric variation on the usual calf raise.', vid: 'calf raise isometric hold exercise' },
+  { name: 'Backpack Squat Hold', dur: 30, cue: 'Wear a loaded backpack, drop into a squat position and hold rather than moving, thighs parallel if you can manage it. Short, brutal, effective.', vid: 'weighted squat hold isometric exercise' },
+  { name: 'Standing Toe Raises', dur: 35, cue: 'Lift your toes up off the floor while keeping your heels down, hold briefly, release, repeat. Works the shin muscles, rarely trained and often tight.', vid: 'toe raises shin exercise how to' },
+  { name: 'Overhead Towel Pull-Apart', dur: 40, cue: 'Hold a towel taut overhead with both hands, pull the ends apart against the tension, lower and repeat. Shoulder stability work using something you already have.', vid: 'towel pull apart overhead shoulder exercise' },
+  { name: 'Standing March with Twist', dur: 40, cue: 'March in place, bringing the opposite elbow to each raised knee. Combines light cardio with a rotational core element.', vid: 'standing march twist exercise cardio' },
+  { name: 'Book-Loaded Overhead Carry', dur: 30, cue: 'Hold something moderately heavy overhead with both arms locked, walk slowly on the spot or in a small circle. Real shoulder stability challenge.', vid: 'overhead carry exercise shoulder stability' },
+  { name: 'Standing Adductor Squeeze', dur: 30, cue: 'Place a cushion or rolled towel between your knees, squeeze and hold, release. Trains the inner thigh, an area almost nothing else here touches.', vid: 'adductor squeeze exercise inner thigh' },
+  { name: 'Wide-Stance Forward Fold', dur: 45, cue: 'Feet wide, fold forward and let your head hang between your legs, hold. Deeper hamstring and inner-thigh stretch than a normal forward fold.', vid: 'wide stance forward fold stretch how to' },
+  { name: 'Standing Hamstring Curl (band-free)', dur: 40, cue: 'Standing, bend one knee bringing your heel toward your glute against your own resistance, hold, lower slowly, alternate. No band needed, just control.', vid: 'standing hamstring curl bodyweight exercise' },
+  { name: 'Prayer Stretch (wrists)', dur: 30, cue: 'Press your palms together in front of your chest, fingers pointing up, then slowly lower your hands while keeping palms together until you feel the stretch. Direct relief for typing strain.', vid: 'prayer stretch wrist exercise how to' },
+  { name: 'Standing Eagle Arms', dur: 35, cue: 'Cross one arm over the other at the elbow, wrap forearms if you can, lift elbows slightly, hold, switch sides. Deep stretch between the shoulder blades.', vid: 'eagle arms stretch yoga how to' },
+  { name: 'Reverse Table Top Hold', dur: 30, cue: 'Sit, hands behind you, lift your hips into a table shape, hold. Opens the chest and shoulders in the opposite direction of a hunched desk posture.', vid: 'reverse table top pose stretch' },
+  { name: 'Standing Windmill', dur: 40, cue: 'Feet wide, hinge and rotate to touch one hand toward the opposite foot while the other reaches to the sky, alternate. Full-body rotation and a hamstring stretch together.', vid: 'standing windmill stretch exercise' },
+  { name: 'Doorframe Chest Fly Stretch', dur: 40, cue: 'Both forearms on a doorframe at shoulder height, lean your whole body through gently. A wider stretch across the chest than the single-arm version.', vid: 'doorframe chest stretch both arms' },
+  { name: 'Backpack Farmer Hold', dur: 30, cue: 'Hold a loaded backpack in one hand at your side, stand tall without leaning, hold, switch sides. Real core and grip challenge from an everyday object.', vid: 'suitcase carry hold core exercise' },
+  { name: 'Standing Pelvic Tilts', dur: 35, cue: 'Feet hip-width, gently rock your pelvis forward and back, small movements. Loosens a stiff lower back better than it looks like it would.', vid: 'standing pelvic tilt exercise lower back' },
+  { name: 'Wall Slide with Squeeze', dur: 40, cue: 'Back against the wall, arms bent at 90 degrees pressed to the wall, slide them up and down while keeping contact. Slower and stricter than plain wall angels.', vid: 'wall slide shoulder exercise how to' },
+  { name: 'Standing Figure-8 Hips', dur: 35, cue: 'Hands on hips, trace a slow figure-8 shape with your hips. Different plane of movement than simple circles, hits the hips from more angles.', vid: 'hip figure 8 mobility exercise' },
+];
+
+function getDeskBreakLog() {
+  try { return JSON.parse(localStorage.getItem('deskbreak_log') || '{}'); } catch(e) { return {}; }
+}
+function saveDeskBreakEntry() {
+  const log = getDeskBreakLog();
+  const today = getTodayKey();
+  log[today] = (log[today] || 0) + 1;
+  localStorage.setItem('deskbreak_log', JSON.stringify(log));
+}
+let deskBreakTimer = null;
+let deskBreakCurrent = null;
+
+function renderDeskBreak() {
+  const el = document.getElementById('deskbreak-content');
+  if (!el) return;
+  const todayCount = getDeskBreakLog()[getTodayKey()] || 0;
+  el.innerHTML = `
+    <div style="text-align:center;font-size:12px;color:var(--text3);margin-bottom:16px">${todayCount} break${todayCount === 1 ? '' : 's'} done today</div>
+    <div onclick="rollDeskBreak()" style="width:100%;padding:28px;background:var(--accent);color:#000;border-radius:16px;font-size:19px;font-weight:800;text-align:center;cursor:pointer;touch-action:manipulation">🎲 Give me a break</div>
+    <div id="deskbreak-active" style="margin-top:16px"></div>
+  `;
+}
+
+function rollDeskBreak() {
+  const pick = DESK_BREAK_POOL[Math.floor(Math.random() * DESK_BREAK_POOL.length)];
+  deskBreakCurrent = pick;
+  renderDeskBreakActive(pick, pick.dur);
+}
+
+function renderDeskBreakActive(ex, secondsLeft) {
+  const el = document.getElementById('deskbreak-active');
+  if (!el) return;
+  el.innerHTML = `
+    <div style="background:var(--surface);border:1px solid var(--accent);border-radius:14px;padding:18px;text-align:center">
+      <div style="font-size:17px;font-weight:800;margin-bottom:6px">${ex.name}</div>
+      <div id="deskbreak-timer-num" style="font-size:38px;font-weight:800;color:var(--accent);font-family:'DM Mono',monospace;margin:8px 0">${secondsLeft}s</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:12px">${ex.cue}</div>
+      <div style="display:flex;gap:8px">
+        <a href="${videoUrl(ex.vid)}" target="_blank" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px;background:#FF0000;border-radius:9px;text-decoration:none">
+          <span style="font-size:13px;color:#fff">▶</span><span style="font-size:12px;font-weight:600;color:#fff">How to</span>
+        </a>
+        <div onclick="rollDeskBreak()" style="flex:1;display:flex;align-items:center;justify-content:center;padding:11px;background:var(--surface2);border:1px solid var(--border);border-radius:9px;font-size:12px;font-weight:600;color:var(--text2);cursor:pointer;touch-action:manipulation">🎲 Different one</div>
+      </div>
+    </div>`;
+
+  if (deskBreakTimer) clearInterval(deskBreakTimer);
+  let remaining = secondsLeft;
+  deskBreakTimer = setInterval(() => {
+    remaining--;
+    const timeEl = document.getElementById('deskbreak-timer-num');
+    if (timeEl) timeEl.textContent = remaining + 's';
+    if (remaining <= 0) {
+      clearInterval(deskBreakTimer);
+      deskBreakTimer = null;
+      saveDeskBreakEntry();
+      const todayCount = getDeskBreakLog()[getTodayKey()] || 0;
+      el.innerHTML = `
+        <div style="background:var(--surface);border:1px solid #22c55e;border-radius:14px;padding:20px;text-align:center">
+          <div style="font-size:16px;font-weight:800;color:#22c55e">✓ Break done</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">Back to it. Next one in 50.</div>
+          <div onclick="rollDeskBreak()" style="margin-top:12px;padding:11px;background:var(--surface2);border:1px solid var(--border);border-radius:9px;font-size:12px;font-weight:600;color:var(--text2);cursor:pointer;touch-action:manipulation">🎲 Go again</div>
+        </div>`;
+      // Update just the counter up top without wiping the completion message we just set
+      const counterEl = document.querySelector('#deskbreak-content > div:first-child');
+      if (counterEl) counterEl.textContent = todayCount + ' break' + (todayCount === 1 ? '' : 's') + ' done today';
+    }
+  }, 1000);
+}
+
+function initDeskBreak() { renderDeskBreak(); }
+// Called from the home-screen card's "Go" button: jump to the screen and
+// roll immediately, so it's one tap instead of two from outside the tab.
+function jumpToDeskBreakAndRoll() {
+  switchTab('deskbreak');
+  setTimeout(() => rollDeskBreak(), 50);
+}
+
 function initCalisthenics() { renderCalisthenics(); }
 
 function initFertility() { renderFertility(); }
@@ -7519,11 +7732,11 @@ function getTodaySupps() {
 
 // ── HOME SCREEN SUPPLEMENT CARD ────────────────────────────
 const MEAL_PLAN = [
-  { name: 'Breakfast', time: '08:00', kcal: 420, p: 39, items: '3 whole eggs + 3 whites, 20g oats' },
-  { name: 'Lunch', time: '13:00', kcal: 555, p: 48, items: '200g chicken or salmon, 30g rice (dry), 250g veg, 1 tsp olive oil' },
-  { name: 'Around training', time: 'post-workout', kcal: 270, p: 33, items: 'Whey + 200ml milk, half banana' },
-  { name: 'Dinner', time: '19:30', kcal: 535, p: 52, items: '220g beef or turkey, 160g potatoes, big salad' },
-  { name: 'Evening', time: '21:30', kcal: 220, p: 28, items: '200g skyr, 15g almonds' },
+  { name: 'Breakfast', time: '08:00', kcal: 420, p: 39, c: 32, f: 17, items: '3 whole eggs + 3 whites, 20g oats' },
+  { name: 'Lunch', time: '13:00', kcal: 555, p: 48, c: 30, f: 20, items: '200g chicken or salmon, 30g rice (dry), 250g veg, 1 tsp olive oil' },
+  { name: 'Around training', time: 'post-workout', kcal: 275, p: 27, c: 32, f: 8, items: 'Whey (mixed with water) + 1 banana + 1 tsp peanut butter' },
+  { name: 'Dinner', time: '19:30', kcal: 535, p: 52, c: 32, f: 18, items: '220g beef or turkey, 160g potatoes, big salad' },
+  { name: 'Evening', time: '21:30', kcal: 220, p: 28, c: 9, f: 6, items: '200g skyr, 15g almonds' },
 ];
 function getMealDoneKey() { return 'meals_done_' + getTodayKey(); }
 function getMealsDone() { try { return JSON.parse(localStorage.getItem(getMealDoneKey()) || '{}'); } catch(e) { return {}; } }
@@ -7548,7 +7761,7 @@ function effectiveMeal(i) {
   const mod = getMealMods()[i];
   const base = MEAL_PLAN[i];
   if (!mod) return Object.assign({}, base, { modified: false });
-  return { name: base.name, time: base.time, items: mod.items || base.items, kcal: mod.kcal, p: mod.p, modified: true };
+  return { name: base.name, time: base.time, items: mod.items || base.items, kcal: mod.kcal, p: mod.p, c: mod.c || 0, f: mod.f || 0, modified: true };
 }
 // Day totals using whatever the meals currently are
 function plannedDayTotals() {
@@ -7596,11 +7809,11 @@ async function recalcMeal() {
   const m = effectiveMeal(i);
   out.innerHTML = '<div style="font-size:12px;color:var(--text3)">Working it out...</div>';
 
-  const prompt = `Current meal: ${m.items} (${m.kcal} kcal, ${m.p}g protein).
+  const prompt = `Current meal: ${m.items} (${m.kcal} kcal, ${m.p}g protein, ${m.c || 0}g carbs, ${m.f || 0}g fat).
 The person wants this change: ${change}
 Work out the new meal and its nutrition. Assume normal portions and any cooking oil.
 Reply ONLY with JSON, no other text:
-{"items":"the full new meal description","kcal":number,"protein":number,"note":"one short sentence on the swap, plain and practical"}`;
+{"items":"the full new meal description","kcal":number,"protein":number,"carbs":number,"fat":number,"note":"one short sentence on the swap, plain and practical"}`;
 
   try {
     const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
@@ -7611,7 +7824,7 @@ Reply ONLY with JSON, no other text:
     const data = await res.json();
     const raw = (data.candidates?.[0]?.content?.parts?.[0]?.text || '').replace(/```json|```/g, '').trim();
     const r = JSON.parse(raw);
-    const newKcal = Math.round(r.kcal), newP = Math.round(r.protein);
+    const newKcal = Math.round(r.kcal), newP = Math.round(r.protein), newC = Math.round(r.carbs) || 0, newF = Math.round(r.fat) || 0;
     const dK = newKcal - m.kcal, dP = newP - m.p;
 
     // What the whole day looks like if this change sticks
@@ -7640,22 +7853,64 @@ Reply ONLY with JSON, no other text:
         ${advice ? `<div style="color:var(--text3);margin-top:4px">${advice}</div>` : ''}
         ${r.note ? `<div style="color:var(--text3);margin-top:4px">${r.note}</div>` : ''}
       </div>
-      <div onclick='applyMealMod(${i}, ${JSON.stringify(JSON.stringify({ items: r.items, kcal: newKcal, p: newP }))})' style="display:flex;align-items:center;justify-content:center;padding:12px;background:#22c55e;color:#000;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;margin-top:10px;touch-action:manipulation">Use this version today</div>`;
+      <div onclick='applyMealMod(${i}, ${JSON.stringify(JSON.stringify({ items: r.items, kcal: newKcal, p: newP, c: newC, f: newF }))})' style="display:flex;align-items:center;justify-content:center;padding:12px;background:#22c55e;color:#000;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;margin-top:10px;touch-action:manipulation">Use this version today</div>`;
   } catch (e) {
     out.innerHTML = '<div style="font-size:12px;color:var(--text3)">Could not work that one out. Try describing it differently.</div>';
   }
 }
 function applyMealMod(i, json) {
   try { saveMealMod(i, JSON.parse(json)); } catch(e) { return; }
+  // Using a modified version counts as eating it: log it and tick it off in one step,
+  // so a deviation is captured with a single tap instead of a second manual entry.
+  const d = getMealsDone();
+  d[i] = true;
+  localStorage.setItem(getMealDoneKey(), JSON.stringify(d));
+  const log = getMacroLog();
+  const today = getTodayKey();
+  if (!log[today]) log[today] = [];
+  const tag = '__meal' + i;
+  log[today] = log[today].filter(e => e.mealTag !== tag);
+  const m = effectiveMeal(i);
+  log[today].push({ food: m.name, kcal: m.kcal, protein: m.p, carbs: m.c || 0, fat: m.f || 0, mealTag: tag });
+  saveMacroLog(log);
+
   renderHomeMealCard();
   closeMealEditor();
-  showToast('Meal updated for today');
+  if (typeof renderMacroBars === 'function') renderMacroBars();
+  if (typeof renderMacroFoodList === 'function') renderMacroFoodList();
+  if (typeof renderMacroStatus === 'function') renderMacroStatus();
+  if (typeof renderHomeNutritionCard === 'function') renderHomeNutritionCard();
+  showToast('Logged today\'s version');
 }
+// Tapping a planned meal ticks it AND logs it to today's actual food tracker,
+// using its known macros (or the day's edited version if you changed it).
+// Unticking removes that log entry again, so the tracker stays in sync.
 function toggleMealDone(i) {
   const d = getMealsDone();
-  d[i] = !d[i];
+  const nowDone = !d[i];
+  d[i] = nowDone;
   localStorage.setItem(getMealDoneKey(), JSON.stringify(d));
+
+  const log = getMacroLog();
+  const today = getTodayKey();
+  if (!log[today]) log[today] = [];
+  const tag = '__meal' + i; // ties a log entry back to this meal slot
+
+  if (nowDone) {
+    // remove any previous auto-entry for this slot first, so re-ticking never duplicates
+    log[today] = log[today].filter(e => e.mealTag !== tag);
+    const m = effectiveMeal(i);
+    log[today].push({ food: m.name, kcal: m.kcal, protein: m.p, carbs: m.c || 0, fat: m.f || 0, mealTag: tag });
+  } else {
+    log[today] = log[today].filter(e => e.mealTag !== tag);
+  }
+  saveMacroLog(log);
+
   renderHomeMealCard();
+  if (typeof renderMacroBars === 'function') renderMacroBars();
+  if (typeof renderMacroFoodList === 'function') renderMacroFoodList();
+  if (typeof renderMacroStatus === 'function') renderMacroStatus();
+  if (typeof renderHomeNutritionCard === 'function') renderHomeNutritionCard();
 }
 function renderHomeMealCard() {
   const card = document.getElementById('home-meal-card');
@@ -9060,6 +9315,7 @@ function renderExercises() {
   renderWarmup();
   renderSessionTimer();
   if (typeof renderFinishButton === 'function') renderFinishButton();
+  if (typeof renderHomeDeskBreakCard === 'function') { try { renderHomeDeskBreakCard(); } catch(e) {} }
   const day = DAYS[currentDay];
   const list = document.getElementById('exercise-list');
   list.innerHTML = '';
@@ -9579,6 +9835,22 @@ function fmtDur(ms) {
   return h > 0 ? (h + 'h ' + m + 'm') : (m + ' min');
 }
 let sessionTicker = null;
+// Compact Desk Break card on the home screen: same pool and timer logic as the
+// full screen, collapsed into a small card so it's reachable without a tab switch.
+function renderHomeDeskBreakCard() {
+  const card = document.getElementById('home-deskbreak-card');
+  if (!card) return;
+  const todayCount = getDeskBreakLog()[getTodayKey()] || 0;
+  card.innerHTML = `
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div>
+        <div style="font-size:13px;font-weight:700">⏱ Desk Break</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:1px">${todayCount} today · tap for a random 2-min move</div>
+      </div>
+      <div onclick="jumpToDeskBreakAndRoll()" style="padding:9px 16px;background:var(--accent);color:#000;border-radius:9px;font-weight:800;font-size:13px;cursor:pointer;touch-action:manipulation;white-space:nowrap">🎲 Go</div>
+    </div>`;
+}
+
 function renderSessionTimer() {
   const el = document.getElementById('session-timer-bar');
   if (!el) return;
