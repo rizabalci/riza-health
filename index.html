@@ -724,7 +724,7 @@
 <body>
 
 <div class="nav">
-  <div class="nav-logo">Riza Gym <span id="version-badge" style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v0</span></div>
+  <div class="nav-logo">Riza Gym <span id="version-badge" style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v7</span></div>
   <div class="nav-week" id="nav-date"></div>
 </div>
 
@@ -891,9 +891,10 @@
       <div class="meal-section-title">Meal Plan</div>
       <div style="font-size:11px;color:var(--text3);padding:0 16px 10px;line-height:1.5">Cut target: about 2000 kcal and 200g protein. Confirmed after 3 weeks flat at 2250, so maintenance is lower than first estimated. Swap proteins freely as long as the grams hold.</div>
 
-      <div class="meal-card">
+      <div class="meal-card" id="meal-plan-card-0">
         <div class="meal-header">
-          <div>
+          <div id="meal-plan-check-0" onclick="toggleMealDone(0)" style="width:22px;height:22px;flex-shrink:0;border-radius:6px;border:2px solid var(--border);background:transparent;color:#000;font-size:14px;display:flex;align-items:center;justify-content:center;margin-right:10px;cursor:pointer;touch-action:manipulation"></div>
+          <div style="flex:1">
             <div class="meal-name">Breakfast</div>
             <div class="meal-time">08:00</div>
           </div>
@@ -911,9 +912,10 @@
         </div>
       </div>
 
-      <div class="meal-card">
+      <div class="meal-card" id="meal-plan-card-1">
         <div class="meal-header">
-          <div>
+          <div id="meal-plan-check-1" onclick="toggleMealDone(1)" style="width:22px;height:22px;flex-shrink:0;border-radius:6px;border:2px solid var(--border);background:transparent;color:#000;font-size:14px;display:flex;align-items:center;justify-content:center;margin-right:10px;cursor:pointer;touch-action:manipulation"></div>
+          <div style="flex:1">
             <div class="meal-name">Lunch</div>
             <div class="meal-time">13:00</div>
           </div>
@@ -932,9 +934,10 @@
         </div>
       </div>
 
-      <div class="meal-card">
+      <div class="meal-card" id="meal-plan-card-2">
         <div class="meal-header">
-          <div>
+          <div id="meal-plan-check-2" onclick="toggleMealDone(2)" style="width:22px;height:22px;flex-shrink:0;border-radius:6px;border:2px solid var(--border);background:transparent;color:#000;font-size:14px;display:flex;align-items:center;justify-content:center;margin-right:10px;cursor:pointer;touch-action:manipulation"></div>
+          <div style="flex:1">
             <div class="meal-name">Around training</div>
             <div class="meal-time">post-workout</div>
           </div>
@@ -952,9 +955,10 @@
         </div>
       </div>
 
-      <div class="meal-card">
+      <div class="meal-card" id="meal-plan-card-3">
         <div class="meal-header">
-          <div>
+          <div id="meal-plan-check-3" onclick="toggleMealDone(3)" style="width:22px;height:22px;flex-shrink:0;border-radius:6px;border:2px solid var(--border);background:transparent;color:#000;font-size:14px;display:flex;align-items:center;justify-content:center;margin-right:10px;cursor:pointer;touch-action:manipulation"></div>
+          <div style="flex:1">
             <div class="meal-name">Dinner</div>
             <div class="meal-time">19:30</div>
           </div>
@@ -972,9 +976,10 @@
         </div>
       </div>
 
-      <div class="meal-card">
+      <div class="meal-card" id="meal-plan-card-4">
         <div class="meal-header">
-          <div>
+          <div id="meal-plan-check-4" onclick="toggleMealDone(4)" style="width:22px;height:22px;flex-shrink:0;border-radius:6px;border:2px solid var(--border);background:transparent;color:#000;font-size:14px;display:flex;align-items:center;justify-content:center;margin-right:10px;cursor:pointer;touch-action:manipulation"></div>
+          <div style="flex:1">
             <div class="meal-name">Evening</div>
             <div class="meal-time">21:30</div>
           </div>
@@ -3387,7 +3392,7 @@
 // shows the real build date instead of a hand-typed one that drifts.
 // Version only, no date. A hand-typed date drifts and starts lying; the version
 // number alone answers the only question that matters: am I on the latest build?
-const APP_VERSION = 'v0';
+const APP_VERSION = 'v7';
 document.addEventListener('DOMContentLoaded', () => {
   const b = document.getElementById('version-badge');
   if (b) b.textContent = APP_VERSION;
@@ -7907,6 +7912,7 @@ function toggleMealDone(i) {
   saveMacroLog(log);
 
   renderHomeMealCard();
+  renderMealPlanCheckboxes();
   if (typeof renderMacroBars === 'function') renderMacroBars();
   if (typeof renderMacroFoodList === 'function') renderMacroFoodList();
   if (typeof renderMacroStatus === 'function') renderMacroStatus();
@@ -8435,6 +8441,23 @@ function initMacroTracker() {
   renderMacroBars();
   renderMacroFoodList();
   renderMacroStatus();
+  renderMealPlanCheckboxes();
+}
+
+// Paints the tick state onto the real meal cards on the Nutrition tab, and
+// applies the checked/unchecked visual style each card should show.
+function renderMealPlanCheckboxes() {
+  const done = getMealsDone();
+  MEAL_PLAN.forEach((m, i) => {
+    const box = document.getElementById(`meal-plan-check-${i}`);
+    const card = document.getElementById(`meal-plan-card-${i}`);
+    if (!box) return;
+    const isDone = !!done[i];
+    box.textContent = isDone ? '✓' : '';
+    box.style.background = isDone ? 'var(--accent)' : 'transparent';
+    box.style.borderColor = isDone ? 'var(--accent)' : 'var(--border)';
+    if (card) card.style.opacity = isDone ? '0.6' : '1';
+  });
 }
 
 // Photo -> Gemini vision -> estimated macros, prefilled for you to confirm
