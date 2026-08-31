@@ -724,7 +724,7 @@
 <body>
 
 <div class="nav">
-  <div class="nav-logo">Riza Gym <span id="version-badge" style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v10</span></div>
+  <div class="nav-logo">Riza Gym <span id="version-badge" style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v0</span></div>
   <div class="nav-week" id="nav-date"></div>
 </div>
 
@@ -1052,6 +1052,34 @@
           <div><strong style="color:var(--text)">Air-fried:</strong> cubed, no oil at all, 190C for 20 min shaking halfway. Closest thing to chips that still fits the plan.</div>
         </div>
         <div style="font-size:11px;color:var(--text3);line-height:1.5;margin-top:10px">Potatoes score highest of any food on the satiety index. On a cut they are one of the best carbs you can pick.</div>
+      </div>
+
+      <div style="margin:0 16px 20px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px">
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px">💶 Budget protein swaps (cheaper than daily meat)</div>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:12px;line-height:1.5">All confirmed in stock at Billa and Spar, normal shelf items, not specialty. Rotate these in a few days a week to cut your meat bill without losing protein.</div>
+
+        <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px">Instead of lunch's 200g chicken/salmon</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:4px">
+          <strong style="color:var(--text)">160g tinned tuna (drained)</strong> + 1 boiled egg + your rice and veg as normal<br>
+          ≈ 500 kcal, 56g protein · roughly €1.50-2 in tuna vs €4-5 in fresh chicken/salmon for the same portion
+        </div>
+        <div style="font-size:11px;color:var(--text3);line-height:1.5;margin-bottom:12px">Tuna is genuinely one of the cheapest proteins there is per gram. Billa and Spar both stock it as a basic item, price moves around €1.50-2.50 a tin depending on offers.</div>
+
+        <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px">Instead of dinner's 220g beef/turkey</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:4px">
+          <strong style="color:var(--text)">220g cooked red lentils</strong> (from ~75g dry) + <strong style="color:var(--text)">200g skyr</strong> + 2 eggs + your salad as normal<br>
+          ≈ 460 kcal, 50g protein · dried lentils run about €2-3/kg at Billa and Spar, a fraction of meat's cost per kg
+        </div>
+        <div style="font-size:11px;color:var(--text3);line-height:1.5;margin-bottom:12px">Lentils cook in 15-20 min from dry, no soaking needed for red lentils specifically. The skyr and eggs top up the protein lentils alone fall short on.</div>
+
+        <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px">Other cheap staples worth stocking</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.6">
+          <strong style="color:var(--text)">Skyr</strong> (~55g protein per 500g tub, roughly €1.50-2)<br>
+          <strong style="color:var(--text)">Quark</strong> (similar value to skyr, often cheaper)<br>
+          <strong style="color:var(--text)">Chickpeas or beans</strong> (tinned or dry, €1-2 for a good protein hit)<br>
+          <strong style="color:var(--text)">Eggs</strong> (still the best value protein there is, works into almost anything)
+        </div>
+        <div style="font-size:11px;color:var(--text3);line-height:1.5;margin-top:10px">Don't drop meat entirely, just rotate it. 3-4 meat days and 3-4 budget-swap days a week hits the same protein target for meaningfully less money.</div>
       </div>
 
       <div class="meal-section-title">Supplements</div>
@@ -3392,7 +3420,7 @@
 // shows the real build date instead of a hand-typed one that drifts.
 // Version only, no date. A hand-typed date drifts and starts lying; the version
 // number alone answers the only question that matters: am I on the latest build?
-const APP_VERSION = 'v10';
+const APP_VERSION = 'v0';
 document.addEventListener('DOMContentLoaded', () => {
   const b = document.getElementById('version-badge');
   if (b) b.textContent = APP_VERSION;
@@ -4110,6 +4138,8 @@ const SHOPPING_LIST = {
     { name: 'Skyr or Greek yogurt', qty: '1 kg total', tip: 'Hofer Skyr €1.69' },
     { name: 'Cottage cheese / Hüttenkäse', qty: '500 g', tip: 'Billa or Spar' },
     { name: 'Tuna in water', qty: '4 tins', tip: 'Pantry staple' },
+    { name: 'Red lentils (dry)', qty: '500 g', tip: 'Billa/Spar ~€2-3/kg, cheapest protein there is' },
+    { name: 'Chickpeas or beans (tinned)', qty: '2 tins', tip: 'Billa/Spar own brand cheapest' },
   ],
   carbs: [
     { name: 'Brown rice', qty: '1 kg', tip: 'Wholegrain' },
