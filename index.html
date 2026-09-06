@@ -724,7 +724,7 @@
 <body>
 
 <div class="nav">
-  <div class="nav-logo">Riza Gym <span id="version-badge" style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v0</span></div>
+  <div class="nav-logo">Riza Gym <span id="version-badge" style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v1</span></div>
   <div class="nav-week" id="nav-date"></div>
 </div>
 
@@ -1001,25 +1001,25 @@
       <div style="font-size:11px;color:var(--text3);padding:0 16px 12px;line-height:1.5">Same calories, different food. Swap freely, the plan still works as long as the portions match.</div>
 
       <div style="margin:0 16px 12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px">
-        <div style="font-size:13px;font-weight:700;margin-bottom:4px">🍚 Instead of 60g dry rice</div>
-        <div style="font-size:11px;color:var(--text3);margin-bottom:10px">All roughly 210 kcal. Cooked weights unless it says dry.</div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px">🍚 Carb swaps (per 100 kcal)</div>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:10px">Your lunch currently uses 30g dry rice (~105 kcal). Scale any of these to roughly that, or use the per-100kcal figure directly for any portion.</div>
         <div style="display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:12px;color:var(--text2)">
-          <div>Potatoes (boiled)</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">275g</div>
-          <div>Sweet potato</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">245g</div>
-          <div>Pasta (dry)</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">60g</div>
-          <div>Bulgur (dry)</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">60g</div>
-          <div>Couscous (dry)</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">55g</div>
-          <div>Quinoa (dry)</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">55g</div>
-          <div>Wholegrain bread</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">85g (~3 slices)</div>
-          <div>Chickpeas (tinned)</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">175g</div>
-          <div>Lentils (dry)</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">60g</div>
+          <div>Potatoes (boiled)</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">130g</div>
+          <div>Sweet potato</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">116g</div>
+          <div>Pasta (dry)</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">29g</div>
+          <div>Bulgur (dry)</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">29g</div>
+          <div>Couscous (dry)</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">27g</div>
+          <div>Quinoa (dry)</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">27g</div>
+          <div>Wholegrain bread</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">40g (~1.5 slices)</div>
+          <div>Chickpeas (tinned)</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">83g</div>
+          <div>Lentils (dry)</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">28g</div>
         </div>
         <div style="font-size:11px;color:var(--text3);line-height:1.5;margin-top:10px">Potatoes and bulgur are the most filling per calorie, useful on a cut. Bulgur is the Turkish default and works anywhere rice does.</div>
       </div>
 
       <div style="margin:0 16px 12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px">
-        <div style="font-size:13px;font-weight:700;margin-bottom:4px">🍗 Instead of 180g salmon</div>
-        <div style="font-size:11px;color:var(--text3);margin-bottom:10px">All give roughly 40g protein. Calories vary, fatty fish and halloumi are higher.</div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px">🍗 Protein swaps (~40g protein each)</div>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:10px">All give roughly 40g protein, matched to a bit less than your current 200-220g meat portions. Calories vary, fatty fish and halloumi are higher.</div>
         <div style="display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:12px;color:var(--text2)">
           <div>Chicken breast</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">130g</div>
           <div>Turkey breast</div><div style="font-family:'DM Mono',monospace;color:var(--accent)">140g</div>
@@ -3420,7 +3420,7 @@
 // shows the real build date instead of a hand-typed one that drifts.
 // Version only, no date. A hand-typed date drifts and starts lying; the version
 // number alone answers the only question that matters: am I on the latest build?
-const APP_VERSION = 'v0';
+const APP_VERSION = 'v1';
 document.addEventListener('DOMContentLoaded', () => {
   const b = document.getElementById('version-badge');
   if (b) b.textContent = APP_VERSION;
