@@ -724,7 +724,7 @@
 <body>
 
 <div class="nav">
-  <div class="nav-logo">Riza Gym <span id="version-badge" style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v1</span></div>
+  <div class="nav-logo">Riza Gym <span id="version-badge" style="font-size:10px;font-weight:600;color:var(--accent);background:rgba(198,255,0,0.12);border:1px solid var(--accent);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;font-family:'DM Mono',monospace">v3</span></div>
   <div class="nav-week" id="nav-date"></div>
 </div>
 
@@ -890,6 +890,15 @@
 
       <div class="meal-section-title">Meal Plan</div>
       <div style="font-size:11px;color:var(--text3);padding:0 16px 10px;line-height:1.5">Cut target: about 2000 kcal and 200g protein. Confirmed after 3 weeks flat at 2250, so maintenance is lower than first estimated. Swap proteins freely as long as the grams hold.</div>
+
+      <div class="meal-card" style="border-color:var(--accent)">
+        <div class="meal-header"><div style="flex:1"><div class="meal-name">Run days (Tue and Sat)</div><div class="meal-time">fueling tip, same 2000 kcal</div></div></div>
+        <div class="meal-items">
+          <div class="meal-item">Nothing heavy in the 2 hours before a run. If you run in the evening, move the banana from your shake to 45 min before the run.</div>
+          <div class="meal-item">Have the whey shake within an hour after, with the banana if you did not eat it before.</div>
+          <div class="meal-item">Drink water through the run day. Do not cut calories lower because you ran, the deficit is already set.</div>
+        </div>
+      </div>
 
       <div class="meal-card" id="meal-plan-card-0">
         <div class="meal-header">
@@ -1291,7 +1300,16 @@
     <div class="measure-wrap">
       <div class="measure-header">
         <div class="measure-title">Body Measurements</div>
-        <div class="measure-sub">Track every 2-4 weeks. Morning, before eating.</div>
+        <div class="measure-sub">Every Sunday morning, before eating, same tape, same spots.</div>
+        <div style="background:var(--surface2);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:12px;line-height:1.6;color:var(--text2)">
+          <div style="font-weight:600;color:var(--text);margin-bottom:4px">Suit-fit routine (2 minutes)</div>
+          <div><strong>Shoulders:</strong> tape around the widest point of the shoulders, over the muscles, arms relaxed.</div>
+          <div><strong>Chest:</strong> under the armpits across the nipples, breathe out normally, tape level at the back.</div>
+          <div><strong>Waist:</strong> at the narrowest point above the navel, relaxed, no sucking in.</div>
+          <div><strong>Belly:</strong> across the navel.</div>
+          <div><strong>Thigh:</strong> widest point of the upper thigh, standing, weight on both feet.</div>
+          <div style="margin-top:4px">Goal for the suit: shoulders and chest flat or slightly down, waist and belly going down. Waist is the number that matters most. If the jacket is tight across the back, the shoulders and chest numbers show it.</div>
+        </div>
       </div>
       <div class="measure-form">
         <div class="measure-date-row">
@@ -2566,7 +2584,7 @@
 <div class="screen" id="screen-steps">
   <div style="padding:0 16px 120px">
     <div style="font-size:22px;font-weight:600;letter-spacing:-0.3px;padding:20px 0 4px">👟 Daily Steps</div>
-    <div style="font-size:13px;color:var(--text3);margin-bottom:20px;line-height:1.5">8,000 steps minimum on training days. 10,000+ on rest days. Walking is the most underrated fat loss tool.</div>
+    <div style="font-size:13px;color:var(--text3);margin-bottom:20px;line-height:1.5">Aim for 10,000 on most days, 8,000 is the floor. Walking burns fat without eating into your recovery, and it keeps the running legs fresh.</div>
 
     <!-- TODAY -->
     <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:16px">
@@ -2598,6 +2616,9 @@
         <button onclick="quickAddSteps(5000)" style="flex:1;padding:8px;background:var(--surface2);color:var(--text2);border:1px solid var(--border2);border-radius:8px;font-size:11px;cursor:pointer">+5k</button>
       </div>
     </div>
+
+    <!-- DAILY CHALLENGE -->
+    <div id="steps-challenge" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:16px"></div>
 
     <!-- STATS -->
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px">
@@ -2631,26 +2652,15 @@
       <div class="guide-card-note warn">If you sit at your desk all day (11am-7pm Inspiratek work), you can easily clock under 4,000 steps without trying. Hit your goal before lunch by walking to the gym + a 20-min stretch around noon.</div>
     </div>
 
-    <!-- VIENNA WALKING SUGGESTIONS -->
-    <div class="supp-section-title" style="margin-top:20px">Easy 10k step routes from 1st district</div>
-    <div style="display:flex;flex-direction:column;gap:8px">
-      <div class="guide-card">
-        <div class="guide-card-name">Donaukanal walk → Augarten loop</div>
-        <div class="guide-card-purpose">~8k steps · 70 min. Start at Schwedenplatz, walk along the canal, cross to Augarten park, loop back. Flat, scenic, mostly traffic-free.</div>
-      </div>
-      <div class="guide-card">
-        <div class="guide-card-name">Ringstraße full loop</div>
-        <div class="guide-card-purpose">~7k steps · 60 min. Walk the entire Ring road. Pass every major Vienna landmark. Best after work to decompress.</div>
-      </div>
-      <div class="guide-card">
-        <div class="guide-card-name">Prater Hauptallee out-and-back</div>
-        <div class="guide-card-purpose">~12k steps · 90 min. From U2 Praterstern, walk the full 4.5km Hauptallee one way then back. Tree-lined, flat, popular with locals.</div>
-      </div>
-      <div class="guide-card">
-        <div class="guide-card-name">Kahlenberg hike</div>
-        <div class="guide-card-purpose">~15k steps + elevation. Tram D to end + bus 38A or walk up Nasenweg. Hard but views are spectacular. Saturday morning option.</div>
-      </div>
+    <!-- VIENNA WALKING ROUTES -->
+    <div class="supp-section-title" style="margin-top:20px">Vienna walking routes from the 1st district</div>
+    <div style="font-size:11px;color:var(--text3);line-height:1.5;margin-bottom:10px">Tap Start route in Maps and it opens turn by turn walking directions in Google Maps. Distances are approximate, check them there. Steps are estimated at about 1,300 per km for your height. Tap Log walk after you finish to add the steps to today.</div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px;margin-bottom:10px">
+      <div style="font-size:11px;color:var(--text3);margin-bottom:6px">Your start point (routes begin and end here, saved only on this device)</div>
+      <div style="display:flex;gap:8px"><input id="walk-start-input" type="text" placeholder="Default: Wiener Staatsoper, Wien" style="flex:1;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:9px;color:var(--text);font-size:13px"><button onclick="saveWalkStart()" style="padding:9px 14px;background:var(--accent);color:#000;font-weight:700;font-size:12px;border:none;border-radius:8px;cursor:pointer">Save</button></div>
+      <div style="font-size:10px;color:var(--text3);margin-top:6px;line-height:1.5">Type your street address here if you want routes to start at your door. The Opera is next to your flat, so the default is close enough. Google Maps decides the exact path between stops, so on the Ring and the canal, follow the Ring or canal signs if it offers a shortcut.</div>
     </div>
+    <div id="steps-routes" style="display:flex;flex-direction:column;gap:8px"></div>
   </div>
 </div>
 
@@ -3420,7 +3430,7 @@
 // shows the real build date instead of a hand-typed one that drifts.
 // Version only, no date. A hand-typed date drifts and starts lying; the version
 // number alone answers the only question that matters: am I on the latest build?
-const APP_VERSION = 'v1';
+const APP_VERSION = 'v0';
 document.addEventListener('DOMContentLoaded', () => {
   const b = document.getElementById('version-badge');
   if (b) b.textContent = APP_VERSION;
@@ -3428,97 +3438,105 @@ document.addEventListener('DOMContentLoaded', () => {
 
 const DAYS = [
   {
-    key: 'upperA', name: 'Mon', label: 'UPPER A', title: 'Upper A', subtitle: 'Chest, Back, Shoulders + Core',
+    key: 'lowerA', name: 'Mon', label: 'LOWER STRENGTH', title: 'Lower Strength', subtitle: 'Squat, Hinge, Single-Leg + Calves',
     warmup: [
-      { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
+      { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light x 10-12, then ~60% x 6-8. Warms the muscles and joints and grooves the movement. Then start your working sets below.', video: '' },
     ],
     cooldown: [
-      { name: '2 min easy stretch', duration: '2 min', desc: 'Both at the rack. 1) Chest: hold a rack upright at shoulder height, turn your body away until you feel the chest open, 30 sec each side. 2) Triceps: one elbow bent behind your head, gently push with the other hand, 30 sec each side. Optional.', video: '' },
+      { name: 'Standing Quad Stretch', duration: '30 sec each leg', desc: 'Hold the rack for balance, pull one heel to your glute.', video: 'standing quad stretch how to' },
+      { name: 'Standing Hamstring Stretch', duration: '30 sec each leg', desc: 'One heel on a bench, leg straight, hinge forward with a flat back.', video: 'standing hamstring stretch bench form' },
+      { name: 'Couch Stretch (hip flexor)', duration: '45 sec each side', desc: 'Rear foot up on a bench, kneel on that leg, push hips forward and stand tall. Opens the hips for running.', video: 'couch stretch hip flexor how to' },
     ],
     exercises: [
-      { name: 'Barbell Bench Press', sets: 4, reps: '6-8', rest: '2-3 min', note: 'MAIN PRESS OF THE WEEK. Warm-up: 50%×5, 70%×3, then work sets. Feel cue: shoulder blades pinched together, drive through the whole foot, bar path slightly down-forward. Add weight when you hit the top of the range all 4 sets.', video: 'barbell bench press proper form' },
-      { name: 'Pull-up (weighted if possible)', sets: 4, reps: '6-8', rest: '2 min', note: 'ASSISTED MACHINE for now: the weight HELPS you, so LESS assist = stronger. Log the assist weight you used, goal is to lower it over time. "Best" here shows your least assist. Feel cue: pull elbows to back pockets, dead hang 1 sec at the bottom. Once you can do them unassisted, add a belt to load them.', video: 'pull up' },
-      { name: 'Seated Dumbbell Shoulder Press', sets: 3, reps: '8-10', rest: '90 sec', note: 'SHOULDER MASS. Back supported, dumbbells start at ear height. Press up and slightly together, do not clang them. Stop 2 reps short of failure on the first two sets.', video: 'seated dumbbell shoulder press form' },
-      { name: 'Chest-Supported DB Row', sets: 3, reps: '10-12', rest: '90 sec', note: 'HORIZONTAL PULL. Feel cue: lead with elbow, not hand. LOADED STRETCH: full arm extension at bottom, pause 1 sec. Squeeze at top 1 sec. No lower back involvement.', video: 'chest supported dumbbell row' },
-      { name: 'Cable Lateral Raise', sets: 3, reps: '12-15', rest: '45 sec', note: 'SIDE DELT WIDTH. Cable keeps tension at the bottom where dumbbells lose it. Lead with the elbow, stop at shoulder height, lower slowly. Light weight, strict form.', video: 'cable lateral raise proper form' },
-      { name: 'EZ Bar Curl', sets: 3, reps: '8-12', rest: '75 sec', note: 'BICEPS COMPOUND. Elbows pinned to your sides, no swinging. Control the lowering for 2-3 sec, that is where the growth is.', video: 'ez bar curl proper form' },
-      { name: 'Triceps Pushdown', sets: 3, reps: '10-12', rest: '60 sec', note: 'TRICEPS ISOLATION. Elbows glued to your ribs, only the forearms move. Squeeze hard at the bottom and hold 1 sec.', video: 'triceps pushdown cable proper form' },
-      { name: 'Cable Crunch', sets: 4, reps: '12-15', rest: '60 sec', note: 'WEIGHTED ABS. Kneel below the rope, hands beside your head. Feel cue: crunch your ribs toward your hips, do not pull with your arms.', video: 'cable crunch abs proper form' },
-      { name: 'Incline Bike or Treadmill Walk', sets: 0, reps: '15 min', rest: '', note: 'POST-WORKOUT CARDIO, 15 min. Steady Zone 2 pace, breathing harder but could still talk. Optional on heavy-fatigue days.', video: 'incline bike cardio zone 2' },
+      { name: 'Barbell Squat', sets: 4, reps: '5-6', rest: '2-3 min', note: 'MAIN LEG STRENGTH. Heavy but clean: sit back and down, full depth, brace hard. Leg strength is what makes you fast and keeps your joints safe when you run. Add weight when you hit the top of the range on all 4 sets.', video: 'barbell back squat proper form' },
+      { name: 'Romanian Deadlift (RDL)', sets: 3, reps: '8', rest: '2 min', note: 'HAMSTRINGS + GLUTES. Hips back, bar close to the legs, flat back. Strong hamstrings protect you from running injuries.', video: 'romanian deadlift proper form' },
+      { name: 'Walking Lunge (dumbbells)', sets: 3, reps: '10 each leg', rest: '90 sec', note: 'SINGLE-LEG STRENGTH. Long step, torso upright, back knee toward the floor. Runners and agile athletes live on one leg at a time.', video: 'walking lunge dumbbell proper form' },
+      { name: 'Machine Hip Thrust', sets: 3, reps: '10', rest: '90 sec', note: 'GLUTE POWER. Drive through the heels, pause 2 sec at the top. Strong glutes = stronger stride and flatter hips in a suit.', video: 'hip thrust' },
+      { name: 'Standing Calf Raise', sets: 3, reps: '12-15', rest: '60 sec', note: 'CALVES AND ACHILLES. Full range, slow lowering. Builds the tendon strength that running needs.', video: 'standing calf raise proper form' },
+      { name: 'Hanging Knee Raise', sets: 3, reps: '10-12', rest: '60 sec', note: 'CORE WITHOUT BULK. Hang from the bar, curl knees to chest, no swinging.', video: 'hanging knee raise proper form' },
+      { name: 'Incline Walk Cooldown', sets: 0, reps: '10 min', rest: '', note: 'EASY 10 min on the treadmill at incline, flush the legs. Optional on tired days.', video: 'incline treadmill walk' },
+      { name: 'Posture Reset', sets: 0, reps: '5 min', rest: '', note: 'Finisher, 5 min: wall angels 2 x 10, chin tucks 10 x 5 sec, doorway pec stretch 45 sec each side. Do it every gym day, it only takes five minutes and it is what undoes the desk hunch.', video: 'wall angels posture exercise' },
     ]
   },
   {
-    key: 'lowerA', name: 'Tue', label: 'LOWER A', title: 'Lower A', subtitle: 'Quads, Glutes + Calves',
+    key: 'run', name: 'Tue', label: 'RUN + AGILITY', title: 'Run + Agility', subtitle: 'Easy run/walk intervals, footwork, speed',
     warmup: [
-      { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
+      { name: 'Leg Swings (front and side)', duration: '10 each leg, each direction', desc: 'Hold a wall, swing the leg forward and back, then side to side. Loosens hips and hamstrings.', video: 'leg swings dynamic warm up' },
+      { name: 'World Greatest Stretch', duration: '5 each side', desc: 'Deep lunge, elbow to the instep, rotate the chest open, reach up. Hips, spine and hamstrings at once.', video: 'worlds greatest stretch how to' },
+      { name: 'Ankle Hops (pogo)', duration: '2 x 20 sec', desc: 'Tiny quick hops on the balls of the feet, knees almost straight. Wakes up calves and Achilles.', video: 'pogo hops ankle warm up' },
+      { name: 'High Knees and Butt Kicks', duration: '2 x 20 m', desc: 'Light and quick, arms driving. Raises heart rate and rehearses running form.', video: 'high knees butt kicks warm up' },
     ],
     cooldown: [
-      { name: '2 min easy stretch', duration: '2 min', desc: 'Both standing next to the rack. 1) Quads: hold the rack for balance, pull one heel to your glute, 30 sec each leg. 2) Hamstrings: put one heel on a bench, keep the leg straight and hinge forward, 30 sec each leg. Optional.', video: '' },
+      { name: 'Calf Stretch (wall lean)', duration: '30 sec each', desc: 'Hands on a wall, back heel down, lean in. Runners need loose calves.', video: 'standing calf stretch wall how to' },
+      { name: 'Standing Quad Stretch', duration: '30 sec each leg', desc: 'Pull one heel to your glute, knees together, stand tall.', video: 'standing quad stretch how to' },
+      { name: 'Pigeon Pose', duration: '45 sec each side', desc: 'Front shin across the mat, fold forward. Deepest glute and hip release after running.', video: 'pigeon pose hip stretch beginners form' },
     ],
     exercises: [
-      { name: 'Barbell Squat', sets: 4, reps: '6-8', rest: '2-3 min', note: 'MAIN LOWER LIFT OF THE WEEK. Feel cue: sit back and down, knees tracking over toes, full depth. Brace hard before descending. Add weight when you hit the top of the range all 4 sets.', video: 'barbell back squat proper form' },
-      { name: 'Romanian Deadlift (RDL)', sets: 3, reps: '8-10', rest: '2 min', note: 'HAMSTRING + GLUTE. Feel cue: push hips back, slight knee bend, bar stays close to the legs. LOADED STRETCH: go as low as your hamstring flexibility allows without rounding the back.', video: 'romanian deadlift proper form' },
-      { name: 'Machine Hip Thrust', sets: 3, reps: '8-10', rest: '2-3 min', note: 'THE #1 GLUTE BUILDER. Back pad on shoulder blades, feet flat. Feel cue: drive through HEELS, squeeze glutes hard, full lockout with ribs down, do not arch the lower back. PAUSE 2 sec at the top of every rep.', video: 'hip thrust' },
-      { name: 'Walking Lunge (dumbbells)', sets: 3, reps: '10-12 each leg', rest: '90 sec', note: 'UNILATERAL GLUTE + QUAD. Long step, torso upright, drop the back knee toward the floor. Feel cue: push through the front heel to stand, feel the glute at the bottom of each step.', video: 'walking lunge dumbbell proper form' },
-      { name: 'Lying Leg Curl', sets: 3, reps: '10-12', rest: '60 sec', note: 'HAMSTRING ISOLATION. Feel cue: curl heels toward glutes, not just bend knees. Press your HIPS DOWN into the pad, do not let them pop up. 3-sec eccentric (slow lower), the stretch on the way down drives growth.', video: 'lying leg curl hamstrings form' },
-      { name: 'Standing Calf Raise', sets: 3, reps: '12-15', rest: '60 sec', note: 'CALVES. Full range, pause 1 sec at the top squeeze and 1 sec at the bottom stretch. Slow and controlled, calves respond to time under tension more than speed.', video: 'standing calf raise proper form' },
-      { name: 'Incline Bike or Treadmill Walk', sets: 0, reps: '15 min', rest: '', note: 'POST-WORKOUT CARDIO, 15 min. Steady Zone 2 pace, breathing harder but could still talk. Optional on heavy-fatigue days.', video: 'incline bike cardio zone 2' },
+      { name: 'Run/Walk Intervals', sets: 0, reps: '25-30 min', rest: '', note: 'EASY RUN. Warm up 5 min walking, then repeat: jog 1 min, walk 2 min (week 1-2), build to jog 3 min, walk 1 min by week 6. Pace: you can still speak in sentences. At 110 kg the joints take a beating, so progress slowly and run on softer surfaces (Prater, Donauinsel, Stadtpark) when you can. Log minutes and km.', video: 'couch to 5k run walk intervals beginner' },
+      { name: 'Ladder Drills (or line drills)', sets: 0, reps: '8 min', rest: '', note: 'AGILITY. Use the gym speed ladder or tape lines on the floor: in-in-out-out, lateral shuffle, Icky shuffle. 4 to 6 rounds, light and quick. Footwork is the agile part of an agile build.', video: 'speed ladder drills beginner footwork' },
+      { name: 'Skater Hops', sets: 3, reps: '10 each side', rest: '45 sec', note: 'LATERAL POWER. Bound side to side from one leg to the other, land softly, stick it for a second.', video: 'skater hops exercise form' },
+      { name: 'Lateral Shuffle', sets: 3, reps: '20 m each way', rest: '45 sec', note: 'Low athletic stance, push off the outside foot, do not cross the feet. Builds side to side speed and hip strength.', video: 'lateral shuffle drill form' },
+      { name: 'Short Strides (strides)', sets: 4, reps: '60 m at 80%', rest: '60 sec', note: 'Smooth fast run at 80% effort with relaxed shoulders, walk back to recover. Teaches fast turnover without sprinting all out.', video: 'running strides drill how to' },
     ]
   },
   {
-    key: 'lightA', name: 'Wed', label: 'LIGHT (no lifting)', title: 'Light Day', subtitle: 'Swim, Mobility, Recovery',
+    key: 'upperA', name: 'Wed', label: 'UPPER MAINTENANCE', title: 'Upper Maintenance', subtitle: 'Back, posture, light press. No arm or shoulder bulk work',
+    warmup: [
+      { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light x 10-12, then ~60% x 6-8. Warms the muscles and joints and grooves the movement. Then start your working sets below.', video: '' },
+    ],
+    cooldown: [
+      { name: 'Chest Stretch (doorway or rack)', duration: '30 sec each side', desc: 'Forearm on the frame, turn away until the chest opens. Opens the front of the shoulders.', video: 'chest stretch rack how to' },
+      { name: 'Child Pose (arms reaching)', duration: '45 sec', desc: 'Sit back on the heels, arms long in front. Lengthens lats and the spine.', video: 'childs pose stretch lats how to' },
+    ],
+    exercises: [
+      { name: 'Pull-up (assisted)', sets: 3, reps: '6-8', rest: '2 min', note: 'BACK WIDTH WITHOUT BULK. ASSISTED MACHINE: less assist = stronger. Log assist weight, goal is to lower it. Pull elbows to back pockets.', video: 'pull up' },
+      { name: 'Chest-Supported DB Row', sets: 3, reps: '10', rest: '90 sec', note: 'POSTURE AND V-TAPER. Lead with the elbow, squeeze the shoulder blades, no lower back.', video: 'chest supported dumbbell row' },
+      { name: 'Incline Dumbbell Press', sets: 2, reps: '10', rest: '90 sec', note: 'MAINTENANCE ONLY. Light incline press, 30 degrees, 2 reps before failure. We are keeping what you have, not adding more chest.', video: 'incline dumbbell press technique upper chest' },
+      { name: 'Face Pull (rope)', sets: 3, reps: '15-20', rest: '45 sec', note: 'POSTURE. Pull the rope apart toward your face, squeeze the rear delts, rounded shoulders out.', video: 'Jeff Nippard face pull rear delt' },
+      { name: 'Reverse Pec Deck (rear delt)', sets: 2, reps: '15', rest: '45 sec', note: 'Light, high reps, squeeze at the back. Stands you up tall in a suit.', video: 'reverse pec deck rear delt' },
+      { name: 'Plank', sets: 3, reps: '45 sec', rest: '45 sec', note: 'CORE. Ribs down, glutes tight, straight line.', video: 'plank proper form' },
+      { name: 'Pallof Press', sets: 3, reps: '12 each side', rest: '45 sec', note: 'ANTI-ROTATION CORE. Cable at chest height, press out and hold 2 sec, do not let the cable twist you. Athletic trunk stability.', video: 'pallof press cable form' },
+    ]
+  },
+  {
+    key: 'lightA', name: 'Thu', label: 'MOBILITY (no lifting)', title: 'Mobility Flow', subtitle: 'Flexibility, Ba Duan Jin, optional easy swim',
     warmup: [],
     cooldown: [],
     exercises: [
-      { name: 'Easy Recovery Swim', sets: 0, reps: '600-800 m', rest: '-', note: 'SWIM. About 24-32 lengths of a 25 m pool. Relaxed pace, catch your breath between laps. No lifting today, this is genuine recovery.', video: 'freestyle swimming technique beginner' },
-      { name: 'Mobility and Stretching', sets: 0, reps: '20-25 min', rest: '-', note: 'Full mobility routine (Move tab) or the Chinese practice / tai chi set. Whatever your body is asking for today. Nothing here should feel like effort.', video: '' },
+      { name: 'Mobility and Stretching', sets: 0, reps: '25-30 min', rest: '-', note: 'FLEXIBILITY DAY. Do the Move tab routine: hamstrings, hips, shoulders and chest, spine. Aim to sink a little deeper into each stretch every week. This is what gets you touching your toes and moving like an athlete.', video: '' },
+      { name: 'Ba Duan Jin or Tai Chi', sets: 0, reps: '15 min', rest: '-', note: 'Your Chinese practice. Slow breathing, full body, calming for the nervous system.', video: '' },
+      { name: 'Easy Swim (optional)', sets: 0, reps: '600-800 m', rest: '-', note: 'OPTIONAL. Relaxed laps, good for the joints after running. Skip it if you are tired.', video: 'freestyle swimming technique beginner' },
+      { name: 'Posture Reset', sets: 0, reps: '5 min', rest: '', note: '5 min block: wall angels 2 x 10, chin tucks 10 x 5 sec, doorway pec stretch 45 sec each side. It only takes five minutes and it is what undoes the desk hunch.', video: 'wall angels posture exercise' },
     ]
   },
   {
-    key: 'upperB', name: 'Thu', label: 'UPPER B', title: 'Upper B', subtitle: 'Chest, Back, Shoulders + Arms',
+    key: 'lowerB', name: 'Fri', label: 'SINGLE-LEG + POWER', title: 'Single-Leg + Power', subtitle: 'Hinge, split squat, jumps, hips',
     warmup: [
-      { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
+      { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light x 10-12, then ~60% x 6-8. Warms the muscles and joints and grooves the movement. Then start your working sets below.', video: '' },
     ],
     cooldown: [
-      { name: '2 min easy stretch', duration: '2 min', desc: 'Both at the rack or cable frame. 1) Chest: hold an upright at shoulder height, turn away until the chest opens, 30 sec each side. 2) Pull one straight arm across your body with the other hand, 30 sec each side. Optional.', video: '' },
+      { name: 'Standing Hamstring Stretch', duration: '30 sec each leg', desc: 'Heel on a bench, leg straight, hinge forward with a flat back.', video: 'standing hamstring stretch bench form' },
+      { name: 'Seated Figure-4 Stretch', duration: '30 sec each side', desc: 'Cross one ankle over the opposite knee and lean forward.', video: 'seated figure 4 stretch glute how to' },
+      { name: 'Deep Squat Hold', duration: '60 sec', desc: 'Sit all the way down, elbows push knees apart. Ankles and hips open up.', video: 'deep squat hold mobility asian squat how to' },
     ],
     exercises: [
-      { name: 'Incline Dumbbell Press', sets: 4, reps: '8-10', rest: '90 sec', note: 'UPPER CHEST. Bench at 30 degrees, no higher. LOADED STRETCH: pause 1 sec at the bottom. Push for a rep more each week.', video: 'incline dumbbell press technique upper chest' },
-      { name: 'Lat Pulldown (wide grip)', sets: 4, reps: '8-12', rest: '90 sec', note: 'LAT WIDTH. Wide grip, lean back slightly, drive elbows down and back to your ribs. Full stretch at the top every rep.', video: 'lat pulldown wide grip proper form' },
-      { name: 'Dip (parallel bars)', sets: 3, reps: '8-12', rest: '90 sec', note: 'TRICEP + CHEST. ASSISTED MACHINE for now: the weight HELPS you, so LESS assist = stronger. Log the assist weight used, goal is to lower it over time. "Best" here shows your least assist. Once you can dip unassisted, add a belt to load them.', video: 'Chris Heria dips tutorial' },
-      { name: 'Dumbbell Pullover', sets: 3, reps: '10-12', rest: '60 sec', note: 'LATS + CHEST. Lie across or along a bench, lower one dumbbell behind your head with slightly bent arms until you feel a deep stretch. Slow and controlled, never bounce out of the bottom.', video: 'dumbbell pullover proper form' },
-      { name: 'Face Pull (rope)', sets: 3, reps: '20-25', rest: '45 sec', note: 'ROTATOR CUFF + POSTURE FIX. The #1 move for pulling rounded shoulders back. Feel cue: pull rope apart as you bring to face, externally rotate, SQUEEZE the rear delts and hold 1 sec.', video: 'Jeff Nippard face pull rear delt' },
-      { name: 'Reverse Pec Deck (rear delt)', sets: 3, reps: '15-20', rest: '45 sec', note: 'REAR DELTS = POSTURE + WIDTH. Feel cue: lead with the elbows, squeeze the shoulder blades, pause 1 sec at the back. Light weight, high reps, no momentum.', video: 'reverse pec deck rear delt' },
-      { name: 'Hammer Curl', sets: 3, reps: '10-12', rest: '60 sec', note: 'BRACHIALIS + FOREARM. Neutral grip, thumbs up throughout. Adds arm thickness that regular curls miss.', video: 'hammer curl proper form' },
-      { name: 'Bicycle Crunch', sets: 3, reps: '15-20 each', rest: '45 sec', note: 'OBLIQUES. Slow and deliberate, opposite elbow toward opposite knee with a full extension of the other leg. Speed makes this useless, control makes it work.', video: 'bicycle crunch proper form' },
-      { name: 'Incline Bike or Treadmill Walk', sets: 0, reps: '15 min', rest: '', note: 'POST-WORKOUT CARDIO, 15 min. Steady Zone 2 pace, breathing harder but could still talk. Optional on heavy-fatigue days.', video: 'incline bike cardio zone 2' },
+      { name: 'Deadlift (conventional)', sets: 3, reps: '5', rest: '3 min', note: 'LEG AND BACK STRENGTH. Heavy triples to fives, perfect form. Keep it at 3 sets so it stays recoverable alongside running.', video: 'conventional deadlift' },
+      { name: 'Reverse Lunge (dumbbells)', sets: 3, reps: '8 each leg', rest: '90 sec', note: 'SINGLE-LEG STRENGTH. Step back, drop the knee, drive through the front heel. Easier on the knees than walking lunges.', video: 'reverse lunge dumbbell proper form' },
+      { name: 'Single-Leg Hip Thrust', sets: 3, reps: '10 each leg', rest: '60 sec', note: 'GLUTE STRENGTH FOR RUNNING. Back on a bench, one foot down, drive up and squeeze.', video: 'single leg hip thrust form' },
+      { name: 'Box Jump (low box)', sets: 3, reps: '5', rest: '90 sec', note: 'POWER. Low box, soft landing, step down. Explosive reps keep you athletic. Skip if knees or ankles feel sore at this weight.', video: 'box jump proper form beginner' },
+      { name: 'Copenhagen Plank (short)', sets: 3, reps: '20 sec each side', rest: '45 sec', note: 'GROIN AND HIP STABILITY. Top leg on the bench, hips lifted. Prevents groin and hip injuries when running and changing direction.', video: 'copenhagen plank form' },
+      { name: 'Hip Abduction Machine', sets: 2, reps: '15', rest: '45 sec', note: 'Glute medius for stable knees and hips. Light, controlled.', video: 'hip abduction machine glute medius' },
+      { name: 'Posture Reset', sets: 0, reps: '5 min', rest: '', note: 'Finisher, 5 min: wall angels 2 x 10, chin tucks 10 x 5 sec, doorway pec stretch 45 sec each side. Do it every gym day, it only takes five minutes and it is what undoes the desk hunch.', video: 'wall angels posture exercise' },
     ]
   },
   {
-    key: 'lowerB', name: 'Fri', label: 'LOWER B', title: 'Lower B', subtitle: 'Glutes, Hamstrings + Posterior Chain',
-    warmup: [
-      { name: '2 light warm-up sets on your first lift', duration: '~3 min', desc: 'Before your working weight, do 2 sets with light weight on the first exercise: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up. Then start your working sets below.', video: '' },
-    ],
-    cooldown: [
-      { name: '2 min easy stretch', duration: '2 min', desc: 'Both using a bench. 1) Hamstrings: heel on the bench, leg straight, hinge forward with a flat back, 30 sec each leg. 2) Glutes: sit on the bench, cross one ankle over the opposite knee and lean forward, 30 sec each side. Optional.', video: '' },
-    ],
-    exercises: [
-      { name: 'Deadlift (conventional)', sets: 4, reps: '4-6', rest: '3 min', note: 'STRENGTH. Warm-up: 50%×5, 70%×3, then work sets. Feel cue: push the floor away, not pull the bar up. LAST SET: rest-pause. Add 5kg when you hit top of range all 4 sets.', video: 'conventional deadlift' },
-      { name: 'Machine Hip Thrust', sets: 4, reps: '8-10', rest: '2-3 min', note: 'THE #1 GLUTE BUILDER, second hit of the week. Feel cue: drive through HEELS, squeeze hard, full lockout with ribs down. PAUSE 2 sec at the top of every rep. Push close to failure.', video: 'hip thrust' },
-      { name: 'Walking Lunge (dumbbells)', sets: 3, reps: '10-12 each leg', rest: '90 sec', note: 'UNILATERAL GLUTE + QUAD, second hit of the week. Long step, torso upright, drop the back knee toward the floor. Feel cue: push through the front heel to stand.', video: 'walking lunge dumbbell proper form' },
-      { name: 'Lying Leg Curl', sets: 4, reps: '10-12', rest: '75 sec', note: 'HAMSTRING ISOLATION, second hit of the week. Feel cue: curl heels toward glutes. Keep your HIPS PRESSED DOWN into the pad, do not let them lift. DROP SET the last set.', video: 'lying leg curl hamstrings form' },
-      { name: 'Hip Abduction Machine', sets: 4, reps: '15-20', rest: '45 sec', note: 'GLUTE MEDIUS = ROUNDNESS + WIDTH. Feel cue: push knees out against the pads, squeeze at the widest point, control the return. Light weight, high reps, no momentum.', video: 'hip abduction machine glute medius' },
-      { name: 'Cable Pull-Through', sets: 3, reps: '12-15', rest: '60 sec', note: 'GLUTE + HAMSTRING HINGE PATTERN. Rope between your legs, hinge at the hips pushing them back, squeeze glutes hard to stand. Teaches the hip hinge without spinal loading.', video: 'cable pull through glute exercise' },
-      { name: 'Incline Bike or Treadmill Walk', sets: 0, reps: '15 min', rest: '', note: 'POST-WORKOUT CARDIO, 15 min. Steady Zone 2 pace, breathing harder but could still talk. Optional on heavy-fatigue days.', video: 'incline bike cardio zone 2' },
-    ]
-  },
-  {
-    key: 'lightB', name: 'Sat', label: 'LIGHT (no lifting)', title: 'Light Day', subtitle: 'Swim, Walk, Desk Breaks',
+    key: 'lightB', name: 'Sat', label: 'LONG EASY (no lifting)', title: 'Long Easy Day', subtitle: 'Longer easy run/walk or swim, outdoors',
     warmup: [],
     cooldown: [],
     exercises: [
-      { name: 'Steady Swim (separate session ok)', sets: 0, reps: '1000-1500 m', rest: '-', note: 'SWIM. About 40-60 lengths of a 25 m pool. Steady continuous laps at a conversational effort. No lifting today.', video: 'freestyle swimming technique' },
-      { name: 'Walk', sets: 0, reps: '20-30 min', rest: '-', note: 'Easy walk, outside if the weather allows. Genuine recovery, not exercise. Use the Desk Break tool through the day if you are working.', video: '' },
+      { name: 'Long Easy Run/Walk', sets: 0, reps: '35-50 min', rest: '-', note: 'YOUR AEROBIC BASE. Walk fast with short easy jogs, or a longer gentle jog if you have built up to it. Outdoors in the park or along the Donaukanal if the weather allows. Conversation pace the whole time. Log minutes and km.', video: 'beginner running form tips' },
+      { name: 'Steady Swim (alternative)', sets: 0, reps: '1000-1500 m', rest: '-', note: 'OPTIONAL SWAP. If the legs are sore from the week, swim instead. Continuous laps at conversation effort.', video: 'freestyle swimming technique' },
+      { name: 'Hip and Hamstring Stretch', sets: 0, reps: '10 min', rest: '-', note: 'Finish with 10 min of the Move tab hips and hamstrings group.', video: '' },
     ]
   },
   {
@@ -3676,12 +3694,135 @@ function quickAddSteps(n) {
   showToast(`+${n} steps`);
 }
 
+
+// ── STEPS CHALLENGE + VIENNA ROUTES ───────────────────────
+const STEP_MISSIONS = [
+  'Walk 10 min after lunch. Phone in the pocket, no scrolling.',
+  'Take one call standing or walking today.',
+  'Walk the last 15 min of the day outside, even in bad weather.',
+  'Skip the tram for one trip: walk it instead.',
+  'Before 11:00, get 2,000 steps in. A coffee walk counts.',
+  'Walk 10 min after dinner. It helps blood sugar and sleep.',
+  'Take the stairs every time you can today.'
+];
+const STEP_TIERS = [
+  { name: 'Bronze', steps: 7000, icon: '🥉' },
+  { name: 'Silver', steps: 10000, icon: '🥈' },
+  { name: 'Gold', steps: 13000, icon: '🥇' }
+];
+const VIENNA_ROUTES = [
+  { name: 'Lunch loop: Albertina, Hofburg, Volksgarten', wp: ['Albertina Wien','Heldenplatz Wien','Volksgarten Wien','Burggarten Wien'], km: 2.2, mins: 30, level: 'Easy', start: 'Right from Walfischgasse', note: 'Short flat loop through the Burggarten and Volksgarten. Perfect for the 10 min after-lunch walk, or do it twice.', q: 'Volksgarten Wien' },
+  { name: 'Rathauspark and Votivpark evening loop', wp: ['Burgtheater Wien','Rathauspark Wien','Votivkirche Wien','Volksgarten Wien'], km: 3, mins: 40, level: 'Easy', start: 'Walk or U2 to Rathaus', note: 'Calm evening walk past Rathaus, Parliament and Votivkirche. Good after dinner.', q: 'Rathauspark Wien' },
+  { name: 'Stadtpark to Belvedere gardens', wp: ['Stadtpark Wien','Unteres Belvedere Wien','Oberes Belvedere Wien','Karlskirche Wien'], km: 4, mins: 55, level: 'Easy', start: 'Stadtpark, 10 min from the Opera', note: 'Stadtpark, across to the Belvedere gardens and back via Schwarzenbergplatz. Flat with a gentle rise through the upper Belvedere.', q: 'Belvedere Garten Wien' },
+  { name: 'Ringstrasse full loop', wp: ['Naturhistorisches Museum Wien','Parlament Wien','Rathaus Wien','Universität Wien','Schwedenplatz Wien','Stadtpark Wien'], km: 5.3, mins: 70, level: 'Easy', start: 'Staatsoper, you live next to it', note: 'The whole Ring: Opera, Parliament, Rathaus, University, Stadtpark. Flat, pavement all the way, great after work.', q: 'Ringstrasse Wien' },
+  { name: 'Schoenbrunn park and Gloriette', origin: 'U-Bahn Schönbrunn, Wien', wp: ['Schloss Schönbrunn Wien','Neptunbrunnen Schönbrunn Wien','Gloriette Schönbrunn Wien'], km: 5, mins: 75, level: 'Easy/moderate', start: 'U4 to Schoenbrunn', note: 'Loop through the park gardens and up to the Gloriette for the one real hill. The park is free to walk through.', q: 'Schloss Schoenbrunn Park Wien' },
+  { name: 'Donaukanal to Spittelau and back', wp: ['Schwedenplatz Wien','Salztorbrücke Wien','Augartenbrücke Wien','Friedensbrücke Wien','Spittelau Wien'], km: 8, mins: 105, level: 'Easy', start: 'Schwedenplatz', note: 'Along the canal north to Spittelau, then back the same way. Flat, mostly car free, soft enough to also jog parts of it on run days.', q: 'Donaukanal Wien Schwedenplatz' },
+  { name: 'Prater Hauptallee out and back', origin: 'U-Bahn Praterstern, Wien', wp: ['Prater Hauptallee Wien','Lusthaus Wien'], km: 9, mins: 115, level: 'Easy', start: 'U1 from Stephansplatz to Praterstern', note: 'Tree lined and flat. Walk to the Lusthaus and back. Good softer surface for your run progression too.', q: 'Prater Hauptallee Wien' },
+  { name: 'Alte Donau loop', origin: 'U-Bahn Alte Donau, Wien', km: 7.5, mins: 100, level: 'Easy', start: 'U1 to Alte Donau', note: 'Around the old Danube arm, lots of water and trees. Distance depends on which bridges you use, so check the route in Maps.', q: 'Alte Donau Wien' },
+  { name: 'Donauinsel, choose your length', origin: 'U-Bahn Donauinsel, Wien', km: 10, mins: 130, level: 'Easy', start: 'U1 to Donauinsel', note: 'Long flat island with a promenade. Walk out for 5 km and turn around. Best for a long easy Saturday.', q: 'Donauinsel Wien' },
+  { name: 'Kahlenberg and Leopoldsberg', origin: 'Nußdorf Endstation D, Wien', wp: ['Kahlenberg Wien','Leopoldsberg Wien'], km: 9, mins: 150, level: 'Hard', start: 'Tram D to Nussdorf, then up', note: 'Real hills with views over the city. Wear proper shoes, take water, go slowly. Skip it if your knees or ankles are sore.', q: 'Kahlenberg Wien' }
+];
+
+function getWalkMeals() { try { return JSON.parse(localStorage.getItem('walk_meals_' + new Date().toISOString().split('T')[0]) || '{}'); } catch(e) { return {}; } }
+function toggleWalkMeal(k) {
+  const m = getWalkMeals(); m[k] = !m[k];
+  localStorage.setItem('walk_meals_' + new Date().toISOString().split('T')[0], JSON.stringify(m));
+  renderStepsChallenge();
+}
+function logRouteWalk(i) {
+  const r = VIENNA_ROUTES[i];
+  quickAddSteps(Math.round(r.km * 1300));
+}
+function renderStepsChallenge() {
+  const el = document.getElementById('steps-challenge');
+  if (!el) return;
+  const log = getSteps(), goal = getStepsGoal();
+  const iso = d => d.toISOString().split('T')[0];
+  const today = iso(new Date());
+  const n = log[today] || 0;
+  const mission = STEP_MISSIONS[new Date().getDay()];
+  const tiers = STEP_TIERS.map(t => {
+    const hit = n >= t.steps;
+    return `<div style="flex:1;text-align:center;padding:8px 4px;border-radius:8px;border:1px solid ${hit ? 'var(--accent)' : 'var(--border2)'};background:${hit ? 'rgba(200,255,0,0.1)' : 'var(--surface2)'};opacity:${hit ? 1 : 0.75}">
+      <div style="font-size:18px">${t.icon}</div>
+      <div style="font-size:11px;font-weight:600;color:var(--text)">${t.name}</div>
+      <div style="font-size:10px;color:var(--text3);font-family:'DM Mono',monospace">${(t.steps/1000)}k${hit ? ' ✓' : ''}</div>
+    </div>`;
+  }).join('');
+  const wm = getWalkMeals();
+  const meals = [['lunch','After lunch'],['dinner','After dinner'],['evening','Evening stroll']].map(([k,l]) =>
+    `<div onclick="toggleWalkMeal('${k}')" style="flex:1;text-align:center;padding:9px 4px;border-radius:8px;cursor:pointer;touch-action:manipulation;border:1px solid ${wm[k] ? 'var(--accent)' : 'var(--border2)'};background:${wm[k] ? 'rgba(200,255,0,0.1)' : 'var(--surface2)'};font-size:11px;color:var(--text)">${wm[k] ? '✓ ' : ''}${l}<div style="font-size:10px;color:var(--text3)">10 min</div></div>`
+  ).join('');
+  // Week (Mon-Sun) days at goal
+  const now = new Date(); const dow = (now.getDay() + 6) % 7;
+  let weekTotal = 0, daysHit = 0, dots = '';
+  const labels = ['M','T','W','T','F','S','S'];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(now); d.setDate(now.getDate() - dow + i);
+    const v = log[iso(d)] || 0;
+    weekTotal += v;
+    const hit = v >= goal; if (hit) daysHit++;
+    const future = i > dow;
+    dots += `<div style="flex:1;text-align:center"><div style="width:24px;height:24px;margin:0 auto 3px;border-radius:50%;line-height:24px;font-size:11px;font-weight:700;background:${hit ? 'var(--accent)' : 'var(--surface3)'};color:${hit ? '#000' : 'var(--text3)'};opacity:${future ? 0.35 : 1};${i === dow ? 'outline:2px solid var(--text3)' : ''}">${hit ? '✓' : ''}</div><div style="font-size:9px;color:var(--text3)">${labels[i]}</div></div>`;
+  }
+  const weekGoal = goal * 5;
+  el.innerHTML = `
+    <div style="font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px">Today's challenge</div>
+    <div style="display:flex;gap:6px;margin-bottom:12px">${tiers}</div>
+    <div style="font-size:13px;color:var(--text);line-height:1.5;margin-bottom:12px;padding:10px 12px;background:var(--surface2);border-radius:8px">🎯 <strong>Mission:</strong> ${mission}</div>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:6px">Walks after meals</div>
+    <div style="display:flex;gap:6px;margin-bottom:16px">${meals}</div>
+    <div style="font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px">This week</div>
+    <div style="display:flex;gap:4px;margin-bottom:8px">${dots}</div>
+    <div style="font-size:11px;color:var(--text3);text-align:center">${daysHit} of 5 goal days to win the week · ${weekTotal.toLocaleString()} steps so far${daysHit >= 5 ? ' · 🏆 Week won' : ''}</div>`;
+}
+function getWalkStart() { return localStorage.getItem('walk_start') || 'Wiener Staatsoper, Wien'; }
+function saveWalkStart() {
+  const v = (document.getElementById('walk-start-input').value || '').trim();
+  if (v) localStorage.setItem('walk_start', v); else localStorage.removeItem('walk_start');
+  renderStepsRoutes();
+  showToast('Start point saved');
+}
+function walkRouteUrl(r, fromTransit) {
+  const home = getWalkStart();
+  const enc = encodeURIComponent;
+  if (fromTransit) {
+    return 'https://www.google.com/maps/dir/?api=1&origin=' + enc(home) + '&destination=' + enc(r.origin) + '&travelmode=transit';
+  }
+  const origin = r.origin || home;
+  return 'https://www.google.com/maps/dir/?api=1&origin=' + enc(origin) + '&destination=' + enc(origin)
+    + (r.wp && r.wp.length ? '&waypoints=' + r.wp.map(enc).join('%7C') : '') + '&travelmode=walking';
+}
+function renderStepsRoutes() {
+  const el = document.getElementById('steps-routes');
+  if (!el) return;
+  const inp = document.getElementById('walk-start-input');
+  if (inp && document.activeElement !== inp) inp.value = localStorage.getItem('walk_start') || '';
+  el.innerHTML = VIENNA_ROUTES.map((r, i) => {
+    const steps = Math.round(r.km * 1300);
+    const hasRoute = r.wp && r.wp.length;
+    const primary = hasRoute
+      ? `<a href="${walkRouteUrl(r, false)}" target="_blank" rel="noopener" style="flex:1;padding:9px;text-align:center;background:#4285f4;color:#fff;font-weight:700;font-size:12px;border-radius:8px;text-decoration:none">Start route in Maps</a>`
+      : `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.q)}" target="_blank" rel="noopener" style="flex:1;padding:9px;text-align:center;background:var(--surface2);color:var(--text);font-size:12px;border:1px solid var(--border2);border-radius:8px;text-decoration:none">Open area in Maps</a>`;
+    const getThere = r.origin
+      ? `<a href="${walkRouteUrl(r, true)}" target="_blank" rel="noopener" style="flex:1;padding:9px;text-align:center;background:var(--surface2);color:var(--text);font-size:12px;border:1px solid var(--border2);border-radius:8px;text-decoration:none">Get there by transit</a>`
+      : '';
+    return `<div class="guide-card">
+      <div class="guide-card-name">${r.name}</div>
+      <div class="guide-card-purpose"><strong>~${r.km} km · ~${steps.toLocaleString()} steps · ~${r.mins} min · ${r.level}</strong><br>Start: ${r.start}.<br>${r.note}${hasRoute ? '' : '<br><em>No fixed route for this one. Open the area and pick your own path.</em>'}</div>
+      <div style="display:flex;gap:8px;margin-top:10px">${primary}${getThere}</div>
+      <button onclick="logRouteWalk(${i})" style="width:100%;margin-top:8px;padding:9px;background:var(--accent);color:#000;font-weight:700;font-size:12px;border:none;border-radius:8px;cursor:pointer;touch-action:manipulation">Log walk (+${steps.toLocaleString()} steps)</button>
+    </div>`;
+  }).join('');
+}
+
 function initSteps() {
   document.getElementById('steps-goal').value = getStepsGoal();
   renderSteps();
 }
 
 function renderSteps() {
+  try { renderStepsChallenge(); renderStepsRoutes(); } catch(e) {}
   const log = getSteps();
   const goal = getStepsGoal();
   const today = new Date().toISOString().split('T')[0];
@@ -4597,6 +4738,22 @@ const MOBILITY_ROUTINE = [
     { name: 'Standing side bend', time: '20 sec each', cue: 'Reach one arm overhead and lean sideways, feel the stretch down your side (obliques and lats). Simple and often skipped.', video: 'standing side bend stretch how to' },
     { name: 'Seated spinal twist', time: '30 sec each', cue: 'Sit, cross one leg over, rotate your torso toward the bent knee using your arm as leverage. Good rotational mobility for lifting and swimming.', video: 'seated spinal twist stretch how to' },
   ]},
+  { group: 'Posture fix (office hunchback)', color: '#ec4899', items: [
+    { name: 'Wall angels', time: '2 x 10 slow reps', cue: 'Back, head and hips on the wall, arms in a goalpost shape, slide up and down without losing contact. If your lower back arches off the wall, bend the knees a little.', video: 'wall angels posture exercise' },
+    { name: 'Doorway pec stretch', time: '45 sec each side', cue: 'Forearm on the frame, step through until the chest opens. Tight chest muscles pull the shoulders forward.', video: 'doorway chest stretch pec how to' },
+    { name: 'Thoracic extension on foam roller', time: '60 sec', cue: 'Roller across the mid back, hands behind the head, extend over it and roll up and down. A rolled towel works too.', video: 'foam roller thoracic spine extension' },
+    { name: 'Open book stretch', time: '8 each side', cue: 'Lie on your side, knees bent, open the top arm across and follow it with your eyes. Rotates the stiff upper back.', video: 'open book thoracic rotation stretch' },
+    { name: 'Prone Y-T-W raises', time: '8 each shape', cue: 'Face down, lift arms in a Y, then a T, then a W, squeezing the shoulder blades. Light and slow, strengthens the muscles that hold you upright.', video: 'prone y t w raises posture' },
+    { name: 'Chin tucks', time: '10 x 5 sec holds', cue: 'Pull the head straight back over the shoulders, hold. Undoes the head poking forward at the screen.', video: 'chin tuck exercise neck posture' },
+    { name: 'Couch stretch (hip flexor)', time: '45 sec each', cue: 'Sitting tilts the pelvis and rounds the back. This opens the hip flexors that cause it.', video: 'couch stretch hip flexor how to' },
+  ]},
+  { group: 'Runner and agility prep (ankles, calves, hips)', color: '#06b6d4', items: [
+    { name: 'Ankle circles and rocks', time: '10 each way, each foot', cue: 'Draw slow circles with the toes, then rock the knee over the toes in a half kneel. Stiff ankles shorten the stride and stress the knees.', video: 'ankle mobility drills runners' },
+    { name: 'Downward dog calf pedal', time: '10 each side', cue: 'From a push-up shape with hips high, bend one knee and press the other heel toward the floor, then switch. Opens calves and hamstrings together.', video: 'downward dog pedal calf stretch' },
+    { name: 'Hip 90/90 switches', time: '8 each side', cue: 'Sit with both knees bent at 90 degrees, rotate the knees to the other side without using your hands if you can. Builds hip rotation for cutting and changing direction.', video: 'hip 90 90 transition mobility' },
+    { name: 'Lunge with rotation', time: '6 each side', cue: 'Deep lunge, hand on the floor, rotate the other arm to the ceiling. Hips and spine open together.', video: 'lunge with thoracic rotation' },
+    { name: 'Lateral lunge (cossack squat)', time: '8 each side', cue: 'Wide stance, sink into one hip with the other leg straight and toes up. Inner thighs and hips, key for side to side agility.', video: 'cossack squat mobility form' },
+  ]},
   { group: 'Chinese practice: Ba Duan Jin & tai chi (home, 15 min)', color: '#ef4444', items: [
     { name: 'Wu Ji standing (settle first)', time: '1-2 min', cue: 'Feet shoulder-width, knees soft (not locked), tailbone dropped, crown lifted as if suspended by a thread. Arms hang loose. Breathe slowly into the belly. This is the starting posture for everything below, do not skip it.', video: 'wu ji standing posture qigong beginner' },
     { name: '1. Two hands hold up the heavens', time: '8 reps', cue: 'Interlace fingers at your navel, palms up. Raise them up the centre line, turn palms to face the sky and press up as you inhale, looking up. Lower the arms out to the sides as you exhale. Stretches the whole torso and opens the ribs.', video: 'ba duan jin two hands hold up the heavens' },
@@ -4869,6 +5026,41 @@ const DESK_BREAK_POOL = [
   { name: 'Standing Pelvic Tilts', dur: 35, cue: 'Feet hip-width, gently rock your pelvis forward and back, small movements. Loosens a stiff lower back better than it looks like it would.', vid: 'standing pelvic tilt exercise lower back' },
   { name: 'Wall Slide with Squeeze', dur: 40, cue: 'Back against the wall, arms bent at 90 degrees pressed to the wall, slide them up and down while keeping contact. Slower and stricter than plain wall angels.', vid: 'wall slide shoulder exercise how to' },
   { name: 'Standing Figure-8 Hips', dur: 35, cue: 'Hands on hips, trace a slow figure-8 shape with your hips. Different plane of movement than simple circles, hits the hips from more angles.', vid: 'hip figure 8 mobility exercise' },
+  { name: 'Calf Stretch at the Wall', dur: 40, cue: 'Hands on a wall, one leg back with the heel down, lean in. Switch halfway. Keeps running calves loose.', vid: 'standing calf stretch wall how to' },
+  { name: 'Standing Hip Flexor Stretch', dur: 40, cue: 'Step into a long lunge, back knee soft, tuck the pelvis and push hips forward. Undoes hours of sitting and opens your stride.', vid: 'standing hip flexor stretch how to' },
+  { name: 'Leg Swings (front and back)', dur: 35, cue: 'Hold a wall, swing one leg forward and back with control, then switch. Loosens hips and hamstrings.', vid: 'leg swings dynamic warm up' },
+  { name: 'Leg Swings (side to side)', dur: 35, cue: 'Hold a wall, swing the leg across your body and out to the side. Hip mobility for agility.', vid: 'lateral leg swings hip mobility' },
+  { name: 'Pogo Hops', dur: 30, cue: 'Tiny quick hops on the balls of the feet, knees nearly straight. Wakes up calves and Achilles.', vid: 'pogo hops exercise' },
+  { name: 'Skater Hops', dur: 40, cue: 'Bound side to side from one leg to the other, land softly and hold for a second.', vid: 'skater hops exercise form' },
+  { name: 'Lateral Shuffle in Place', dur: 30, cue: 'Low athletic stance, quick small steps side to side, stay light on the feet.', vid: 'lateral shuffle drill form' },
+  { name: 'Fast Feet in Place', dur: 25, cue: 'Stand in a slight crouch and rattle your feet as fast as you can on the balls of the feet.', vid: 'fast feet drill agility' },
+  { name: 'Single-Leg Romanian Deadlift (no weight)', dur: 45, cue: 'Hinge on one leg, the other leg reaches back, flat back, come up tall. Balance and hamstrings for runners.', vid: 'single leg romanian deadlift bodyweight' },
+  { name: 'Reverse Lunge', dur: 45, cue: 'Step back, drop the back knee toward the floor, drive up through the front heel. Alternate legs.', vid: 'reverse lunge bodyweight form' },
+  { name: 'Cossack Squat', dur: 45, cue: 'Wide stance, sink into one hip with the other leg straight and toes up. Inner thigh and hip mobility.', vid: 'cossack squat mobility form' },
+  { name: 'Hip 90/90 Switches', dur: 45, cue: 'Sit with both knees at 90 degrees and rotate the knees to the other side. Hip rotation for changing direction.', vid: 'hip 90 90 transition mobility' },
+  { name: 'World Greatest Stretch', dur: 50, cue: 'Deep lunge, elbow to the instep, rotate the chest open and reach up. Hips, spine and hamstrings in one move.', vid: 'worlds greatest stretch how to' },
+  { name: 'Thoracic Spine Rotations', dur: 40, cue: 'On all fours, hand behind your head, rotate the elbow to the ceiling and back. Opens the upper back for posture.', vid: 'thread the needle quadruped thoracic rotation' },
+  { name: 'Deep Squat Hold', dur: 60, cue: 'Sit all the way down, heels flat, elbows pushing knees apart. Opens hips, ankles and lower back.', vid: 'deep squat hold mobility asian squat how to' },
+  { name: 'Hamstring Floss (standing)', dur: 40, cue: 'Heel on a chair, straight leg, gently nod forward and back with a flat spine. Loosens hamstrings without a harsh stretch.', vid: 'standing hamstring stretch bench form' },
+  { name: 'Prone Cobra Lift', dur: 35, cue: 'Lie face down, lift chest and arms off the floor, squeeze the shoulder blades. Back posture without bulk.', vid: 'prone cobra exercise posture' },
+  { name: 'Arm Circles and Shoulder Rolls', dur: 30, cue: 'Big slow circles forward then backward, then roll the shoulders back and down. Keeps the shoulders loose and open.', vid: 'arm circles shoulder mobility' },
+  { name: 'Easy March and Arm Drive', dur: 40, cue: 'March in place, knees to hip height, drive the arms like running. Warms you up and rehearses running form.', vid: 'running arm drive form drill' },
+  { name: 'A-Skip in Place', dur: 30, cue: 'Light skipping rhythm with the knee driving up and the foot snapping down under the hip. Good running mechanics.', vid: 'a skip drill running form' },
+  { name: 'Glute Bridge March', dur: 40, cue: 'Bridge up, hold, lift one foot then the other without dropping the hips. Glute and core control for the stride.', vid: 'glute bridge march exercise' },
+  { name: 'Standing Side Bend Reach', dur: 30, cue: 'Reach one arm overhead and lean to the side, feel the long stretch along the ribs. Switch sides.', vid: 'standing side bend stretch' },
+  { name: 'Doorway Pec Stretch (high and low)', dur: 50, cue: 'Forearm on the frame, step through. Do 20 sec with the elbow at shoulder height and 20 sec with it higher. Opens the tight chest that pulls you forward.', vid: 'doorway chest stretch pec how to' },
+  { name: 'Band or Towel Pull-Apart', dur: 40, cue: 'Hold a towel or band at chest height with straight arms, pull it apart and squeeze the shoulder blades. Wakes up the muscles that hold you upright.', vid: 'band pull apart posture' },
+  { name: 'Scapular Squeeze', dur: 35, cue: 'Sit or stand tall, pull the shoulder blades back and down toward the back pockets, hold 5 sec, release. Repeat.', vid: 'scapular retraction squeeze exercise' },
+  { name: 'Thoracic Extension over Chair', dur: 45, cue: 'Sit with a chair back at mid back level, hands behind head, gently arch backward over it. Reverses the hunch in the upper spine.', vid: 'thoracic extension over chair back' },
+  { name: 'Open Book Stretch', dur: 45, cue: 'Lie on your side, knees bent, open the top arm across to the other side and follow it with your eyes. Rotation for a stiff upper back.', vid: 'open book thoracic rotation stretch' },
+  { name: 'Prone Y Raise', dur: 35, cue: 'Face down, arms in a Y shape, thumbs up, lift arms off the floor and hold 2 sec. Lower traps pull the shoulders down and back.', vid: 'prone y raise exercise' },
+  { name: 'Prone T Raise', dur: 35, cue: 'Face down, arms straight out to the sides, lift and squeeze the shoulder blades. Mid back for posture.', vid: 'prone t raise exercise' },
+  { name: 'Neck Retraction Hold', dur: 30, cue: 'Pull your head straight back over your shoulders, hold 5 sec. Fixes the head pushing forward at the screen.', vid: 'chin tuck exercise neck posture' },
+  { name: 'Upper Trap and Neck Stretch', dur: 40, cue: 'Tilt the ear toward the shoulder, gentle weight of the hand on top, other shoulder down. Switch sides.', vid: 'upper trap neck stretch how to' },
+  { name: 'Foam Roller Thoracic Extension', dur: 60, cue: 'Roller across the mid back, hands behind the head, extend over it and move up and down. Use a rolled towel if you have no roller.', vid: 'foam roller thoracic spine extension' },
+  { name: 'Wrist and Forearm Stretch', dur: 40, cue: 'Arm straight, palm up then palm down, gently pull the fingers back. Keyboard and mouse tightness.', vid: 'wrist forearm stretch desk' },
+  { name: 'Glute Squeeze and Stand Tall', dur: 30, cue: 'Stand, squeeze the glutes, ribs down, chin level, reach the top of the head to the ceiling. Resets a slouched stance.', vid: 'standing posture reset exercise' },
+  { name: 'Seated Hip Flexor Release', dur: 40, cue: 'Sit on the front edge of the chair, one leg back, tuck the pelvis. Sitting shortens the hip flexors, which tilts the pelvis and rounds the back.', vid: 'seated hip flexor stretch chair' },
 ];
 
 function getDeskBreakLog() {
@@ -5849,7 +6041,7 @@ function deletePR(i) {
 
 // ── HABIT TRACKER ─────────────────────────────────────────
 const HABITS = [
-  { id: 'protein', label: 'Hit protein target (190g+)', icon: '🥩', category: 'Nutrition' },
+  { id: 'protein', label: 'Hit protein target (200g)', icon: '🥩', category: 'Nutrition' },
   { id: 'water', label: 'Hit water target (3.5L)', icon: '💧', category: 'Nutrition' },
   { id: 'sleep7', label: 'Slept 7+ hours', icon: '😴', category: 'Recovery' },
   { id: 'supplements', label: 'Took all supplements', icon: '💊', category: 'Recovery' },
@@ -7413,17 +7605,17 @@ const DEFAULT_SUPPS = [
   { cat: 'core', name: 'Zinc Bisglycinate', dose: '1 cap', timing: 'Morning with breakfast', cycle: 'daily', notes: 'DAILY for sperm quality + testosterone. Zinc is one of the most important minerals for sperm production and count. Take through your fertility push (~90-day sperm cycle). Skip on ZMA nights (ZMA already has zinc). Well-tolerated long-term at this dose.' },
   { cat: 'core', name: 'Magnesium Glycinate', dose: '2-3 caps', timing: 'Evening before bed', cycle: 'daily', notes: 'NaturElan big bottle. Skip on nights you take ZMA or Magtein.' },
   { cat: 'core', name: 'Omega-3 / Krill Oil', dose: '2-3 fish oil caps OR 2 krill caps', timing: 'Morning with breakfast', cycle: 'daily', notes: 'Only on days you do NOT eat fish. Your meal plan has salmon ~4x/week — skip Omega-3 those days. WeightWorld Fish Oil + Bandini Krill.' },
-  { cat: 'core', name: 'Creatine Monohydrate', dose: '1 scoop (5g)', timing: 'Morning with breakfast', cycle: 'daily', notes: 'BioTechUSA 300g. Every day including rest days.' },
+  { cat: 'core', name: 'Creatine Monohydrate', dose: '1 scoop (5g)', timing: 'Morning with breakfast', cycle: 'daily', notes: 'BioTechUSA 300g. Every day including rest days. It holds about 1 kg of water in the muscles, which is not fat, but if the suit still feels tight after 4 weeks you can pause it. Strength and joint health are the reason to keep it.' },
   { cat: 'noot', name: 'Boron (Bor Max)', dose: '1 tab', timing: 'Morning with breakfast', cycle: 'optional', notes: 'OPTIONAL: weak-moderate evidence for lowering SHBG / raising free testosterone. Marginal. Take with a rotation block if you want, or skip.', rebuy: false },
   { cat: 'noot', name: 'Probiotic', dose: '1-2 caps', timing: 'Morning empty stomach', cycle: 'optional', notes: 'SITUATIONAL ONLY: after antibiotics, travel (different food/water), stomach upset, or bloating. Healthy gut needs no daily probiotic — your skyr + fiber do the job. Use up open bottle, do not rebuy.' },
   { cat: 'noot', name: 'Vitamin C Liposomal', dose: '1-2 caps', timing: 'Morning with breakfast', cycle: 'optional', notes: 'SITUATIONAL: when sick or run down. Your diet (peppers, fruit, potatoes) already covers vitamin C — daily capsules add nothing.' },
   // ===== TRAINING DAYS =====
-  { cat: 'core', name: 'Citrulline Malate 2:1', dose: '1.5-2 tsp powder (6-8g)', timing: '30-45 min before training', cycle: 'training', notes: 'Take on gym days, 30-45 min before you lift. Decent evidence for a few extra reps and less soreness. Skip on rest and swim-only days.', gymEssential: true, rebuy: true },
-  { cat: 'training', name: 'Whey Protein (ESN Designer)', dose: '1 scoop', timing: 'Morning post-workout', cycle: 'training', notes: 'Only when food protein falls short of 190g target.', gymEssential: true },
-  { cat: 'training', name: 'L-Glutamine', dose: '1 scoop / 1 level tsp (5g)', timing: 'Morning post-workout', cycle: 'training', notes: '❌ DON\'T REBUY. At 190g daily protein this adds essentially nothing — the evidence for glutamine in healthy lifters is weak. Finish the bottle, then drop it.', rebuy: false },
+  { cat: 'core', name: 'Citrulline Malate 2:1', dose: '1.5-2 tsp powder (6-8g)', timing: '30-45 min before training', cycle: 'training', notes: 'Take on lifting days and run days, 30-45 min before you train. Decent evidence for a few extra reps, less soreness and a bit better stamina. Skip on mobility, long easy and rest days.', gymEssential: true, rebuy: true },
+  { cat: 'training', name: 'Whey Protein (ESN Designer)', dose: '1 scoop', timing: 'Morning post-workout', cycle: 'training', notes: 'Only when food protein falls short of the 200g target. Fits right after your run or lifting session.', gymEssential: true },
+  { cat: 'training', name: 'L-Glutamine', dose: '1 scoop / 1 level tsp (5g)', timing: 'Morning post-workout', cycle: 'training', notes: '❌ DON\'T REBUY. At 200g daily protein this adds essentially nothing — the evidence for glutamine in healthy lifters is weak. Finish the bottle, then drop it.', rebuy: false },
   { cat: 'training', name: 'BCAA + Glutamine Xpress', dose: '1 scoop', timing: 'Not needed now', cycle: 'training', notes: '❌ DON\'T REBUY. BCAAs are made redundant by your high protein intake — whole protein already contains them. Was only marginal use for fully fasted training, which you no longer do. Use up what is left, then drop entirely.', rebuy: false },
   { cat: 'training', name: 'L-Carnitine', dose: '1 measuring cap liquid (~25ml) OR 2 tabs', timing: 'Morning with breakfast', cycle: 'training', notes: '❌ DON\'T REBUY for fat loss, that evidence is weak and your deficit does the real work. You are not training fasted anymore, so take it with breakfast instead if using it, mainly worth it for the sperm-motility evidence. Use up what you have, then drop.', rebuy: false },
-  { cat: 'training', name: 'MCT C8 Oil', dose: '1 tbsp (start with 1 tsp)', timing: 'Morning coffee', cycle: 'optional', notes: 'BrainEffect C8. Clean ketone energy + appetite control. ~100 kcal/tbsp — counts toward your 2500 daily. Too much too fast = stomach upset. Great in black morning coffee.' },
+  { cat: 'training', name: 'MCT C8 Oil', dose: '1 tbsp (start with 1 tsp)', timing: 'Morning coffee', cycle: 'optional', notes: 'BrainEffect C8. Clean ketone energy + appetite control. ~100 kcal/tbsp, counts toward your 2000 daily. Too much too fast = stomach upset. Great in black morning coffee.' },
   // ===== T-ROTATION BLOCK A (8 weeks) =====
   { cat: 'core', name: 'Ashwagandha KSM-66', dose: '1 cap (500mg KSM-66)', timing: 'Evening with dinner', cycle: 'daily', notes: 'DAILY. Your best-evidence adaptogen: lowers cortisol (stress), supports testosterone, aids sleep and recovery. Take with dinner. Some people cycle it (e.g. 8 weeks on, 2 off) but daily use is well-tolerated. Pairs well with your fertility/libido focus.' },
     // ===== T-ROTATION BLOCK B (8 weeks) =====
@@ -7437,7 +7629,7 @@ const DEFAULT_SUPPS = [
   { cat: 'rotC', name: 'Akarkara', dose: '1-2 caps', timing: 'Morning', cycle: 'rotation', notes: 'BLOCK C. Herbs by Sonja, Mount Atlas daisy. Ayurvedic libido herb. Situational — date nights work too.', rebuy: false },
   // ===== NOOTROPIC / ADAPTOGEN — pick 1-2 max =====
   { cat: 'noot', name: 'Lion\'s Mane Complex', dose: '2 caps', timing: 'Morning', cycle: 'optional', notes: 'AAVALABS. Focus + nerve health. Best for deep work days. Includes Cordyceps + Reishi already.', rebuy: false },
-  { cat: 'noot', name: 'Cordyceps', dose: '2 caps', timing: 'Morning', cycle: 'optional', notes: 'Sunny Nature. Endurance + energy. Good on tennis/swim days. Skip if taking Lion\'s Mane Complex (already included). Use up, do not rebuy.', rebuy: false },
+  { cat: 'noot', name: 'Cordyceps', dose: '2 caps', timing: 'Morning', cycle: 'optional', notes: 'Sunny Nature. Endurance + energy. Good on run days, swim days and tennis days. Skip if taking Lion\'s Mane Complex (already included). Use up, do not rebuy.', rebuy: false },
   { cat: 'noot', name: 'Rhodiola Rosea', dose: '1 cap', timing: 'Morning', cycle: 'optional', notes: 'ONENERGY. Anti-fatigue adaptogen. Use during stressful work weeks. Don\'t stack daily with Ashwagandha — alternate. Ashwagandha covers the same stress-adaptogen role — use this up, do not rebuy.', rebuy: false },
   { cat: 'noot', name: 'Ginkgo + Korean Ginseng', dose: '1-2 caps', timing: 'Morning', cycle: 'optional', notes: 'NootroVita. Circulation + cognition. Use on heavy mental work days. You also have plain Panax Ginseng — same purpose, pick one.', rebuy: false },
   { cat: 'noot', name: 'Multivitamin Complex', dose: '1 cap', timing: 'Morning with breakfast', cycle: 'optional', notes: 'AAVALABS. Contains Ashwagandha + Rhodiola already — careful double-dosing. Use on poor-diet days only, not daily (your food covers most).', rebuy: false },
@@ -7450,7 +7642,7 @@ const DEFAULT_SUPPS = [
 function getSupplements() {
   // v2 stack migration: force-replace with categorized full stack (preserves user-added customs)
   const version = localStorage.getItem('supp_stack_version');
-  if (version !== '16') {
+  if (version !== '17') {
     const saved = localStorage.getItem('supplements');
     let customs = [];
     if (saved) {
@@ -7462,9 +7654,7 @@ function getSupplements() {
     }
     const newStack = [...DEFAULT_SUPPS, ...customs];
     localStorage.setItem('supplements', JSON.stringify(newStack));
-    localStorage.setItem('supp_stack_version', '16');
-    localStorage.setItem('trot_block', 'A');
-    localStorage.setItem('trot_start', new Date().toISOString().split('T')[0]);
+    localStorage.setItem('supp_stack_version', '17');
     // Initialize rotation if not set
     if (!localStorage.getItem('trot_block')) {
       localStorage.setItem('trot_block', 'A');
@@ -8755,9 +8945,9 @@ async function askCoachMacros() {
 // ── MEASUREMENTS ──────────────────────────────────────────
 const MEASURE_FIELDS = [
   { id: 'm-waist', label: 'Waist', key: 'waist', better: 'down' },
-  { id: 'm-chest', label: 'Chest', key: 'chest', better: 'up' },
-  { id: 'm-shoulders', label: 'Shoulders', key: 'shoulders', better: 'up' },
-  { id: 'm-arm', label: 'Arm', key: 'arm', better: 'up' },
+  { id: 'm-chest', label: 'Chest', key: 'chest', better: 'neutral' },
+  { id: 'm-shoulders', label: 'Shoulders', key: 'shoulders', better: 'neutral' },
+  { id: 'm-arm', label: 'Arm', key: 'arm', better: 'neutral' },
   { id: 'm-belly', label: 'Belly', key: 'belly', better: 'down' },
   { id: 'm-hip', label: 'Hip', key: 'hip', better: 'down' },
   { id: 'm-thigh', label: 'Thigh', key: 'thigh', better: 'neutral' },
@@ -9106,15 +9296,16 @@ function renderWarmup() {
   // Name the actual first lift in the warm-up (respects any swap made today)
   const firstEx = day.exercises && day.exercises[0] ? day.exercises[0] : null;
   let firstName = firstEx ? firstEx.name : 'your first lift';
+  let firstVideo = firstEx ? firstEx.video : '';
   const swap0 = firstEx ? getSessionSwap(day.key, 0) : null;
-  if (swap0) firstName = swap0.name;
+  if (swap0) { firstName = swap0.name; firstVideo = swap0.name; }
   const warmupForDay = day.warmup.map(w => {
     if (w.name && w.name.indexOf('2 light warm-up sets') === 0) {
       return {
         name: '2 light warm-up sets of ' + firstName,
         duration: w.duration,
         desc: 'Before your working weight, do 2 sets of ' + firstName + ' with light weight: e.g. empty bar or light × 10-12, then ~60% × 6-8. Warms the muscles and joints and grooves the movement. That is your whole warm-up, then start your working sets below.',
-        video: w.video || ''
+        video: firstVideo || w.video || ''
       };
     }
     return w;
@@ -9971,6 +10162,8 @@ function isBodyweightMove(ex) {
 function renderDurationLog(ex, exIdx, dayKey, alreadyLogged) {
   const saved = getSavedLog(dayKey, exIdx);
   const isSwim = /swim/i.test(ex.name || '');
+  const isRun = !isSwim && /(run|jog)/i.test(ex.name || '');
+  const sKm = saved && saved.duration ? (saved.km || '') : '';
   const sMins = saved && saved.duration ? (saved.mins || '') : '';
   const sLvl = saved && saved.duration ? (saved.level || '') : '';
   const sMetres = saved && saved.duration ? (saved.metres || '') : '';
@@ -9981,6 +10174,7 @@ function renderDurationLog(ex, exIdx, dayKey, alreadyLogged) {
     const ds = d.getDate() + '/' + (d.getMonth() + 1);
     const parts = [];
     if (lt.metres) parts.push(lt.metres + ' m');
+    if (lt.km) parts.push(lt.km + ' km');
     if (lt.mins) parts.push(lt.mins + ' min');
     if (lt.level) parts.push('lvl ' + lt.level);
     ltHtml = `<div class="last-time-row"><span class="last-time-label">Last time (${ds})</span><span class="last-time-sets">${parts.join(' · ')}</span></div>`;
@@ -9992,6 +10186,17 @@ function renderDurationLog(ex, exIdx, dayKey, alreadyLogged) {
         <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Metres swum</div>
         <input class="set-input" type="number" inputmode="numeric" placeholder="e.g. 800" id="dur-metres-${exIdx}" value="${sMetres}" style="width:100%">
         <div style="font-size:11px;color:var(--text3);margin-top:6px;line-height:1.4">A 25 m pool: 1 length = 25 m, so 32 lengths = 800 m.</div>
+      </div>`
+    : isRun
+    ? `<div style="display:flex;gap:8px;margin-bottom:10px">
+        <div style="flex:1">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Minutes</div>
+          <input class="set-input" type="number" inputmode="numeric" placeholder="min" id="dur-min-${exIdx}" value="${sMins}" style="width:100%">
+        </div>
+        <div style="flex:1">
+          <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Distance (km)</div>
+          <input class="set-input" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 3.5" id="dur-km-${exIdx}" value="${sKm}" style="width:100%">
+        </div>
       </div>`
     : `<div style="display:flex;gap:8px;margin-bottom:10px">
         <div style="flex:1">
@@ -10017,7 +10222,8 @@ function saveDurationLog(exIdx) {
   const mins = document.getElementById(`dur-min-${exIdx}`)?.value;
   const level = document.getElementById(`dur-lvl-${exIdx}`)?.value;
   const metres = document.getElementById(`dur-metres-${exIdx}`)?.value;
-  const log = { mins: mins || '', level: level || '', metres: metres || '', duration: true };
+  const km = document.getElementById(`dur-km-${exIdx}`)?.value;
+  const log = { mins: mins || '', level: level || '', metres: metres || '', km: km || '', duration: true };
   localStorage.setItem(getLogKey(day.key, exIdx), JSON.stringify(log));
   const card = document.getElementById(`ex-card-${exIdx}`);
   if (card) card.classList.add('logged');
@@ -10039,7 +10245,7 @@ function getDurationLastTime(dayKey, exIdx) {
     if (date >= today) continue;
     try {
       const log = JSON.parse(localStorage.getItem(k));
-      if (log && log.duration && (log.mins || log.level || log.metres)) {
+      if (log && log.duration && (log.mins || log.level || log.metres || log.km)) {
         if (!bestDate || date > bestDate) { bestDate = date; best = log; }
       }
     } catch(e) {}
@@ -11470,14 +11676,16 @@ Daily target: 2000 kcal. Protein: 200g. Carbs: ~155g. Fat: ~65g. 5 meals/day.
 SUPPLEMENTS:
 Whey protein (post-workout), Creatine 5g/day, Vitamin D3+K2 (breakfast), Magnesium Glycinate 300-400mg (before bed), Omega-3 2-3g EPA+DHA.
 
+GOAL: lean, athletic, mobile, runner/agile build. Upper body is at maintenance volume (he feels too bulky for his suits). Leg strength stays, running and agility are added.
+
 WEEKLY SCHEDULE:
-Sunday: Push (chest, shoulders, triceps, core)
-Monday: Pull (back, biceps, core)
-Tuesday: Lower (legs, glutes, core)
-Wednesday: Active recovery (walk, light cardio)
-Thursday: Hybrid + Ab focus
-Friday: Optional (hiking, dancing, swimming, rest)
-Saturday: Full rest
+Monday: Lower strength (squat, RDL, lunges, hip thrust, calves)
+Tuesday: Run/walk intervals + agility drills
+Wednesday: Upper maintenance (back, posture, light press, core)
+Thursday: Mobility flow, Ba Duan Jin, optional easy swim
+Friday: Single-leg strength + power
+Saturday: Long easy run/walk or swim
+Sunday: Full rest
 
 CURRENT LIFTS (starting estimates, update as check-ins come in):
 Bench press: 4x6-8. Overhead press: 3x8-10. Squat: 4x6-8. Deadlift: 4x5-6. Pull-up: 4x6-10.
