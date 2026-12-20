@@ -745,7 +745,8 @@
     <div class="day-picker" id="day-picker"></div>
 
     <!-- GYM SESSION TIMER -->
-    <div id="session-timer-bar" style="margin:0 10px 12px"></div>
+    <div id="session-timer-bar" style="margin:0 10px 6px"></div>
+    <div style="margin:0 10px 12px;text-align:right"><span id="gym-visit-link" onclick="switchTab('gymvisits')" style="font-size:11px;color:var(--text3);cursor:pointer;touch-action:manipulation;padding:4px 2px">📍 Gym visits and stats</span></div>
 
     <!-- DESK BREAK QUICK ACCESS -->
     <div id="home-deskbreak-card" style="margin:0 10px 12px"></div>
@@ -2664,6 +2665,11 @@
   </div>
 </div>
 
+<!-- GYM VISITS SCREEN -->
+<div class="screen" id="screen-gymvisits">
+  <div style="padding:0 16px 120px" id="gymvisits-content"></div>
+</div>
+
 <!-- TENNIS COACHING LOG SCREEN -->
 <div class="screen" id="screen-tennislog">
   <div style="padding:0 16px 120px">
@@ -3366,6 +3372,7 @@
     <div onclick="switchTabAndClose('photos')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📸</span><span style="font-size:13px;font-weight:500">Progress Photos</span></div>
     <div onclick="switchTabAndClose('progress')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📈</span><span style="font-size:13px;font-weight:500">Progress</span></div>
     <div onclick="switchTabAndClose('macros')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>🥗</span><span style="font-size:13px;font-weight:500">Nutrition</span></div>
+    <div onclick="switchTabAndClose('gymvisits')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📍</span><span style="font-size:13px;font-weight:500">Gym Visits</span></div>
     <div onclick="switchTabAndClose('measurements')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📏</span><span style="font-size:13px;font-weight:500">Body & Measurements</span></div>
     <div onclick="switchTabAndClose('calendar')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>📅</span><span style="font-size:13px;font-weight:500">Calendar</span></div>
     <div onclick="switchTabAndClose('myclubs')" style="padding:12px;background:var(--surface2);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;touch-action:manipulation"><span>🎟️</span><span style="font-size:13px;font-weight:500">myClubs</span></div>
@@ -3608,6 +3615,7 @@ function switchTab(name) {
     loghistory: initLogHistory,
     backup: initBackup,
     deskbreak: initDeskBreak,
+    gymvisits: initGymVisits,
   };
   const fn = inits[name];
   if (typeof fn === 'function') {
@@ -10058,19 +10066,36 @@ function getSession() {
 function startGymSession() {
   const s = { start: Date.now(), end: null };
   localStorage.setItem(sessionKey(), JSON.stringify(s));
+  try {
+    const v = getGymVisits().filter(x => x.start !== s.start);
+    const d = DAYS[getTodayDayIndex()];
+    v.push({ start: s.start, end: null, date: localDateStr(s.start), day: d ? d.title : '' });
+    saveGymVisits(v);
+  } catch(e) {}
   renderSessionTimer();
-  showToast('Session started');
+  showToast('Checked in at ' + fmtClock(s.start));
 }
 function stopGymSession() {
   const s = getSession();
   if (!s || !s.start) return;
   s.end = Date.now();
   localStorage.setItem(sessionKey(), JSON.stringify(s));
+  try {
+    const v = getGymVisits();
+    const hit = v.find(x => x.start === s.start);
+    if (hit) hit.end = s.end;
+    else { const d = DAYS[getTodayDayIndex()]; v.push({ start: s.start, end: s.end, date: localDateStr(s.start), day: d ? d.title : '' }); }
+    saveGymVisits(v);
+  } catch(e) {}
   renderSessionTimer();
   const mins = Math.round((s.end - s.start) / 60000);
   showToast('Session: ' + mins + ' min');
 }
 function resetGymSession() {
+  try {
+    const cur = getSession();
+    if (cur && cur.start) saveGymVisits(getGymVisits().filter(x => x.start !== cur.start));
+  } catch(e) {}
   localStorage.removeItem(sessionKey());
   renderSessionTimer();
 }
@@ -10097,15 +10122,125 @@ function renderHomeDeskBreakCard() {
     </div>`;
 }
 
+
+// ── GYM VISITS: permanent check-in history ───────────────
+function getGymVisits() { try { return JSON.parse(localStorage.getItem('gym_visits') || '[]'); } catch(e) { return []; } }
+function saveGymVisits(a) { localStorage.setItem('gym_visits', JSON.stringify(a)); }
+function pad2(n) { return String(n).padStart(2, '0'); }
+function localDateStr(ms) { const d = new Date(ms); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function fmtClock(ms) { const d = new Date(ms); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+function weekStartMs(offsetWeeks) {
+  const d = new Date(); d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + (offsetWeeks || 0) * 7);
+  return d.getTime();
+}
+function gymWeekCount(offsetWeeks) {
+  const a = weekStartMs(offsetWeeks), b = a + 7 * 86400000;
+  return getGymVisits().filter(v => v.start >= a && v.start < b).length;
+}
+function addPastGymVisit() {
+  const date = document.getElementById('gv-date').value;
+  const t1 = document.getElementById('gv-in').value;
+  const t2 = document.getElementById('gv-out').value;
+  if (!date || !t1) { showToast('Add a date and arrival time'); return; }
+  const start = new Date(date + 'T' + t1 + ':00').getTime();
+  let end = t2 ? new Date(date + 'T' + t2 + ':00').getTime() : null;
+  if (end && end <= start) end = null;
+  const v = getGymVisits();
+  v.push({ start, end, date: localDateStr(start), day: '' });
+  saveGymVisits(v);
+  initGymVisits();
+  showToast('Visit added');
+}
+function deleteGymVisit(start) {
+  saveGymVisits(getGymVisits().filter(v => v.start !== start));
+  initGymVisits();
+}
+function initGymVisits() {
+  const el = document.getElementById('gymvisits-content');
+  if (!el) return;
+  const all = getGymVisits().slice().sort((a, b) => b.start - a.start);
+  const now = Date.now();
+  const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const thisWeek = gymWeekCount(0);
+  const last30 = all.filter(v => v.start >= now - 30 * 86400000).length;
+  const last4 = [0,1,2,3].map(i => gymWeekCount(-i)).reduce((a, b) => a + b, 0);
+  const recent = all.filter(v => v.start >= now - 90 * 86400000);
+  let arrival = '-';
+  if (recent.length) {
+    const mins = recent.map(v => { const d = new Date(v.start); return d.getHours() * 60 + d.getMinutes(); });
+    const avg = Math.round(mins.reduce((a, b) => a + b, 0) / mins.length);
+    arrival = pad2(Math.floor(avg / 60)) + ':' + pad2(avg % 60);
+  }
+  const durs = recent.filter(v => v.end).map(v => (v.end - v.start) / 60000);
+  const avgDur = durs.length ? Math.round(durs.reduce((a, b) => a + b, 0) / durs.length) + ' min' : '-';
+  const dayCount = [0,0,0,0,0,0,0];
+  recent.forEach(v => dayCount[new Date(v.start).getDay()]++);
+  const topDay = recent.length ? DOW[dayCount.indexOf(Math.max.apply(null, dayCount))] : '-';
+  let sinceLast = 'No visits yet';
+  if (all.length) {
+    const days = Math.floor((new Date().setHours(0,0,0,0) - new Date(all[0].start).setHours(0,0,0,0)) / 86400000);
+    sinceLast = days === 0 ? 'Last visit: today' : (days === 1 ? 'Last visit: yesterday' : 'Last visit: ' + days + ' days ago');
+  }
+  // 8 week bars
+  const counts = []; for (let i = 7; i >= 0; i--) counts.push(gymWeekCount(-i));
+  const maxC = Math.max(3, ...counts);
+  const bars = counts.map((c, idx) => {
+    const wk = new Date(weekStartMs(-(7 - idx)));
+    const lbl = wk.getDate() + '/' + (wk.getMonth() + 1);
+    return `<div style="flex:1;text-align:center"><div style="height:70px;display:flex;align-items:flex-end;justify-content:center"><div style="width:70%;height:${Math.max(3, (c / maxC) * 100)}%;background:${c >= 3 ? 'var(--accent)' : 'var(--text3)'};border-radius:3px 3px 0 0;opacity:${c ? 1 : 0.3}"></div></div><div style="font-size:11px;font-weight:700;margin-top:3px">${c}</div><div style="font-size:9px;color:var(--text3)">${lbl}</div></div>`;
+  }).join('');
+  const today = localDateStr(Date.now());
+  const rows = all.slice(0, 40).map(v => {
+    const d = new Date(v.start);
+    const dur = v.end ? Math.round((v.end - v.start) / 60000) + ' min' : 'no check-out';
+    const times = fmtClock(v.start) + (v.end ? ' to ' + fmtClock(v.end) : '');
+    return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:6px">
+      <div><div style="font-size:13px;font-weight:600">${DOW[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}${v.day ? ' · ' + v.day : ''}</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:2px">${times} · ${dur}</div></div>
+      <div onclick="deleteGymVisit(${v.start})" style="font-size:16px;color:var(--text3);cursor:pointer;padding:6px;touch-action:manipulation">✕</div>
+    </div>`;
+  }).join('');
+  const card = (val, lab) => `<div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px;text-align:center"><div style="font-size:20px;font-weight:700;color:var(--accent)">${val}</div><div style="font-size:10px;color:var(--text3);margin-top:2px">${lab}</div></div>`;
+  const inputStyle = "background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:9px;color:var(--text);font-size:13px;width:100%";
+  el.innerHTML = `
+    <div style="font-size:22px;font-weight:600;letter-spacing:-0.3px;padding:20px 0 4px">📍 Gym Visits</div>
+    <div style="font-size:13px;color:var(--text3);margin-bottom:16px;line-height:1.5">${sinceLast}. Tap check in on the Workout screen when you arrive and check out when you leave. Aim for 3 visits a week.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px">${card(thisWeek, 'this week')}${card(last30, 'last 30 days')}${card((last4 / 4).toFixed(1), 'per week, 4 wk avg')}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px">${card(arrival, 'usual arrival')}${card(avgDur, 'avg session')}${card(topDay, 'most common day')}</div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:16px">
+      <div style="font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px">Visits per week, last 8 weeks</div>
+      <div style="display:flex;gap:4px">${bars}</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:16px">
+      <div style="font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:10px">Add a visit you forgot to check in</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px">
+        <div><div style="font-size:10px;color:var(--text3);margin-bottom:3px">Date</div><input id="gv-date" type="date" value="${today}" style="${inputStyle}"></div>
+        <div><div style="font-size:10px;color:var(--text3);margin-bottom:3px">Arrived</div><input id="gv-in" type="time" style="${inputStyle}"></div>
+        <div><div style="font-size:10px;color:var(--text3);margin-bottom:3px">Left (optional)</div><input id="gv-out" type="time" style="${inputStyle}"></div>
+      </div>
+      <button onclick="addPastGymVisit()" style="width:100%;padding:10px;background:var(--accent);color:#000;font-weight:700;font-size:13px;border:none;border-radius:8px;cursor:pointer;touch-action:manipulation">Add visit</button>
+    </div>
+    <div style="font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px">History</div>
+    ${rows || '<div style="font-size:12px;color:var(--text3)">No visits yet. Your first check-in will show up here.</div>'}`;
+}
+
 function renderSessionTimer() {
   const el = document.getElementById('session-timer-bar');
   if (!el) return;
+  try {
+    const lk = document.getElementById('gym-visit-link');
+    if (lk) {
+      const wk = gymWeekCount(0);
+      lk.textContent = '📍 ' + wk + ' gym visit' + (wk === 1 ? '' : 's') + ' this week, see all';
+    }
+  } catch(e) {}
   const s = getSession();
   if (sessionTicker) { clearInterval(sessionTicker); sessionTicker = null; }
 
   if (!s || !s.start) {
     el.innerHTML = `<div onclick="startGymSession()" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;background:var(--surface);border:1px dashed var(--border);border-radius:10px;cursor:pointer;touch-action:manipulation">
-      <span style="font-size:15px">⏱</span><span style="font-size:13px;font-weight:600;color:var(--text2)">Start gym session</span>
+      <span style="font-size:15px">📍</span><span style="font-size:13px;font-weight:600;color:var(--text2)">I am at the gym: check in</span>
     </div>`;
     return;
   }
@@ -10137,7 +10272,7 @@ function renderSessionTimer() {
         <div style="font-size:14px;font-weight:800;color:var(--accent)">⏱ ${fmtDur(elapsed)} in gym</div>
         <div style="font-size:11px;color:var(--text3);margin-top:2px">started ${t(st)} · ≈${estimateSessionBurn(elapsed)} kcal</div>
       </div>
-      <div onclick="stopGymSession()" style="font-size:12px;font-weight:700;color:#000;background:var(--accent);border-radius:8px;padding:8px 12px;cursor:pointer;touch-action:manipulation">Finish</div>
+      <div onclick="stopGymSession()" style="font-size:12px;font-weight:700;color:#000;background:var(--accent);border-radius:8px;padding:8px 12px;cursor:pointer;touch-action:manipulation">Check out</div>
     </div>`;
   };
   paint();
